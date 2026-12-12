@@ -277,7 +277,7 @@ def transform_html(html: str, new_font_faces: str, updated_fonts: list[dict]) ->
     new_note = (
         '<section class="note-box">\n'
         '    <strong>单文件轻量子集说明：</strong>\n'
-        '    本画册已内联固定文案（<code>纯开源商用字体chunkaiyuanshangyongziti</code> 及专属图标/符号样例）的 WOFF2 极简子集，支持零外链、极低内存离线浏览；'
+        '    本画册已内联固定文案（<code>纯开源商用字体chunkaiyuanshangyongziti</code> 及专属图标/符号样例）的 WOFF2 极简子集，支持零外链、极低内存离线浏览与“风格大类 × 语种体系 × 风格细分”三维筛选；'
         '点击任意字体右上角 <code>📁 文件夹</code> 可复制本地 <code>fonts\\</code> 完整字库路径，合规细节见 <code>COMPLIANCE_GUIDE.md</code>。\n'
         '  </section>'
     )
@@ -338,12 +338,15 @@ def transform_html(html: str, new_font_faces: str, updated_fonts: list[dict]) ->
         "  if (currentLang !== 'all') {\n"
         "    list = list.filter(f => f.scriptLang === currentLang);\n"
         "  }\n"
+        "  if (typeof currentTag !== 'undefined' && currentTag !== 'all') {\n"
+        "    list = list.filter(f => Array.isArray(f.tags) && f.tags.includes(currentTag));\n"
+        "  }\n"
         "  if (onlySelected) {\n"
         "    list = list.filter(f => selectedIds.has(f.id));\n"
         "  }\n"
         "  if (kw) {\n"
         "    list = list.filter(f =>\n"
-        "      (f.name + ' ' + f.enName + ' ' + f.catLabel + ' ' + f.role + ' ' + f.license).toLowerCase().includes(kw)\n"
+        "      (f.name + ' ' + f.enName + ' ' + f.catLabel + ' ' + f.role + ' ' + f.license + ' ' + (f.desc || '') + ' ' + (Array.isArray(f.tags) ? f.tags.join(' ') : '')).toLowerCase().includes(kw)\n"
         "    );\n"
         "  }\n\n"
         "  document.getElementById('countPill').textContent = `显示 ${list.length} / ${FONTS.length} 款`;\n\n"
@@ -435,6 +438,35 @@ def transform_html(html: str, new_font_faces: str, updated_fonts: list[dict]) ->
     for key, val in lang_replacements.items():
         html = re.sub(
             rf"(onclick=\"filterLang\('{re.escape(key)}',\s*this\)\">[^<]*?)\(\d+\)(</button>)",
+            rf"\g<1>({val})\g<2>",
+            html,
+            count=1,
+        )
+
+    # 同步细粒度子风格标签统计数字（若页面存在 .tag-tabs）
+    tag_counts = Counter()
+    for f in updated_fonts:
+        for t in f.get("tags") or []:
+            tag_counts[t] += 1
+    tag_keys = [
+        "scifi-mecha",
+        "calligraphy",
+        "antique-fangsong",
+        "fashion-serif",
+        "retro-gothic",
+        "pixel",
+        "cartoon-round",
+        "handwriting-script",
+        "ui-sans",
+        "mono-code",
+        "icons-symbols",
+    ]
+    tag_replacements = {"all": total_cnt}
+    for k in tag_keys:
+        tag_replacements[k] = tag_counts[k]
+    for key, val in tag_replacements.items():
+        html = re.sub(
+            rf"(onclick=\"filterTag\('{re.escape(key)}',\s*this\)\">[^<]*?)\(\d+\)(</button>)",
             rf"\g<1>({val})\g<2>",
             html,
             count=1,
