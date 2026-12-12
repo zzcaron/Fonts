@@ -11,6 +11,7 @@
 """
 
 import base64
+from collections import Counter
 import io
 import json
 import re
@@ -85,7 +86,18 @@ def subset_to_woff2(
 
     subsetter = Subsetter(options=options)
     subsetter.populate(text=text)
-    subsetter.subset(font)
+    try:
+        subsetter.subset(font)
+    except Exception:
+        # 少数第三方字体的 GSUB/GPOS 布局表存在格式瑕疵时，剔除布局表后回退子集化
+        font.close()
+        font = load_font(str(src_path), Options())
+        for tbl in ("GSUB", "GPOS"):
+            if tbl in font:
+                del font[tbl]
+        subsetter = Subsetter(options=options)
+        subsetter.populate(text=text)
+        subsetter.subset(font)
 
     # 校验子集后有效字形数量（除 .notdef 外）
     glyph_order = font.getGlyphOrder()
@@ -383,6 +395,50 @@ def transform_html(html: str, new_font_faces: str, updated_fonts: list[dict]) ->
         "updateSampleSize();\nupdateSampleSize();",
         "updateSampleSize();",
     )
+
+    # 10. 自动同步头部数量角标、分类标签与语种标签统计数字
+    total_cnt = len(updated_fonts)
+    cat_counts = Counter(f.get("category", "") for f in updated_fonts)
+    lang_counts = Counter(f.get("scriptLang", "") for f in updated_fonts)
+
+    html = re.sub(
+        r'(<span class="count-pill" id="countPill">)显示 \d+ / \d+ 款(</span>)',
+        rf"\g<1>显示 {total_cnt} / {total_cnt} 款\g<2>",
+        html,
+        count=1,
+    )
+
+    tab_replacements = {
+        "all": total_cnt,
+        "01-display-title": cat_counts["01-display-title"],
+        "02-modern-sans": cat_counts["02-modern-sans"],
+        "03-handwriting-rounded": cat_counts["03-handwriting-rounded"],
+        "04-serif-classic": cat_counts["04-serif-classic"],
+        "05-icons-symbols": cat_counts["05-icons-symbols"],
+    }
+    for key, val in tab_replacements.items():
+        html = re.sub(
+            rf"(onclick=\"filterCategory\('{re.escape(key)}',\s*this\)\">[^<]*?)\(\d+\)(</button>)",
+            rf"\g<1>({val})\g<2>",
+            html,
+            count=1,
+        )
+
+    lang_replacements = {
+        "all": total_cnt,
+        "zh": lang_counts["zh"],
+        "en": lang_counts["en"],
+        "ja": lang_counts["ja"],
+        "ko": lang_counts["ko"],
+        "sym": lang_counts["sym"],
+    }
+    for key, val in lang_replacements.items():
+        html = re.sub(
+            rf"(onclick=\"filterLang\('{re.escape(key)}',\s*this\)\">[^<]*?)\(\d+\)(</button>)",
+            rf"\g<1>({val})\g<2>",
+            html,
+            count=1,
+        )
 
     return html
 

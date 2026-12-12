@@ -1,16 +1,16 @@
-# 商业广告与饮料罐包装开源商用字体合规手册（132 家族全量版）
+# 商业广告与饮料罐包装开源商用字体合规手册（188 家族全量版）
 
-> 本目录所有归档字体均经过官方源码仓库与 `LICENSE` 原文逐一核验，**100% 符合纯开源商用协议标准（`SIL OFL 1.1` / `Apache 2.0` / `The Unlicense` / `M+ 自由许可` / `IPA Font License v1.0`）**，坚决不混入任何“闭源免费商用”字体或协议模糊字库。
+> 本目录所有归档字体均经过官方源码仓库与 `LICENSE` 原文逐一核验，**100% 符合纯开源商用协议标准（`SIL OFL 1.1` / `Apache 2.0` / `MIT` / `ISC` / `The Unlicense` / `M+ 自由许可` / `IPA Font License v1.0`）**，坚决不混入任何“闭源免费商用”字体或协议模糊字库。
 
 ---
 
 ## 一、 实体商品包装（饮料罐）与商业广告法务红线速查
 
-针对**饮料罐大规模生产印刷、户外/线上商业广告、电商详情页及品牌联名物料**，使用本库 **132 个字体家族（226 个字体文件）** 遵循以下合规边界：
+针对**饮料罐大规模生产印刷、户外/线上商业广告、电商详情页及品牌联名物料**，使用本库 **188 个字体家族（330 个字体文件）** 遵循以下合规边界：
 
 | 商业行为 | 是否合法允许 | 核心条款与实操建议 |
 | :--- | :--- | :--- |
-| **饮料罐/瓶身大批量印刷** | ✅ 完全允许 | 收录的所有协议（含 `SIL OFL 1.1`、`Apache 2.0`、`IPA v1.0`、`The Unlicense`、`M+`）均不限制商业用途、不限制印数、零版税。 |
+| **饮料罐/瓶身大批量印刷** | ✅ 完全允许 | 收录的所有协议（含 `SIL OFL 1.1`、`Apache 2.0`、`MIT`、`ISC`、`IPA v1.0`、`The Unlicense`、`M+`）均不限制商业用途、不限制印数、零版税。 |
 | **商业广告海报、视频、电商 Banner** | ✅ 完全允许 | 可直接作为核心文案、促销标语字体，用于线上线下商业投放。 |
 | **瓶身是否必须标注字体版权说明** | ❌ 无需标注 | 印刷在饮料罐上的图文属于“静态设计成品”，而非“分发字体软件本身”，无需在罐体印刷字体出处或协议全文。 |
 | **设计师将文字转曲后微调笔画** | ✅ 允许修改 | 允许将字形转曲后进行连笔、拉长、特效描边等艺术加工。若对外分发修改后的**字体安装包（.ttf/.otf）**，则：`OFL 1.1` 不得沿用保留字体名（RFN）且须同协议开源；`IPA v1.0` 须更改字体名并遵守衍生声明要求。 |
@@ -19,19 +19,21 @@
 | **单独出售字体文件本身** | 🚫 严格禁止 | `SIL OFL 1.1` 第 1 条明确禁止“单独售卖字体软件本身”；`IPA v1.0` 亦对单独分发有严格限制（仅允许 `The Unlicense` 公共领域字体无限制分发，但仍不建议单独售卖字库）。 |
 
 ### 本库协议分布特别提示
-* **`SIL OFL 1.1`**（120 个家族）：开源字体黄金标准，允许商业印刷、广告、嵌入与二次设计，仅限制“不可单独卖字体软件”与“衍生字体不可用保留名”。其中 `FontAwesomeFree` 仅对其字体文件采用 `SIL OFL 1.1`（其官网另行分发的独立 SVG/JS 采用 CC BY 4.0，本库仅收录 `OFL` 授权的 `.otf` 字体文件）。
-* **`Apache License 2.0`**（`Luckiest Guy`、`Permanent Marker`、`Roboto Slab`、`Material Symbols`、`Syncopate`、`Chewy`，共 6 个家族）：极度宽松的通用开源协议，无保留字体名（RFN）限制，商业与衍生使用极其自由。
+* **`SIL OFL 1.1`**（171 个家族）：开源字体黄金标准，允许商业印刷、广告、嵌入与二次设计，仅限制“不可单独卖字体软件”与“衍生字体不可用保留名”。其中 `FontAwesomeFree` 仅对其字体文件采用 `SIL OFL 1.1`（其官网另行分发的独立 SVG/JS 采用 CC BY 4.0，本库仅收录 `OFL` 授权的 `.otf` 字体文件）。
+* **`Apache License 2.0`**（`Luckiest Guy`、`Permanent Marker`、`Roboto Slab`、`Material Symbols`、`Syncopate`、`Chewy`、`Ultra`，共 7 个家族）：极度宽松的通用开源协议，无保留字体名（RFN）限制，商业与衍生使用极其自由。
 * **`IPA Font License v1.0`**（`霞鹜新晰黑`、`霞鹜新致宋 Plus`、`霞鹜铭心宋`、`一点明朝体`，共 4 个家族）：日本 IPA 制定的公认开源字体协议。**用于商业广告、饮料罐印刷完全免费合法**；仅当你想修改该字库软件本身并作为新字库软件对外发布时，必须遵守协议中“不能与原名冲突且需保证受众可还原原字形”的技术条款。
+* **`MIT License`**（`Fluent System Icons`、`Phosphor Icons`、`Tabler Icons`，共 3 个家族）：极其宽松的标准 OSI 开源许可，商业印刷、网页嵌入及衍生重构均无限制，无保留字体名（RFN）限制，随源码或字体包分发时保留原版权声明与 `LICENSE` 即可。
+* **`ISC License`**（`Lucide Icons`，共 1 个家族，内含部分衍生自 Feather 的 `MIT` 图标）：与 MIT 同等极度宽松的标准 OSI 开源许可，无 RFN 限制，商业应用与修改自由度极高。
 * **`The Unlicense / Public Domain`**（`汇文明朝体 Plus`，1 个家族）：放弃版权进入公共领域，商业印刷、广告与任意再创作均无任何限制。
 * **`M+ 自由软件许可`**（`俐方体11号`，1 个家族）：在其 `OFL.txt` 内文中授予无限商业/非商业使用、复制、修改与分发权限。
 
 ---
 
-## 二、 已归档纯开源字体全量清单（132 个家族）
+## 二、 已归档纯开源字体全量清单（188 个家族）
 
 > 全部文件存放于 `fonts/` 对应风格子目录中，每个子目录均已随附从官方仓库同步拉取的 `LICENSE` / `OFL.txt` 原件以备法务审计留档。
 
-### 01. 强冲击力展示 / 标题、西文复古哥特、科幻数码、卡通与韩日展示（`fonts/01-display-title/`，共 46 个家族）
+### 01. 强冲击力展示 / 标题、西文复古哥特、科幻数码、卡通与韩日展示（`fonts/01-display-title/`，共 59 个家族）
 
 | 字体名称 | 归档目录与核心文件 | 版本与官方仓库 | 开源协议 | 保留字体名（RFN） | 饮料罐与广告搭配建议 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -81,8 +83,21 @@
 | **Rubik Bubbles**（西文气泡体） | `RubikBubbles/` (`RubikBubbles-Regular.ttf`) | Google Fonts · [google/fonts (ofl/rubikbubbles)](https://github.com/google/fonts/tree/main/ofl/rubikbubbles) | `SIL OFL 1.1` | `Rubik` | 带有水滴气泡吹胀轮廓的卡通体，气泡水与夏日冷饮视觉首选。 |
 | **Carter One**（西文弹力卡通） | `CarterOne/` (`CarterOne.ttf`) | Google Fonts · [google/fonts (ofl/carterone)](https://github.com/google/fonts/tree/main/ofl/carterone) | `SIL OFL 1.1` | 无 | 饱满微斜富有弹力的手绘卡通粗体，休闲零食与饮品包装英文标题。 |
 | **Boogaloo**（西文美漫复古） | `Boogaloo/` (`Boogaloo-Regular.ttf`) | Google Fonts · [google/fonts (ofl/boogaloo)](https://github.com/google/fonts/tree/main/ofl/boogaloo) | `SIL OFL 1.1` | 无 | 欢快六十年代美式漫画海报手写粗体，适合活动与促销主题标语。 |
+| **莫大毛笔字体** Bakudai Font | `BakudaiFont/` (`Regular`, `Bold.ttf`) | `v1.49` · [max32002/bakudaifont](https://github.com/max32002/bakudaifont) | `SIL OFL 1.1` | 无额外 RFN | 苍劲毛笔书法体（偏繁体基准，测试集 `6/7`），国潮茶饮与酒标大标题。 |
+| **寒蝉端黑体** ChillDuanSans | `ChillDuanSans/` (`Regular`, `Bold`, `ExtraBold`, `CondensedBold`, `WideSemiBold`, `VF`) | `v1.30` · [Warren2060/ChillDuanSans](https://github.com/Warren2060/ChillDuanSans) | `SIL OFL 1.1` | `Duan`, `Source` (继承) | 融合 Figtree 几何骨架与思源黑体的多宽幅展示黑体家族，主标与副标全能。 |
+| **Rampart One**（日系立体） | `RampartOne/` (`RampartOne-Regular.ttf`) | Google Fonts · [google/fonts (ofl/rampartone)](https://github.com/google/fonts/tree/main/ofl/rampartone) | `SIL OFL 1.1` | 无 | 日系 3D 立体阴影卡通体（日文基准，测试集 `5/7`），潮玩零食海报佳选。 |
+| **Unbounded**（西文先锋几何） | `Unbounded/` (`Unbounded[wght].ttf`) | Google Fonts · [google/fonts (ofl/unbounded)](https://github.com/google/fonts/tree/main/ofl/unbounded) | `SIL OFL 1.1` | 无 | 极宽字面配独特几何圆角切口可变体，数字潮牌与精酿罐身视觉张力十足。 |
+| **Climate Crisis**（西文超重） | `ClimateCrisis/` (`ClimateCrisis[YEAR].ttf`) | Google Fonts · [google/fonts (ofl/climatecrisis)](https://github.com/google/fonts/tree/main/ofl/climatecrisis) | `SIL OFL 1.1` | 无 | 超厚重实验海报展示体（支持 `YEAR` 融化形变轴），潮饮限定与音乐节主标。 |
+| **Bricolage Grotesque**（西文怪诞） | `BricolageGrotesque/` (`[opsz,wdth,wght].ttf`) | Google Fonts · [google/fonts (ofl/bricolagegrotesque)](https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque) | `SIL OFL 1.1` | 无 | 融合复古铅字幽默感的三轴可变怪诞无衬线，精品咖啡与新消费品牌爆款。 |
+| **Big Shoulders Display**（极窄） | `BigShouldersDisplay/` (`[wght].ttf`) | Google Fonts · [google/fonts (ofl/bigshouldersdisplay)](https://github.com/google/fonts/tree/main/ofl/bigshouldersdisplay) | `SIL OFL 1.1` | 无 | 高耸紧凑工业风极窄可变展示体，适合罐身竖排英文大标与货架海报。 |
+| **Archivo Black**（西文重黑） | `ArchivoBlack/` (`ArchivoBlack-Regular.ttf`) | Google Fonts · [google/fonts (ofl/archivoblack)](https://github.com/google/fonts/tree/main/ofl/archivoblack) | `SIL OFL 1.1` | 无 | 南美街头海报风厚重几何新怪诞粗黑，适合快消品英文大标题与促销锚点。 |
+| **Bagel Fat One**（西文胖卡通） | `BagelFatOne/` (`BagelFatOne-Regular.ttf`) | Google Fonts · [google/fonts (ofl/bagelfatone)](https://github.com/google/fonts/tree/main/ofl/bagelfatone) | `SIL OFL 1.1` | 无 | 贝果般饱满蓬松圆胖展示体，适合烘焙甜品、牛奶饮品与趣味联名主标。 |
+| **Rubik Mono One**（等宽重黑） | `RubikMonoOne/` (`RubikMonoOne-Regular.ttf`) | Google Fonts · [google/fonts (ofl/rubikmonoone)](https://github.com/google/fonts/tree/main/ofl/rubikmonoone) | `SIL OFL 1.1` | `Rubik` | 全大写等宽极厚重几何圆角字体，潮流贴纸、滑板品牌与限量数字标签利器。 |
+| **Silkscreen**（西文 8-bit 像素） | `Silkscreen/` (`Regular`, `Bold.ttf`) | Google Fonts · [google/fonts (ofl/silkscreen)](https://github.com/google/fonts/tree/main/ofl/silkscreen) | `SIL OFL 1.1` | 无 | 专为小字号像素网格设计的高清 8-bit 复古英文，游戏联名与参数小标绝佳。 |
+| **Ultra**（西文超重粗衬线） | `Ultra/` (`Ultra-Regular.ttf`) | Google Fonts · [google/fonts (apache/ultra)](https://github.com/google/fonts/tree/main/apache/ultra) | `Apache 2.0` | 无 RFN 限制 | 极高对比度超厚重克拉伦登粗衬线，美式复古零食与精品咖啡海报视觉锚点。 |
+| **Caprasimo**（西文复古衬线） | `Caprasimo/` (`Caprasimo-Regular.ttf`) | Google Fonts · [google/fonts (ofl/caprasimo)](https://github.com/google/fonts/tree/main/ofl/caprasimo) | `SIL OFL 1.1` | 无 | 致敬 70 年代 Cooper Black 的圆润衬线展示体，复古汽水与烘焙品牌英文首选。 |
 
-### 02. 现代极简无衬线（含十万字兜底/韩系UI）与等宽数字体（`fonts/02-modern-sans/`，共 15 个家族）
+### 02. 现代极简无衬线（含十万字兜底/韩系UI）与编程等宽体（`fonts/02-modern-sans/`，共 30 个家族）
 
 | 字体名称 | 归档目录与核心文件 | 版本与官方仓库 | 开源协议 | 保留字体名（RFN） | 饮料罐与广告搭配建议 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -101,8 +116,23 @@
 | **Open Sans**（西文人文无衬线） | `OpenSans/` (`[wdth,wght]`, `Italic.ttf`) | Google Fonts · [google/fonts (ofl/opensans)](https://github.com/google/fonts/tree/main/ofl/opensans) | `SIL OFL 1.1` | 无 | 宽窄/字重双轴可变人文无衬线（含斜体），欧美包装正文标杆。 |
 | **Archivo Narrow**（西文极窄） | `ArchivoNarrow/` (`[wght]`, `Italic.ttf`) | Google Fonts · [google/fonts (ofl/archivonarrow)](https://github.com/google/fonts/tree/main/ofl/archivonarrow) | `SIL OFL 1.1` | `Archivo` | 高密度紧凑无衬线（含斜体），适合窄栏配料表与营养标签英文。 |
 | **Pretendard**（韩系现代 UI） | `Pretendard/` (`Regular`, `SemiBold`, `Bold.otf`) | `v1.3.9` · [orioncactus/pretendard](https://github.com/orioncactus/pretendard) | `SIL OFL 1.1` | `Pretendard` | 韩文与拉丁几何高度协调的开源 UI 黑体，韩系极简饮品与美妆首选。 |
+| **寒蝉高黑体** ChillGSans | `ChillGSans/` (`ChillGSans_Medium.otf`) | `v1.102` · [Warren2060/ChillGSans](https://github.com/Warren2060/ChillGSans) | `SIL OFL 1.1` | 无额外 RFN | 融合未来荧黑与 Cabin 手写感的瘦高现代黑体，瓶身窄栏标签与极简副标佳选。 |
+| **昭源黑体** Chiron Hei HK | `ChironHeiHK/` (`[wght]`, `Italic[wght].ttf`) | `v2.609` · [chiron-fonts/chiron-hei-hk](https://github.com/chiron-fonts/chiron-hei-hk) | `SIL OFL 1.1` | 无 | 传承印刷骨架的无极可变高品质中文黑体，现代极简包装与专业导视正文基石。 |
+| **狮尾圆体 SC** Swei Gothic SC | `SweiGothicSC/` (`Regular`, `Bold.ttf`) | `v2.143` · [max32002/swei-gothic](https://github.com/max32002/swei-gothic) | `SIL OFL 1.1` | 无额外 RFN | 基于思源黑体移除冗笔并微圆角改造的简体黑体，包装与界面文案清爽利落。 |
+| **Plus Jakarta Sans**（几何 UI） | `PlusJakartaSans/` (`[wght]`, `Italic[wght].ttf`) | Google Fonts · [google/fonts (ofl/plusjakartasans)](https://github.com/google/fonts/tree/main/ofl/plusjakartasans) | `SIL OFL 1.1` | 无 | 兼具几何干练与人文亲和力的现代可变无衬线，高端消费品牌与数字产品首选。 |
+| **DM Sans**（极简低对比几何） | `DMSans/` (`[opsz,wght]`, `Italic[opsz,wght].ttf`) | Google Fonts · [google/fonts (ofl/dmsans)](https://github.com/google/fonts/tree/main/ofl/dmsans) | `SIL OFL 1.1` | 无 | 小字号极度清晰的低对比度几何无衬线双轴可变体，极简包装副标与说明佳选。 |
+| **Poppins**（西文纯几何） | `Poppins/` (`Light`, `Regular`, `Medium`, `SemiBold`, `Bold`, `Black.ttf`) | Google Fonts · [google/fonts (ofl/poppins)](https://github.com/google/fonts/tree/main/ofl/poppins) | `SIL OFL 1.1` | 无 | 全球高频纯圆形几何无衬线家族，亲和现代，适合各类快消英文副标与品名。 |
+| **Outfit**（西文极简品牌） | `Outfit/` (`Outfit[wght].ttf`) | Google Fonts · [google/fonts (ofl/outfit)](https://github.com/google/fonts/tree/main/ofl/outfit) | `SIL OFL 1.1` | 无 | 结构干练均衡的现代品牌几何可变体，数字与大写比例极佳，适合极简标识包装。 |
+| **Sora**（西文科技无衬线） | `Sora/` (`Sora[wght].ttf`) | Google Fonts · [google/fonts (ofl/sora)](https://github.com/google/fonts/tree/main/ofl/sora) | `SIL OFL 1.1` | 无 | 字面开阔且带微几何方圆特征的现代可变体，科技硬件与功能性饮品视觉首选。 |
+| **Manrope**（西文半几何） | `Manrope/` (`Manrope[wght].ttf`) | Google Fonts · [google/fonts (ofl/manrope)](https://github.com/google/fonts/tree/main/ofl/manrope) | `SIL OFL 1.1` | 无 | 半几何现代感与柔和弧度兼备的可变无衬线，数字识别度极强，适合数据面板。 |
+| **IBM Plex Sans**（工业人文） | `IBMPlexSans/` (`[wdth,wght]`, `Italic[wdth,wght].ttf`) | Google Fonts · [google/fonts (ofl/ibmplexsans)](https://github.com/google/fonts/tree/main/ofl/ibmplexsans) | `SIL OFL 1.1` | `Plex` | IBM 开源企业级双轴可变无衬线，理性精确，适合专业产品手册与科研包装。 |
+| **Geist**（Vercel 现代极简） | `Geist/` (`[wght]`, `Italic[wght].ttf`) | `v1.10.0` · [vercel/geist-font](https://github.com/vercel/geist-font) | `SIL OFL 1.1` | 无 | 受瑞士排版启发的当代极简主义可变无衬线，干净克制，适合科技品牌与 UI。 |
+| **Fira Code**（编程连字等宽） | `FiraCode/` (`FiraCode[wght].ttf`) | `v6.2` · [tonsky/FiraCode](https://github.com/tonsky/FiraCode) | `SIL OFL 1.1` | 无 | 开源编程连字等宽字体标杆，适合极客包装、代码展示与技术参数标签。 |
+| **Cascadia Code**（微软等宽） | `CascadiaCode/` (`Regular`, `SemiBold`, `Bold`, `Italic.ttf`) | `v2407.24` · [microsoft/cascadia-code](https://github.com/microsoft/cascadia-code) | `SIL OFL 1.1` | `Cascadia Code` | 微软官方开源终端等宽字体（支持编程连字），字形饱满清晰。 |
+| **IBM Plex Mono**（工业等宽） | `IBMPlexMono/` (`Regular`, `Medium`, `SemiBold`, `Bold`, `Italic.ttf`) | Google Fonts · [google/fonts (ofl/ibmplexmono)](https://github.com/google/fonts/tree/main/ofl/ibmplexmono) | `SIL OFL 1.1` | `Plex` | 带有优雅人文机械感与斜体细节的等宽家族，适合生产批号与精密规格标签。 |
+| **Geist Mono**（极简等宽） | `GeistMono/` (`[wght]`, `Italic[wght].ttf`) | `v1.10.0` · [vercel/geist-font](https://github.com/vercel/geist-font) | `SIL OFL 1.1` | 无 | 瑞士极简风格等宽可变体，数字与符号对齐严谨，极具当代设计感。 |
 
-### 03. 国潮 / 手写 / 卡通萌系 / 花体 / 古籍楷书 / 韩系圆体与像素点阵（`fonts/03-handwriting-rounded/`，共 39 个家族）
+### 03. 国潮 / 手写 / 卡通萌系 / 花体 / 古籍楷书 / 韩系圆体与像素点阵（`fonts/03-handwriting-rounded/`，共 47 个家族）
 
 | 字体名称 | 归档目录与核心文件 | 版本与官方仓库 | 开源协议 | 保留字体名（RFN） | 饮料罐与广告搭配建议 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -145,8 +175,16 @@
 | **Chewy**（西文 Q 弹手写） | `Chewy/` (`Chewy-Regular.ttf`) | Google Fonts · [google/fonts (apache/chewy)](https://github.com/google/fonts/tree/main/apache/chewy) | `Apache 2.0` | 无 RFN 限制 | 俏皮跳跃糖果手写展示体，儿童果饮与卡通联名包装绝配。 |
 | **Bubblegum Sans**（西文泡泡糖） | `BubblegumSans/` (`Regular.ttf`) | Google Fonts · [google/fonts (ofl/bubblegumsans)](https://github.com/google/fonts/tree/main/ofl/bubblegumsans) | `SIL OFL 1.1` | `Bubblegum` | 欢快泡泡糖手绘卡通无衬线，儿童乳饮与漫画对话英文佳选。 |
 | **Comic Neue**（西文漫画体） | `ComicNeue/` (`Regular`, `Bold`, `Italic`, `BoldItalic.ttf`) | Google Fonts · [google/fonts (ofl/comicneue)](https://github.com/google/fonts/tree/main/ofl/comicneue) | `SIL OFL 1.1` | 无 | 经典 Comic Sans 现代开源重制版（全四字重），漫画分镜与轻松文案标配。 |
+| **资源圆体 CN** Resource Han Rounded | `ResourceHanRoundedCN/` (`Regular`, `Medium`, `Bold`, `Heavy.ttf`) | `v0.990` · [CyanoHao/Resource-Han-Rounded](https://github.com/CyanoHao/Resource-Han-Rounded) | `SIL OFL 1.1` | `Source` (继承) | 基于思源黑体 CN 规范字形圆角化的高完整度开源圆体，亲和圆润零缺字风险。 |
+| **芫荽体** Iansui | `Iansui/` (`Iansui-Regular.ttf`) | `v1.020` · [ButTaiwan/iansui](https://github.com/ButTaiwan/iansui) | `SIL OFL 1.1` | 无 | 基于 Klee One 调整的手写楷体（偏繁体基准，测试集 `5/7`），适合文艺读物与手写签。 |
+| **大波浪圆体** PopGothic | `PopGothic/` (`Regular`, `Bold.ttf`) | `v2.143` · [max32002/pop-gothic](https://github.com/max32002/pop-gothic) | `SIL OFL 1.1` | 无额外 RFN | 基于 Hachi Maru Pop 补字改造的气泡圆体（偏繁体基准，`5/7`），适合甜品软饮。 |
+| **方舟像素字体** Ark Pixel | `ArkPixel/` (`12px-proportional/monospaced-zh_hans.ttf`) | `v2026.11.10` · [TakWolf/ark-pixel-font](https://github.com/TakWolf/ark-pixel-font) | `SIL OFL 1.1` | 无额外 RFN | 开源 `12px` 泛中日韩像素黑体（含比例与等宽简体版），游戏潮饮联名首选（注：源码 MIT、字库文件按 `OFL.txt` 发布）。 |
+| **内海字体** NaikaiFont | `NaikaiFont/` (`Regular`, `Bold.ttf`) | `v1.89` · [max32002/naikaifont](https://github.com/max32002/naikaifont) | `SIL OFL 1.1` | 无额外 RFN | 基于濑户字体补全近五万字形的温馨手写体（测试集 `7/7`），适合果茶与轻松消费文案。 |
+| **Yusei Magic**（日系油性笔） | `YuseiMagic/` (`YuseiMagic-Regular.ttf`) | Google Fonts · [google/fonts (ofl/yuseimagic)](https://github.com/google/fonts/tree/main/ofl/yuseimagic) | `SIL OFL 1.1` | 无 | 粗头油性记号笔日系手写体（日文基准，测试集 `5/7`），便利店 POP 货架签佳选。 |
+| **DotGothic16**（日系点阵黑） | `DotGothic16/` (`DotGothic16-Regular.ttf`) | Google Fonts · [google/fonts (ofl/dotgothic16)](https://github.com/google/fonts/tree/main/ofl/dotgothic16) | `SIL OFL 1.1` | 无 | 经典 `16x16` 复古掌机点阵黑体（日文基准，测试集 `5/7`），电子宠物与街机感。 |
+| **VT323**（西文 CRT 终端） | `VT323/` (`VT323-Regular.ttf`) | Google Fonts · [google/fonts (ofl/vt323)](https://github.com/google/fonts/tree/main/ofl/vt323) | `SIL OFL 1.1` | 无 | 复刻 DEC VT320 文本终端屏幕扫描线像素感，赛博朋克与复古电子产品风点缀。 |
 
-### 04. 经典衬线 / 粗衬线 / 复古人文、古籍明朝与传统书法篆刻（`fonts/04-serif-classic/`，共 27 个家族）
+### 04. 经典衬线 / 粗衬线 / 复古人文、古籍明朝与传统书法篆刻（`fonts/04-serif-classic/`，共 38 个家族）
 
 | 字体名称 | 归档目录与核心文件 | 版本与官方仓库 | 开源协议 | 保留字体名（RFN） | 饮料罐与广告搭配建议 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -177,8 +215,19 @@
 | **EB Garamond**（西文正文衬线） | `EBGaramond/` (`EBGaramond[wght]`, `Italic.ttf`) | Google Fonts · [google/fonts (ofl/ebgaramond)](https://github.com/google/fonts/tree/main/ofl/ebgaramond) | `SIL OFL 1.1` | 无 | 复刻十六世纪经典活字，庄园咖啡与法式气泡水优雅长文佳选。 |
 | **一点明朝体** I.Ming | `IMing/` (`I.Ming-8.10.ttf`) | `v8.10` · [ichitenfont/I.Ming](https://github.com/ichitenfont/I.Ming) | `IPA v1.0` | 遵守 IPA 改名条款 | 收录超 6 万字形（含扩展区生僻字）的经典传承明朝体，古籍雕版感极强。 |
 | **STIX Two Text**（西文学术衬线） | `STIXTwoText/` (`[wght]`, `Italic.ttf`) | Google Fonts · [google/fonts (ofl/stixtwotext)](https://github.com/google/fonts/tree/main/ofl/stixtwotext) | `SIL OFL 1.1` | `STIX` | 国际科学出版标准正文衬线，与 `STIX Two Math` 搭配做专业说明书。 |
+| **黄令东齐伋体** Qiji | `Qiji/` (`qiji-combo.ttf`) | `v0.0.4` · [LingDong-/qiji-font](https://github.com/LingDong-/qiji-font) | `SIL OFL 1.1` | `QIJI` | 还原明代木刻雕版古籍《齐伋体》真迹并合并补全字库（`7/7`），传统名茶与中式礼盒必选。 |
+| **昭源宋体** Chiron Sung HK | `ChironSungHK/` (`[wght]`, `Italic[wght].ttf`) | `v1.024` · [chiron-fonts/chiron-sung-hk](https://github.com/chiron-fonts/chiron-sung-hk) | `SIL OFL 1.1` | 无 | 传承经典印刷骨架的无极可变现代宋体，兼顾长文阅读舒适度与高端品牌质感。 |
+| **狮尾四季春 SC** Swei Spring SC | `SweiSpringSC/` (`Regular`, `Bold.ttf`) | `v1.068` · [max32002/swei-spring](https://github.com/max32002/swei-spring) | `SIL OFL 1.1` | 无额外 RFN | 基于思源宋体简明化并微圆润收角改造的简体宋体，兼具文艺书卷气与现代清爽。 |
+| **霞鹜文楷明亮体 GB** LXGW Bright | `LxgwBright/` (`Regular`, `Medium`, `Italic.ttf`) | `v26.10.22` · [lxgw/LxgwBright](https://github.com/lxgw/LxgwBright) | `SIL OFL 1.1` | `霞鹜`, `LXGW` | 将西文人文衬线 Ysabeau 与霞鹜文楷 GB 完美混排，中英双语文化画册与品牌手册利器。 |
+| **Shippori Mincho**（筑紫风明朝） | `ShipporiMincho/` (`Regular`, `Medium`, `SemiBold`, `Bold`, `ExtraBold.ttf`) | Google Fonts · [google/fonts (ofl/shipporimincho)](https://github.com/google/fonts/tree/main/ofl/shipporimincho) | `SIL OFL 1.1` | 无 | 优雅传统日系明朝体（测试集 `6/7`），笔画富有韵律，适合抹茶、清酒与日式礼盒。 |
+| **Bodoni Moda**（高奢时尚衬线） | `BodoniModa/` (`[opsz,wght]`, `Italic[opsz,wght].ttf`) | Google Fonts · [google/fonts (ofl/bodonimoda)](https://github.com/google/fonts/tree/main/ofl/bodonimoda) | `SIL OFL 1.1` | 无 | 极高对比度现代时尚杂志双轴可变衬线，美妆护肤、起泡酒与时装大片英文标配。 |
+| **Cormorant Garamond**（细衬线） | `CormorantGaramond/` (`[wght]`, `Italic[wght].ttf`) | Google Fonts · [google/fonts (ofl/cormorantgaramond)](https://github.com/google/fonts/tree/main/ofl/cormorantgaramond) | `SIL OFL 1.1` | 无 | 修长锐利具法式浪漫感的可变衬线，精品花茶、红酒标与精致品牌故事长文首选。 |
+| **Instrument Serif**（窄展示衬线） | `InstrumentSerif/` (`Regular`, `Italic.ttf`) | Google Fonts · [google/fonts (ofl/instrumentserif)](https://github.com/google/fonts/tree/main/ofl/instrumentserif) | `SIL OFL 1.1` | 无 | 修长紧凑的当代潮流杂志展示衬线，兼具复古胶片感与现代编辑杂志气质。 |
+| **Newsreader**（报刊光学衬线） | `Newsreader/` (`[opsz,wght]`, `Italic[opsz,wght].ttf`) | Google Fonts · [google/fonts (ofl/newsreader)](https://github.com/google/fonts/tree/main/ofl/newsreader) | `SIL OFL 1.1` | 无 | Production Type 打造的现代出版级可变衬线，长篇英文阅读质感出色。 |
+| **Libre Baskerville**（英伦衬线） | `LibreBaskerville/` (`[wght]`, `Italic[wght].ttf`) | Google Fonts · [google/fonts (ofl/librebaskerville)](https://github.com/google/fonts/tree/main/ofl/librebaskerville) | `SIL OFL 1.1` | `Libre Baskerville` | 经典 Baskerville 现代优化可变衬线，适合威士忌、英式红茶风味故事长文。 |
+| **Young Serif**（复古粗衬线） | `YoungSerif/` (`YoungSerif-Regular.ttf`) | Google Fonts · [google/fonts (ofl/youngserif)](https://github.com/google/fonts/tree/main/ofl/youngserif) | `SIL OFL 1.1` | 无 | 温润厚重的当代复古旧式粗衬线，极适合精品咖啡与燕麦奶新消费包装英文。 |
 
-### 05. 开源矢量图标、彩色 Emoji 与国际数学公式字体（`fonts/05-icons-symbols/`，共 5 个家族）
+### 05. 开源矢量图标、可读条形码、彩色 Emoji、乐谱与国际数学公式字体（`fonts/05-icons-symbols/`，共 14 个家族）
 
 | 字体名称 | 归档目录与核心文件 | 版本与官方仓库 | 开源协议 | 保留字体名（RFN） | 饮料罐与广告搭配建议 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -187,6 +236,15 @@
 | **Material Symbols Outlined**（谷歌图标） | `MaterialSymbols/` (`MaterialSymbolsOutlined[...].ttf`) | Google Icons · [google/material-design-icons](https://github.com/google/material-design-icons) | `Apache 2.0` | 无 RFN 限制 | 极简线性矢量图标字体，支持输入英文连字词（如 `eco`、`recycling`）直出图标。 |
 | **Noto Color Emoji**（彩色矢量 Emoji） | `NotoColorEmoji/` (`NotoColorEmoji-Regular.ttf`) | Google Fonts · [google/fonts (ofl/notocoloremoji)](https://github.com/google/fonts/tree/main/ofl/notocoloremoji) | `SIL OFL 1.1` | 无 | 现代 COLRv1 彩色矢量 Emoji，无损缩放，适合新媒体海报与社交营销物料（传统印厂交付前建议转曲或高精度栅格化）。 |
 | **STIX Two Math**（数学公式体） | `STIXTwoMath/` (`STIXTwoMath-Regular.ttf`) | Google Fonts · [google/fonts (ofl/stixtwomath)](https://github.com/google/fonts/tree/main/ofl/stixtwomath) | `SIL OFL 1.1` | `STIX` | 国际科研/数学排版标准公式字体（含 4,600+ 符号），适合科研成分表与技术手册。 |
+| **Fluent System Icons**（微软图标） | `FluentSystemIcons/` (`Regular`, `Filled.ttf`) | `v1.0` · [microsoft/fluentui-system-icons](https://github.com/microsoft/fluentui-system-icons) | `MIT` | 无 RFN 限制 | 万余枚圆角现代 UI 线性与面性桌面图标字库，商业使用与改造极度自由。 |
+| **Phosphor Icons**（多字重图标） | `PhosphorIcons/` (`Regular`, `Bold`, `Fill.ttf`) | `v2.1.2` · [phosphor-icons/web](https://github.com/phosphor-icons/web) | `MIT` | 无 RFN 限制 | 设计师青睐的高一致性开源图标库（含三套字重），适合包装信息图与 UI 界面。 |
+| **Tabler Icons**（2px 线性图标） | `TablerIcons/` (`tabler-icons.ttf`) | `v3.57.0` · [tabler/tabler-icons](https://github.com/tabler/tabler-icons) | `MIT` | 无 RFN 限制 | 收录超五千枚像素对齐 2px 线性矢量图标，电商、物流与产品功能标识极全。 |
+| **Lucide Icons**（极简社区图标） | `LucideIcons/` (`lucide.ttf`) | `v1.0` · [lucide-icons/lucide](https://github.com/lucide-icons/lucide) | `ISC`（含部分 Feather `MIT` 图标） | 无 RFN 限制 | 继承自 Feather Icons 的现代极简线性图标字库，线条均匀耐看。 |
+| **Libre Barcode 39 Text**（Code39） | `LibreBarcode39Text/` (`Regular.ttf`) | Google Fonts · [google/fonts (ofl/librebarcode39text)](https://github.com/google/fonts/tree/main/ofl/librebarcode39text) | `SIL OFL 1.1` | 无 | 输入 `*内容*` 生成带底部数字的 Code39 条码，适合潮牌视觉装饰与内部编号。 |
+| **Libre Barcode 128 Text**（Code128） | `LibreBarcode128Text/` (`Regular.ttf`) | Google Fonts · [google/fonts (ofl/librebarcode128text)](https://github.com/google/fonts/tree/main/ofl/librebarcode128text) | `SIL OFL 1.1` | 无 | 支持全 ASCII 的高密度 Code128 条码字体，工业机能风包装细节装饰佳选。 |
+| **Libre Barcode EAN13 Text**（EAN13） | `LibreBarcodeEAN13Text/` (`Regular.ttf`) | Google Fonts · [google/fonts (ofl/librebarcodeean13text)](https://github.com/google/fonts/tree/main/ofl/librebarcodeean13text) | `SIL OFL 1.1` | 无 | 排版国际商品 EAN-13 条码形态（正式零售印前须以 GS1 专业软件复核校验位）。 |
+| **Noto Music**（国际乐谱符号） | `NotoMusic/` (`NotoMusic-Regular.ttf`) | Google Fonts · [google/fonts (ofl/notomusic)](https://github.com/google/fonts/tree/main/ofl/notomusic) | `SIL OFL 1.1` | 无 | 完整收录西方五线谱、谱号与音符记号，音乐节联名与黑胶文化物料绝配。 |
+| **Noto Sans Symbols 2**（通用符号） | `NotoSansSymbols2/` (`Regular.ttf`) | Google Fonts · [google/fonts (ofl/notosanssymbols2)](https://github.com/google/fonts/tree/main/ofl/notosanssymbols2) | `SIL OFL 1.1` | 无 | 收录近三千枚气象、星象、箭头与机械指示符号，单色纯矢量可无损缩放。 |
 
 ---
 
@@ -195,7 +253,7 @@
 市场上部分高频流传的免费商用字体（如**阿里巴巴普惠体、OPPO Sans、HarmonyOS Sans、MiSans、优设标题黑、部分闭源站酷字体**），虽然声明可免费用于商业宣传，但均属于**闭源授权**而非标准开源字体：
 * 不允许对字库文件本身进行二次开发或基于修改字形重制开源字体包；
 * 授权解释权归发布企业所有，未来新版本条款可能随企业法务政策收紧。
-* 若在绝对零法务灰区的原则下从事商业饮料罐大批量生产与设计二次加工，上述 **132 个纯开源字体家族** 是最安全、最自由的基石选择。
+* 若在绝对零法务灰区的原则下从事商业饮料罐大批量生产与设计二次加工，上述 **188 个纯开源字体家族** 是最安全、最自由的基石选择。
 
 > **开源边界客观说明**：在纯正的 `SIL OFL 1.1` 中文开源字库生态中，传统“魏碑”与高成熟度简体全覆盖“汉隶”仍属行业性稀缺空白（网络上常见的部分早年免费魏碑/隶书存在版权归属争议或未采用明确开源协议，本库已严格排除）。目前库内通过带隶意笔画设计的**寒蝉宽黑体（Chill K Sans）**与常用字高覆盖的战国古篆**敬峰中山王篆（JFZSKSealScript，91/105）**作了最大限度补充。
 
@@ -205,4 +263,5 @@
 
 1. **大字转曲（Create Outlines）**：发给饮料罐印厂（易拉罐金属印制、收缩膜套标印刷）的 `.ai` / `.pdf` 文件，**务必将全部文字与矢量图标字体转曲**（若使用 `Noto Color Emoji` 彩色字库且部分传统印前 RIP 不支持 COLRv1，请在导出 PDF/印刷前预先转为 CMYK 高精度位图或拆分矢量图层），避免印厂缺字替换导致印刷事故。
 2. **小字可读性与生僻字兜底**：饮料罐背面配料表与营养成分表多印刷于弧面金属或高反光热缩膜上，建议正文最小字号不低于 **5.5pt 至 6pt**，优先选用 `思源黑体 CN Regular/Medium`、`霞鹜新晰黑` 或 `更纱黑体 UI SC`；遇到极其冷僻的人名/地名/古茶名缺字时，使用 `Plangothic P1 + P2`（遍黑体）或 `一点明朝体（I.Ming）` 进行字体栈兜底。使用 `ExtraLight`/`Light` 纤细字重时建议适当放大字号或提高对比度，避免印刷糊版或断线。
-3. **繁体/日系基准字库与预览版复核**：`ButTaiwan` 台湾开源家族（源石/源样/源云/源流/源泉）、`粉圆体`（测试集 `77/105`）、日系字库（`Dela Gothic One` / `Yuji Syuku` / `Kaisei Decol` / `Hachi Maru Pop` / `M PLUS Rounded 1c`，约 `68～73/105`）、`敬峰中山王篆`（`91/105`）与 `清松手写体 2号`、`朱雀仿宋（v0.212）` 在最终交付印厂前，务必用设计稿实际全部汉字目视检查一遍（例如实测发现清松 2 号缺“气”字，此时应改用清松 1 号或由设计师补字转曲）。
+3. **繁体/日系基准字库与预览版复核**：`ButTaiwan` 台湾开源家族（源石/源样/源云/源流/源泉/芫荽体）、`粉圆体`（测试集 `77/105`）、`莫大毛笔`（`6/7`）、`大波浪圆体`（`5/7`）、日系字库（`Dela Gothic One` / `Rampart One` / `Yuji Syuku` / `Kaisei Decol` / `Shippori Mincho` / `Hachi Maru Pop` / `M PLUS Rounded 1c` / `Yusei Magic` / `DotGothic16`）、`敬峰中山王篆`（`91/105`）与 `清松手写体 2号`、`朱雀仿宋（v0.212）` 在最终交付印厂前，务必用设计稿实际全部汉字目视检查一遍（例如实测发现清松 2 号缺“气”字，此时应改用清松 1 号或由设计师补字转曲）。
+4. **条形码字体使用边界**：`Libre Barcode 39/128/EAN13 Text` 非常适用于潮流装饰、内部仓储标签或排版示意；若用于需要商超 POS 机高速扫码结算的正式商品零售外包装条形码，请务必在出片前使用符合 GS1 国际标准的专业条码生成/校验工具核对静区留白（Quiet Zone）、条宽削减量（BWR）及校验位，避免印后扫码失灵。
