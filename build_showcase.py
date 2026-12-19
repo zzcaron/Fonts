@@ -170,6 +170,7 @@ def subset_to_woff2(
     text: str,
     target_weight: Optional[int] = None,
     cache_name: Optional[str] = None,
+    require_color: bool = False,
 ) -> Tuple[bytes, int, bool]:
     """将源字体文件按给定文本精确子集化并压缩为 WOFF2 字节流，返回 (woff2_bytes, 保留字形数, 是否含COLR)。"""
     font = load_font(str(src_path), Options())
@@ -215,8 +216,9 @@ def subset_to_woff2(
         subsetter.populate(text=text)
         subsetter.subset(font)
 
-    if is_color and ("COLR" not in font or "CPAL" not in font):
+    if require_color and is_color and ("COLR" not in font or "CPAL" not in font):
         raise RuntimeError(f"COLRv1 彩色字体 {src_path.name} 子集化后丢失 COLR/CPAL 表！")
+    is_color = "COLR" in font and "CPAL" in font
 
     glyph_order = font.getGlyphOrder()
     real_glyphs = max(0, len(glyph_order) - 1)
@@ -268,8 +270,13 @@ def build_font_faces(fonts: list[dict]) -> Tuple[str, dict]:
                 is_color = "COLR" in tt_tmp and "CPAL" in tt_tmp
                 tt_tmp.close()
             else:
+                require_color = "color-font" in (meta.get("tags") or [])
                 woff2_bytes, real_glyphs, is_color = subset_to_woff2(
-                    src_path, text, target_weight=target_wght, cache_name=cache_file
+                    src_path,
+                    text,
+                    target_weight=target_wght,
+                    cache_name=cache_file,
+                    require_color=require_color,
                 )
             if real_glyphs == 0:
                 empty_warnings.append(f"{meta['id']} ({src_path.name})")

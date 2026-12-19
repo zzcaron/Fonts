@@ -188,6 +188,20 @@
       "complianceTip": "融合未来荧黑与 Cabin 手写感的瘦高现代黑体，瓶身窄栏标签与极简副标佳选。"
     },
     {
+      "familyDir": "ChillYunmoGothic",
+      "category": "01-sans-modern",
+      "displayName": "**寒蝉云墨黑** (ChillYunmoGothic)",
+      "readmeDirCol": "`ChillYunmoGothic/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "基于思源黑体微圆角温润优化的现代中文黑体（`105/105` 全覆盖），适合温和饮品、茶饮包装与正文",
+      "complianceName": "**寒蝉云墨黑**",
+      "complianceFilesCol": "`ChillYunmoGothic/` (`ChillYunmoGothicMedium.otf`)",
+      "versionRepo": "`main` · [Warren2060/ChillYunmoGothic](https://github.com/Warren2060/ChillYunmoGothic)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "27,190 字形，常用简体 `105/105` 全覆盖；圆角处理使黑体更柔和亲和，适合奶饮与轻食包装。"
+    },
+    {
       "familyDir": "ChironHeiHK",
       "category": "01-sans-modern",
       "displayName": "**昭源黑体** (Chiron Hei HK)",
@@ -230,6 +244,20 @@
       "complianceTip": "小字号极度清晰的低对比度几何无衬线双轴可变体，极简包装副标与说明佳选。"
     },
     {
+      "familyDir": "Figtree",
+      "category": "01-sans-modern",
+      "displayName": "**Figtree**（西文温润几何 UI）",
+      "readmeDirCol": "`Figtree/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "轻松友善且保持简洁几何骨架的现代可变无衬线（含斜体），适合轻食茶饮、APP 界面与年轻消费品",
+      "complianceName": "**Figtree**",
+      "complianceFilesCol": "`Figtree/` (`Figtree-Italic[wght].ttf`, `Figtree[wght].ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/figtree)](https://github.com/google/fonts/tree/main/ofl/figtree)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "比纯几何体多一份人文温度，适合面向大众消费品与数字产品的友好英文正文。"
+    },
+    {
       "familyDir": "Geist",
       "category": "01-sans-modern",
       "displayName": "**Geist**（西文 Vercel 极简体）",
@@ -258,6 +286,20 @@
       "complianceTip": "带有传统印刷喇叭口微调的黑体，既有现代清晰度又带一丝温和复古味。"
     },
     {
+      "familyDir": "HankenGrotesk",
+      "category": "01-sans-modern",
+      "displayName": "**Hanken Grotesk**（西文新怪诞）",
+      "readmeDirCol": "`HankenGrotesk/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "干净俐落的经典新怪诞几何无衬线可变体（含斜体），适合精品咖啡、极简美妆与现代消费品英文",
+      "complianceName": "**Hanken Grotesk**",
+      "complianceFilesCol": "`HankenGrotesk/` (`HankenGrotesk-Italic[wght].ttf`, `HankenGrotesk[wght].ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/hankengrotesk)](https://github.com/google/fonts/tree/main/ofl/hankengrotesk)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "兼具瑞士克制美感与数字产品易读性，大小字号均表现稳健。"
+    },
+    {
       "familyDir": "IBMPlexSans",
       "category": "01-sans-modern",
       "displayName": "**IBM Plex Sans**（西文工业无衬线）",
@@ -270,6 +312,34 @@
       "complianceLicense": "`SIL OFL 1.1`",
       "rfn": "`Plex`",
       "complianceTip": "IBM 开源企业级双轴可变无衬线，理性精确，适合专业产品手册与科研包装。"
+    },
+    {
+      "familyDir": "InclusiveSans",
+      "category": "01-sans-modern",
+      "displayName": "**Inclusive Sans**（西文无障碍易读）",
+      "readmeDirCol": "`InclusiveSans/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "专为无障碍阅读与低视力友好设计的当代人文无衬线可变体（含斜体），适合药品、饮品说明与界面",
+      "complianceName": "**Inclusive Sans**（无障碍）",
+      "complianceFilesCol": "`InclusiveSans/` (`InclusiveSans-Italic[wght].ttf`, `InclusiveSans[wght].ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/inclusivesans)](https://github.com/google/fonts/tree/main/ofl/inclusivesans)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "开放字怀与清晰字符区分度，提升小字号与弱光环境下的英文可读性。"
+    },
+    {
+      "familyDir": "InstrumentSans",
+      "category": "01-sans-modern",
+      "displayName": "**Instrument Sans**（西文极简设计系统）",
+      "readmeDirCol": "`InstrumentSans/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "精准克制的当代新怪诞可变无衬线（字宽/字重双轴 + 斜体），极适合极简品牌官网与潮流包装英文",
+      "complianceName": "**Instrument Sans**",
+      "complianceFilesCol": "`InstrumentSans/` (`InstrumentSans-Italic[wdth,wght].ttf`, `InstrumentSans[wdth,wght].ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/instrumentsans)](https://github.com/google/fonts/tree/main/ofl/instrumentsans)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "与库内 `Instrument Serif` 同门绝配，适合现代品牌双语视觉体系。"
     },
     {
       "familyDir": "Inter",
@@ -300,6 +370,20 @@
       "complianceTip": "科学实验优化字距与字怀宽度的可读性字体，适合长段英文说明书、营养科普折页与儿童阅读物料。"
     },
     {
+      "familyDir": "Lxgw975Hei",
+      "category": "01-sans-modern",
+      "displayName": "**霞鹜 975 黑体** (LXGW 975 Hei)",
+      "readmeDirCol": "`Lxgw975Hei/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "源自思源黑体精调字面的现代简体黑体（含 `400W`/`700W` 双字重，`105/105` 全覆盖），适合包装正文与说明",
+      "complianceName": "**霞鹜 975 黑体**",
+      "complianceFilesCol": "`Lxgw975Hei/` (`LXGW975HeiSC-400W.ttf`, `LXGW975HeiSC-700W.ttf`)",
+      "versionRepo": "`26.06.20` · [lxgw/975Hei](https://github.com/lxgw/975Hei)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "`霞鹜`, `落霞孤鹜`, `LXGW`",
+      "complianceTip": "30,849 字形，覆盖标准 `400W` 与粗体 `700W` 双字重；现代利落，适合配料表与品牌手册。"
+    },
+    {
       "familyDir": "LxgwNeoXiHei",
       "category": "01-sans-modern",
       "displayName": "**霞鹜新晰黑** (LXGW Neo XiHei)",
@@ -326,6 +410,20 @@
       "complianceLicense": "`SIL OFL 1.1`",
       "rfn": "无",
       "complianceTip": "半几何现代感与柔和弧度兼备的可变无衬线，数字识别度极强，适合数据面板。"
+    },
+    {
+      "familyDir": "MaokenAssortedSans",
+      "category": "01-sans-modern",
+      "displayName": "**猫啃什锦黑** (MaokenAssortedSans)",
+      "readmeDirCol": "`MaokenAssortedSans/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "兼具干练现代感与饱满张力的开源综合黑体（`105/105` 全覆盖），适合海报标题、包装卖点与 UI 排版",
+      "complianceName": "**猫啃什锦黑**",
+      "complianceFilesCol": "`MaokenAssortedSans/` (`MaokenAssortedSans.ttf`)",
+      "versionRepo": "`v1.70` · [maoken-fonts/MaokenAssortedSans](https://github.com/maoken-fonts/MaokenAssortedSans)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "`Assorted`, `什锦`",
+      "complianceTip": "32,598 字形，常用简体 `105/105` 全覆盖；注意修改并对外分发字库时须遵守保留名规则。"
     },
     {
       "familyDir": "Montserrat",
@@ -426,6 +524,20 @@
       "complianceTip": "韩文与拉丁几何高度协调的开源 UI 黑体，韩系极简饮品与美妆首选。"
     },
     {
+      "familyDir": "ReadexPro",
+      "category": "01-sans-modern",
+      "displayName": "**Readex Pro**（西文阅读流畅体）",
+      "readmeDirCol": "`ReadexPro/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "继承 Lexend 视觉舒适度研究的双轴可变阅读无衬线，专为降低阅读拥挤感打造，适合英文长文说明",
+      "complianceName": "**Readex Pro**（阅读优化）",
+      "complianceFilesCol": "`ReadexPro/` (`ReadexPro[HEXP,wght].ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/readexpro)](https://github.com/google/fonts/tree/main/ofl/readexpro)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "`RevReading Lexend`",
+      "complianceTip": "含字重与字展（`HEXP`）双可变轴，显著缓解小字号英文长段落视觉疲劳。"
+    },
+    {
       "familyDir": "SarasaGothicSC",
       "category": "01-sans-modern",
       "displayName": "**更纱黑体 UI SC** (Sarasa UI SC)",
@@ -438,6 +550,20 @@
       "complianceLicense": "`SIL OFL 1.1`",
       "rfn": "无额外 RFN",
       "complianceTip": "中英数字混排极为工整，适合电解质水、科技感饮品成分参数表。"
+    },
+    {
+      "familyDir": "SchibstedGrotesk",
+      "category": "01-sans-modern",
+      "displayName": "**Schibsted Grotesk**（北欧编辑无衬线）",
+      "readmeDirCol": "`SchibstedGrotesk/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "北欧传媒集团开源的锐利数字编辑无衬线可变体（含斜体），适合杂志封面、品牌故事与参数排版",
+      "complianceName": "**Schibsted Grotesk**",
+      "complianceFilesCol": "`SchibstedGrotesk/` (`SchibstedGrotesk-Italic[wght].ttf`, `SchibstedGrotesk[wght].ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/schibstedgrotesk)](https://github.com/google/fonts/tree/main/ofl/schibstedgrotesk)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "拥有强烈几何辨识度与极佳屏幕清晰度，标题与正文均出彩。"
     },
     {
       "familyDir": "Sora",
@@ -650,6 +776,20 @@
       "complianceTip": "复刻十六世纪经典活字，庄园咖啡与法式气泡水优雅长文佳选。"
     },
     {
+      "familyDir": "FengYaSong",
+      "category": "02-serif-editorial",
+      "displayName": "**猫啃网风雅宋** (MaoKenWang FengYaSong)",
+      "readmeDirCol": "`FengYaSong/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "兼具古典文人风骨与现代清晰结构的开源大字库宋体（`42,568` 字形，`105/105` 全覆盖），国风礼盒与茶饮首选",
+      "complianceName": "**猫啃网风雅宋**",
+      "complianceFilesCol": "`FengYaSong/` (`MaoKenWangFengYaSong.ttf`)",
+      "versionRepo": "`v1.30` · [maoken-fonts/fengyasong](https://github.com/maoken-fonts/fengyasong)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "42,568 超大字形规模，常用简体 `105/105` 全覆盖；典雅耐看，极适合高端茶礼与文化出版。"
+    },
+    {
       "familyDir": "GenRyuMin",
       "category": "02-serif-editorial",
       "displayName": "**源流明体** (GenRyuMin2 TW)",
@@ -734,6 +874,20 @@
       "complianceTip": "修长紧凑的当代潮流杂志展示衬线，兼具复古胶片感与现代编辑杂志气质。"
     },
     {
+      "familyDir": "Italiana",
+      "category": "02-serif-editorial",
+      "displayName": "**Italiana**（意式高奢细衬线）",
+      "readmeDirCol": "`Italiana/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "源自意大利复古书法的纤细高挑时尚衬线，优雅轻盈，适合香氛、红酒、花茶与时尚画册大标题",
+      "complianceName": "**Italiana**",
+      "complianceFilesCol": "`Italiana/` (`Italiana-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/italiana)](https://github.com/google/fonts/tree/main/ofl/italiana)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "`Italiana`",
+      "complianceTip": "笔画极细，印刷于深底浅字或烫金工艺时建议适当控制最小字号避免断线。"
+    },
+    {
       "familyDir": "KaiseiDecol",
       "category": "02-serif-editorial",
       "displayName": "**Kaisei Decol**（日系装饰明朝）",
@@ -774,6 +928,20 @@
       "complianceLicense": "`SIL OFL 1.1`",
       "rfn": "`Libre Baskerville`",
       "complianceTip": "经典 Baskerville 现代优化可变衬线，适合威士忌、英式红茶风味故事长文。"
+    },
+    {
+      "familyDir": "Literata",
+      "category": "02-serif-editorial",
+      "displayName": "**Literata**（Google 图书护眼衬线）",
+      "readmeDirCol": "`Literata/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "Google Play 图书官方光学尺寸可变正文衬线（含斜体），专为长时间舒适阅读打造，适合风味手册与故事长文",
+      "complianceName": "**Literata**（图书衬线）",
+      "complianceFilesCol": "`Literata/` (`Literata-Italic[opsz,wght].ttf`, `Literata[opsz,wght].ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/literata)](https://github.com/google/fonts/tree/main/ofl/literata)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "内置光学尺寸（`opsz`）与字重双可变轴，在电子屏与纸质印刷上均极为舒适耐读。"
     },
     {
       "familyDir": "Lora",
@@ -860,6 +1028,20 @@
       "complianceTip": "优雅高对比度现代衬线，精品冷萃咖啡、法式气泡水英文大字标配。"
     },
     {
+      "familyDir": "Prata",
+      "category": "02-serif-editorial",
+      "displayName": "**Prata**（西文优雅滴水衬线）",
+      "readmeDirCol": "`Prata/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "经典 Didone 血统的柔和滴水衬线展示体，高贵平衡，适合咖啡礼盒、起泡酒与高端杂志英文主标",
+      "complianceName": "**Prata**",
+      "complianceFilesCol": "`Prata/` (`Prata-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/prata)](https://github.com/google/fonts/tree/main/ofl/prata)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "融合尖锐三角形衬线与优雅泪滴装饰，气质经典耐看。"
+    },
+    {
       "familyDir": "RobotoSlab",
       "category": "02-serif-editorial",
       "displayName": "**Roboto Slab**（西文粗衬线）",
@@ -872,6 +1054,20 @@
       "complianceLicense": "`Apache 2.0`",
       "rfn": "无 RFN 限制",
       "complianceTip": "现代机械埃及体可变字重，适合精品烘焙咖啡豆、美式零食与参数标题。"
+    },
+    {
+      "familyDir": "RozhaOne",
+      "category": "02-serif-editorial",
+      "displayName": "**Rozha One**（西文超强反差时尚衬线）",
+      "readmeDirCol": "`RozhaOne/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "极致横竖粗细反差的时尚海报展示衬线，存在感极其凌厉，适合美妆、香水、精酿与潮流杂志英文主标",
+      "complianceName": "**Rozha One**",
+      "complianceFilesCol": "`RozhaOne/` (`RozhaOne-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/rozhaone)](https://github.com/google/fonts/tree/main/ofl/rozhaone)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "粗笔饱满厚重、细笔纤如发丝，用于大字号标题极具高级戏剧张力。"
     },
     {
       "familyDir": "ShipporiMincho",
@@ -916,6 +1112,20 @@
       "complianceTip": "与思源宋体同门设计，双语品牌故事长文最佳西文正文衬线搭档。"
     },
     {
+      "familyDir": "Spectral",
+      "category": "02-serif-editorial",
+      "displayName": "**Spectral**（西文出版高雅衬线）",
+      "readmeDirCol": "`Spectral/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "Production Type 打造的五字重高雅出版衬线（含正斜体），适合精品酒标、杂志编辑与品牌故事排版",
+      "complianceName": "**Spectral**",
+      "complianceFilesCol": "`Spectral/` (`Spectral-Bold.ttf`, `Spectral-BoldItalic.ttf`, `Spectral-Italic.ttf` 等 5 文件)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/spectral)](https://github.com/google/fonts/tree/main/ofl/spectral)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "覆盖 `Regular`、`Italic`、`SemiBold`、`Bold`、`BoldItalic` 核心五款字重，比例修长优雅。"
+    },
+    {
       "familyDir": "STIXTwoText",
       "category": "02-serif-editorial",
       "displayName": "**STIX Two Text**（西文学术衬线）",
@@ -942,6 +1152,20 @@
       "complianceLicense": "`SIL OFL 1.1`",
       "rfn": "无额外 RFN",
       "complianceTip": "基于思源宋体简明化并微圆润收角改造的简体宋体，兼具文艺书卷气与现代清爽。"
+    },
+    {
+      "familyDir": "YesevaOne",
+      "category": "02-serif-editorial",
+      "displayName": "**Yeseva One**（古典浪漫展示衬线）",
+      "readmeDirCol": "`YesevaOne/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "饱满柔美的女性化古典展示衬线，曲线极具装饰韵律，适合花茶、甜品烘焙、美妆与复古礼盒英文标题",
+      "complianceName": "**Yeseva One**",
+      "complianceFilesCol": "`YesevaOne/` (`YesevaOne-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/yesevaone)](https://github.com/google/fonts/tree/main/ofl/yesevaone)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "`Yeseva`",
+      "complianceTip": "兼具饱满视觉分量与古典优雅弧线，搭配极简无衬线副标极显质感。"
     },
     {
       "familyDir": "YoungSerif",
@@ -1154,6 +1378,34 @@
       "complianceTip": "立体城市招牌全大写体（支持竖排），潮饮联名与户外大牌绝佳。"
     },
     {
+      "familyDir": "BungeeInline",
+      "category": "03-display-decorative",
+      "displayName": "**Bungee Inline**（复古内嵌线招牌）",
+      "readmeDirCol": "`BungeeInline/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "内置利落留白镂空线条的复古美式广告招牌字体，适合运动饮品、精酿酒标与潮流复古标签英文主标",
+      "complianceName": "**Bungee Inline**",
+      "complianceFilesCol": "`BungeeInline/` (`BungeeInline-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/bungeeinline)](https://github.com/google/fonts/tree/main/ofl/bungeeinline)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "镂空内嵌线结构精致干练，适合中大字号丝印与金属罐印。"
+    },
+    {
+      "familyDir": "BungeeShade",
+      "category": "03-display-decorative",
+      "displayName": "**Bungee Shade**（复古 3D 阴影招牌）",
+      "readmeDirCol": "`BungeeShade/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "纯矢量单色 3D 斜向投影立体招牌字，无需额外特效即可直出复古美式街区海报与饮品罐身英文大字",
+      "complianceName": "**Bungee Shade**",
+      "complianceFilesCol": "`BungeeShade/` (`BungeeShade-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/bungeeshade)](https://github.com/google/fonts/tree/main/ofl/bungeeshade)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "纯矢量单色阴影，比 COLR 彩字更便于传统单色专色印刷与烫印工艺。"
+    },
+    {
       "familyDir": "BungeeSpice",
       "category": "03-display-decorative",
       "displayName": "**Bungee Spice**（COLRv1 火焰渐变彩字）",
@@ -1166,6 +1418,34 @@
       "complianceLicense": "`SIL OFL 1.1`",
       "rfn": "无",
       "complianceTip": "基于 Bungee 打造的 COLRv1 火焰渐变彩色字体，新媒体海报可直接使用，传统印刷前建议栅格化。"
+    },
+    {
+      "familyDir": "BungeeTint",
+      "category": "03-display-decorative",
+      "displayName": "**Bungee Tint**（COLRv0 复古双色彩字）",
+      "readmeDirCol": "`BungeeTint/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "内置 `COLR`/`CPAL` 双色矢量层表的复古立体招牌彩字，支持网页/设计器直出复古红黑配色主标",
+      "complianceName": "**Bungee Tint**（彩字）",
+      "complianceFilesCol": "`BungeeTint/` (`BungeeTint-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/bungeetint)](https://github.com/google/fonts/tree/main/ofl/bungeetint)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "印前提醒：含 COLRv0 彩色矢量表，传统 RIP 出片前建议转高精度 CMYK 位图或拆色图层。"
+    },
+    {
+      "familyDir": "CairoPlay",
+      "category": "03-display-decorative",
+      "displayName": "**Cairo Play**（COLRv0 现代双色彩字）",
+      "readmeDirCol": "`CairoPlay/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "支持倾斜与字重双可变轴的现代几何 `COLRv0` 彩色字，清新活泼，适合数字化营销海报与年轻品牌标题",
+      "complianceName": "**Cairo Play**（彩字）",
+      "complianceFilesCol": "`CairoPlay/` (`CairoPlay[slnt,wght].ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/cairoplay)](https://github.com/google/fonts/tree/main/ofl/cairoplay)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "印前提醒：含 COLRv0 彩色层表，网页与现代设计器直出，传统印厂出片请先转图。"
     },
     {
       "familyDir": "Caprasimo",
@@ -1434,6 +1714,34 @@
       "complianceTip": "维多利亚高对比展示衬线与 COLRv1 琉璃彩绘渐变结合，极其适合香氛、美妆与精品甜点主标题。"
     },
     {
+      "familyDir": "KNBobohei",
+      "category": "03-display-decorative",
+      "displayName": "**荆南波波黑** (KN Bobohei Bold)",
+      "readmeDirCol": "`KNBobohei/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "带波浪律动感与俏皮粗重特征的 POP 商业标题黑体（`105/105` 全覆盖），适合零食饮料、电商促销与趣味海报",
+      "complianceName": "**荆南波波黑**",
+      "complianceFilesCol": "`KNBobohei/` (`KNBobohei-Bold.ttf`)",
+      "versionRepo": "`v1.710` · [maoken-fonts/KNBobohei](https://github.com/maoken-fonts/KNBobohei)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "19,802 字形，常用简体 `105/105` 全覆盖；活泼抓眼，极适合快消品与活动主标。"
+    },
+    {
+      "familyDir": "KNYuanmo",
+      "category": "03-display-decorative",
+      "displayName": "**荆南缘默体** (KN Yuanmo)",
+      "readmeDirCol": "`KNYuanmo/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "重心偏低、极粗扁圆的美术广告标题汉字（`105/105` 全覆盖），萌感与冲击力兼具，适合国潮食品包装",
+      "complianceName": "**荆南缘默体**",
+      "complianceFilesCol": "`KNYuanmo/` (`KNYuanmo-Regular.ttf`)",
+      "versionRepo": "`v0.74` · [maoken-fonts/KNYuanmo](https://github.com/maoken-fonts/KNYuanmo)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "9,495 字形，常用简体 `105/105` 全覆盖；饱满圆钝极具复古招牌与包装识别度。"
+    },
+    {
       "familyDir": "LuckiestGuy",
       "category": "03-display-decorative",
       "displayName": "**Luckiest Guy**（西文）",
@@ -1474,6 +1782,20 @@
       "complianceLicense": "`SIL OFL 1.1`",
       "rfn": "`Mantou Sans`, `饅頭黑體`",
       "complianceTip": "基于 Dela Gothic One 扩充繁简字符的厚重扁平复古大黑（实测测试集 `6/7`、常用简体 `86/105`），比原日文字体汉字覆盖更丰富，印前仍建议核字。"
+    },
+    {
+      "familyDir": "MetalMania",
+      "category": "03-display-decorative",
+      "displayName": "**Metal Mania**（重金属摇滚展示）",
+      "readmeDirCol": "`MetalMania/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "锋利尖刺装饰与哥特锋芒兼具的重金属摇滚乐队风展示体，适合音乐节、限定精酿与先锋暗黑主题包装",
+      "complianceName": "**Metal Mania**",
+      "complianceFilesCol": "`MetalMania/` (`MetalMania-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/metalmania)](https://github.com/google/fonts/tree/main/ofl/metalmania)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "尖锐利落极具叛逆张力，与深色金属易拉罐视觉绝配。"
     },
     {
       "familyDir": "Modak",
@@ -1602,6 +1924,20 @@
       "complianceTip": "日系 3D 立体阴影卡通体（日文基准，测试集 `5/7`），潮玩零食海报佳选。"
     },
     {
+      "familyDir": "ReemKufiFun",
+      "category": "03-display-decorative",
+      "displayName": "**Reem Kufi Fun**（COLRv0 现代几何彩字）",
+      "readmeDirCol": "`ReemKufiFun/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "融入活力彩绘配色与现代几何比例的可变 `COLRv0` 彩色艺术字，适合节庆海报、跨文化品牌与潮流视觉",
+      "complianceName": "**Reem Kufi Fun**（彩字）",
+      "complianceFilesCol": "`ReemKufiFun/` (`ReemKufiFun[wght].ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/reemkufifun)](https://github.com/google/fonts/tree/main/ofl/reemkufifun)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "`Josefin Sans`",
+      "complianceTip": "含可变字重与 COLRv0 彩色表；注意 RFN 源自上游 `Josefin Sans`。"
+    },
+    {
       "familyDir": "ReggaeOne",
       "category": "03-display-decorative",
       "displayName": "**Reggae One**（日系锐角狂放体）",
@@ -1644,6 +1980,20 @@
       "complianceTip": "厚重圆润日系流行黑体，适合精酿果啤、音乐节与年轻潮流物料。"
     },
     {
+      "familyDir": "RubikBrokenFax",
+      "category": "03-display-decorative",
+      "displayName": "**Rubik Broken Fax**（故障传真噪点体）",
+      "readmeDirCol": "`RubikBrokenFax/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "还原老式传真机信号干扰与错位条纹的赛博故障展示体，适合科技快闪、先锋电子与复古未来主义海报",
+      "complianceName": "**Rubik Broken Fax**",
+      "complianceFilesCol": "`RubikBrokenFax/` (`RubikBrokenFax-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/rubikbrokenfax)](https://github.com/google/fonts/tree/main/ofl/rubikbrokenfax)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "与库内 `Rubik Glitch` 形成差异化条纹故障质感，赛博美学利器。"
+    },
+    {
       "familyDir": "RubikBubbles",
       "category": "03-display-decorative",
       "displayName": "**Rubik Bubbles**（西文气泡体）",
@@ -1656,6 +2006,20 @@
       "complianceLicense": "`SIL OFL 1.1`",
       "rfn": "`Rubik`",
       "complianceTip": "带有水滴气泡吹胀轮廓的卡通体，气泡水与夏日冷饮视觉首选。"
+    },
+    {
+      "familyDir": "RubikBurned",
+      "category": "03-display-decorative",
+      "displayName": "**Rubik Burned**（灼烧裂纹做旧体）",
+      "readmeDirCol": "`RubikBurned/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "边缘焦黑侵蚀与裂纹纹理的火焰灼烧展示体，适合重烘焙咖啡、辛辣调味零食与硬核摇滚主题海报",
+      "complianceName": "**Rubik Burned**",
+      "complianceFilesCol": "`RubikBurned/` (`RubikBurned-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/rubikburned)](https://github.com/google/fonts/tree/main/ofl/rubikburned)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "轮廓边缘带强烈焦灼纹理，大字号转曲使用时张力十足。"
     },
     {
       "familyDir": "RubikDistressed",
@@ -1700,6 +2064,20 @@
       "complianceTip": "全大写等宽极厚重几何圆角字体，潮流贴纸、滑板品牌与限量数字标签利器。"
     },
     {
+      "familyDir": "RubikMoonrocks",
+      "category": "03-display-decorative",
+      "displayName": "**Rubik Moonrocks**（月球陨石肌理体）",
+      "readmeDirCol": "`RubikMoonrocks/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "带多孔岩石与月球环形山斑驳纹理的粗重展示体，适合航天联名、矿泉苏打、潮玩盲盒与趣味海报",
+      "complianceName": "**Rubik Moonrocks**",
+      "complianceFilesCol": "`RubikMoonrocks/` (`RubikMoonrocks-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/rubikmoonrocks)](https://github.com/google/fonts/tree/main/ofl/rubikmoonrocks)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "质感独特且圆润敦厚，大字号印制极其抓眼。"
+    },
+    {
       "familyDir": "RubikSprayPaint",
       "category": "03-display-decorative",
       "displayName": "**Rubik Spray Paint**（西文喷漆涂鸦）",
@@ -1712,6 +2090,34 @@
       "complianceLicense": "`SIL OFL 1.1`",
       "rfn": "无",
       "complianceTip": "模拟街头喷漆雾化飞溅边缘的矢量展示字体，转曲印刷前注意细节颗粒复杂度。"
+    },
+    {
+      "familyDir": "RubikVinyl",
+      "category": "03-display-decorative",
+      "displayName": "**Rubik Vinyl**（黑胶唱片刻纹体）",
+      "readmeDirCol": "`RubikVinyl/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "充满黑胶唱片同心圆沟槽纹理的复古音乐展示体，适合音乐联名、复古电台、酒吧特调与咖啡馆英文标题",
+      "complianceName": "**Rubik Vinyl**",
+      "complianceFilesCol": "`RubikVinyl/` (`RubikVinyl-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/rubikvinyl)](https://github.com/google/fonts/tree/main/ofl/rubikvinyl)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "内部细密同心线条纹理，建议大字号展示以保留刻纹细节。"
+    },
+    {
+      "familyDir": "RubikWetPaint",
+      "category": "03-display-decorative",
+      "displayName": "**Rubik Wet Paint**（湿润滴漆涂鸦体）",
+      "readmeDirCol": "`RubikWetPaint/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "模拟未干油漆自然垂落滴流效果的街头涂鸦展示体，适合万圣节限定、街头潮牌与酷炫精酿英文点缀",
+      "complianceName": "**Rubik Wet Paint**",
+      "complianceFilesCol": "`RubikWetPaint/` (`RubikWetPaint-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/rubikwetpaint)](https://github.com/google/fonts/tree/main/ofl/rubikwetpaint)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "细节丰富极具视觉记忆点，建议用于大字号主视觉锚点。"
     },
     {
       "familyDir": "RussoOne",
@@ -1798,6 +2204,20 @@
       "complianceTip": "70 年代波普波浪风饱满斜体，复古汽水与音乐节联名首选。"
     },
     {
+      "familyDir": "SixtyfourConvergence",
+      "category": "03-display-decorative",
+      "displayName": "**Sixtyfour Convergence**（COLRv1 立体像素彩字）",
+      "readmeDirCol": "`SixtyfourConvergence/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "支持四轴可变与 `COLRv1` 渐变彩层的先锋立体像素矢量字，赛博潮玩、电子音乐与游戏宣传直出神器",
+      "complianceName": "**Sixtyfour Convergence**（彩字）",
+      "complianceFilesCol": "`SixtyfourConvergence/` (`SixtyfourConvergence[BLED,SCAN,XELA,YELA].ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/sixtyfourconvergence)](https://github.com/google/fonts/tree/main/ofl/sixtyfourconvergence)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "印前提醒：含 COLRv1 渐变矢量表，请勿破坏性实例化并在传统印刷前栅格化/分色处理。"
+    },
+    {
       "familyDir": "SmileySans",
       "category": "03-display-decorative",
       "displayName": "**得意黑** (Smiley Sans)",
@@ -1810,6 +2230,20 @@
       "complianceLicense": "`SIL OFL 1.1`",
       "rfn": "`Smiley`, `得意黑`",
       "complianceTip": "窄斜体，气泡水、运动潮饮主品名与促销大字首选。"
+    },
+    {
+      "familyDir": "StardosStencil",
+      "category": "03-display-decorative",
+      "displayName": "**Stardos Stencil**（复古衬线喷漆模版）",
+      "readmeDirCol": "`StardosStencil/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "结合军工镂空模版与古典粗衬线的双字重展示体（`Regular`/`Bold`），适合户外露营、工装与精酿标签",
+      "complianceName": "**Stardos Stencil**",
+      "complianceFilesCol": "`StardosStencil/` (`StardosStencil-Bold.ttf`, `StardosStencil-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/stardosstencil)](https://github.com/google/fonts/tree/main/ofl/stardosstencil)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "`Stardos`, `Stardos Stencil`",
+      "complianceTip": "比纯无衬线军工体更具粗犷复古韵味，咖啡袋与户外水壶包装极搭。"
     },
     {
       "familyDir": "Stick",
@@ -1952,6 +2386,20 @@
       "complianceTip": "极宽字面配独特几何圆角切口可变体，数字潮牌与精酿罐身视觉张力十足。"
     },
     {
+      "familyDir": "UnboundedSans",
+      "category": "03-display-decorative",
+      "displayName": "**无界黑** (Unbounded Sans)",
+      "readmeDirCol": "`UnboundedSans/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "超宽扁张力的开源现代中文展示黑体（`105/105` 全覆盖），力量感爆棚，适合潮流海报、潮饮与主 KV 大字",
+      "complianceName": "**无界黑**",
+      "complianceFilesCol": "`UnboundedSans/` (`UnboundedSans-Regular.ttf`)",
+      "versionRepo": "`v1.100` · [maoken-fonts/unbounded-sans](https://github.com/maoken-fonts/unbounded-sans)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "13,931 字形，常用简体 `105/105` 全覆盖；宽体几何结构赋予极强现代先锋气场。"
+    },
+    {
       "familyDir": "UnifrakturMaguntia",
       "category": "03-display-decorative",
       "displayName": "**UnifrakturMaguntia**（西文哥特）",
@@ -1964,6 +2412,20 @@
       "complianceLicense": "`SIL OFL 1.1`",
       "rfn": "`UnifrakturMaguntia`",
       "complianceTip": "纯正德式黑体字（Fraktur），黑啤、修道院精酿酒标首选。"
+    },
+    {
+      "familyDir": "Wallpoet",
+      "category": "03-display-decorative",
+      "displayName": "**Wallpoet**（硬核几何机甲模版）",
+      "readmeDirCol": "`Wallpoet/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "带棱角切割与模版断裂感的重型几何科幻展示体，适合电竞外设、机甲模型、功能能量饮与赛博海报",
+      "complianceName": "**Wallpoet**",
+      "complianceFilesCol": "`Wallpoet/` (`Wallpoet-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/wallpoet)](https://github.com/google/fonts/tree/main/ofl/wallpoet)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "`Wallpoet`",
+      "complianceTip": "极具工业装甲与航天舱门编号气息，纯大写数字排版尤其炸裂。"
     },
     {
       "familyDir": "WDXLLubrifontSC",
@@ -2120,6 +2582,20 @@
       "complianceTip": "与库内志莽行书、流江毛草同源的 Google Fonts 官方 OFL 毛笔行草体（简体 `105/105`），笔意连贯飘逸。"
     },
     {
+      "familyDir": "LxgwSeal",
+      "category": "04-calligraphy-antique",
+      "displayName": "**霞鹜篆书** (LXGW Seal · alpha)",
+      "readmeDirCol": "`LxgwSeal/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "兼容 Unicode 小篆区块的开源古篆实验项目（**预览版 302 字形 / 207 汉字，常用简体 `26/105`**），印章与单字装饰用",
+      "complianceName": "**霞鹜篆书**（alpha）",
+      "complianceFilesCol": "`LxgwSeal/` (`LXGWSeal-Regular.ttf`)",
+      "versionRepo": "`v0.001-alpha.10.8` · [lxgw/LxgwSeal](https://github.com/lxgw/LxgwSeal)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "`霞鹜`, `落霞孤鹜`, `LXGW`",
+      "complianceTip": "早期 alpha 预览版（实测 207 汉字，常用简体 `26/105`），出片前务必核验文案所需单字是否齐全。"
+    },
+    {
       "familyDir": "LxgwWenKai",
       "category": "04-calligraphy-antique",
       "displayName": "**霞鹜文楷** (LXGW WenKai)",
@@ -2146,6 +2622,20 @@
       "complianceLicense": "`SIL OFL 1.1`",
       "rfn": "`霞鹜`, `LXGW` 等（含附加允许）",
       "complianceTip": "比文楷更粗厚有力的现代楷书，适合作中式茶饮的罐身核心大字标题。"
+    },
+    {
+      "familyDir": "MaokenYingBiKaiShu",
+      "category": "04-calligraphy-antique",
+      "displayName": "**猫啃硬笔楷书简体** (MaokenYingBiKaiShuJ)",
+      "readmeDirCol": "`MaokenYingBiKaiShu/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "端正清爽的开源硬笔正楷简体字库（`7,672` 字形，`105/105` 全覆盖），适合国风说明、书法教学与文艺信笺",
+      "complianceName": "**猫啃硬笔楷书**",
+      "complianceFilesCol": "`MaokenYingBiKaiShu/` (`MaokenYingBiKaiShuJ_0.20.ttf`)",
+      "versionRepo": "`v0.20` · [maoken-fonts/MaokenYingBiKaiShuJ](https://github.com/maoken-fonts/MaokenYingBiKaiShuJ)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "常用简体 `105/105` 全覆盖；兼顾钢笔楷书锋芒与现代正文易读性（仅 1 枚私用区符号含 COLRv0 表，正文为纯单色矢量）。"
     },
     {
       "familyDir": "MaShanZheng",
@@ -2314,6 +2804,34 @@
       "complianceLicense": "`SIL OFL 1.1`",
       "rfn": "无额外 RFN",
       "complianceTip": "古典雕版仿宋美感（技术预览版，印前需核对生僻字是否缺字）。"
+    },
+    {
+      "familyDir": "AlexBrush",
+      "category": "05-handwriting-cartoon",
+      "displayName": "**Alex Brush**（流畅现代手写花体）",
+      "readmeDirCol": "`AlexBrush/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "兼顾华丽刷笔韵律与高易读性的开源英文手写体，上伸下延克制整齐，适合包装品牌签名与礼盒标语",
+      "complianceName": "**Alex Brush**",
+      "complianceFilesCol": "`AlexBrush/` (`AlexBrush-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/alexbrush)](https://github.com/google/fonts/tree/main/ofl/alexbrush)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "比传统花体更容易辨识，行距紧凑排版友好，精品烘焙与花茶英文利器。"
+    },
+    {
+      "familyDir": "Allura",
+      "category": "05-handwriting-cartoon",
+      "displayName": "**Allura**（浪漫柔美连笔花体）",
+      "readmeDirCol": "`Allura/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "温柔简约的当代法式连笔手写花体，装饰克制、读感轻盈，适合美妆护肤、气泡香槟与甜点包装英文",
+      "complianceName": "**Allura**",
+      "complianceFilesCol": "`Allura/` (`Allura-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/allura)](https://github.com/google/fonts/tree/main/ofl/allura)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "字形圆润连贯，极适合小段浪漫英文副标题点缀。"
     },
     {
       "familyDir": "BlackSugarPlumCandy",
@@ -2512,6 +3030,20 @@
       "complianceTip": "基于 Klee One 调整的手写楷体（偏繁体基准，测试集 `5/7`），适合文艺读物与手写签。"
     },
     {
+      "familyDir": "Italianno",
+      "category": "05-handwriting-cartoon",
+      "displayName": "**Italianno**（意式纤细手写花体）",
+      "readmeDirCol": "`Italianno/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "极具意式风情与手工墨水韵味的纤细连笔花体，适合精品咖啡、手工巧克力、意面与沙龙品牌英文",
+      "complianceName": "**Italianno**",
+      "complianceFilesCol": "`Italianno/` (`Italianno-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/italianno)](https://github.com/google/fonts/tree/main/ofl/italianno)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "带有干净的钢笔粗细提按对比，气质精致复古。"
+    },
+    {
       "familyDir": "JasonHandwriting",
       "category": "05-handwriting-cartoon",
       "displayName": "**清松手写体** (JasonHandwriting)",
@@ -2540,6 +3072,34 @@
       "complianceTip": "圆润憨态韩系手写毛刷体，适合韩风果茶、酸奶与软糖零食包装。"
     },
     {
+      "familyDir": "KaushanScript",
+      "category": "05-handwriting-cartoon",
+      "displayName": "**Kaushan Script**（动感粗毛刷手写）",
+      "readmeDirCol": "`KaushanScript/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "充满力量与速度感的动态粗刷手写体，不羁洒脱，适合户外运动、精酿啤酒、精烤汉堡与潮饮标语",
+      "complianceName": "**Kaushan Script**",
+      "complianceFilesCol": "`KaushanScript/` (`KaushanScript-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/kaushanscript)](https://github.com/google/fonts/tree/main/ofl/kaushanscript)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "`Kaushan Script`",
+      "complianceTip": "笔触粗犷豪迈，与清爽几何无衬线混排反差极佳。"
+    },
+    {
+      "familyDir": "KNMaiyuan",
+      "category": "05-handwriting-cartoon",
+      "displayName": "**荆南麦圆体** (KN Maiyuan)",
+      "readmeDirCol": "`KNMaiyuan/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "横竖粗细均一、萌系治愈的开源中文手写圆体（`17,491` 字形，`105/105` 全覆盖），适合零食、奶茶与亲子物料",
+      "complianceName": "**荆南麦圆体**",
+      "complianceFilesCol": "`KNMaiyuan/` (`KNMaiyuan-Regular.ttf`)",
+      "versionRepo": "`v1.20` · [maoken-fonts/KNMaiyuan](https://github.com/maoken-fonts/KNMaiyuan)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "17,491 字形，常用简体 `105/105` 全覆盖；甜美亲切，快消与年轻社交图文高频佳选。"
+    },
+    {
       "familyDir": "KurewaGothic",
       "category": "05-handwriting-cartoon",
       "displayName": "**苦累蛙圆体** (Kurewa Gothic)",
@@ -2566,6 +3126,20 @@
       "complianceLicense": "`SIL OFL 1.1`",
       "rfn": "`Lobster`",
       "complianceTip": "经典粗圆复古连笔草书展示体，甜品、复古汽水英文高频用字。"
+    },
+    {
+      "familyDir": "Lxgw975Yuan",
+      "category": "05-handwriting-cartoon",
+      "displayName": "**霞鹜 975 圆体** (LXGW 975 Yuan)",
+      "readmeDirCol": "`Lxgw975Yuan/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "融合思源黑体与狮尾圆体优点的开源现代中文圆体（含 `400W`/`700W` 双字重，`105/105` 全覆盖），温柔利落",
+      "complianceName": "**霞鹜 975 圆体**",
+      "complianceFilesCol": "`Lxgw975Yuan/` (`LXGW975YuanSC-400W.ttf`, `LXGW975YuanSC-700W.ttf`)",
+      "versionRepo": "`26.07.26` · [lxgw/975Yuan](https://github.com/lxgw/975Yuan)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "`霞鹜`, `落霞孤鹜`, `LXGW`",
+      "complianceTip": "30,661 字形，双字重覆盖广泛；比普通卡通圆体更现代克制，兼具可爱与可读性。"
     },
     {
       "familyDir": "MarukoGothic",
@@ -2680,6 +3254,20 @@
       "complianceTip": "街头粗马克笔手写体，涂鸦风、滑板潮饮与联名限定广告极具个性。"
     },
     {
+      "familyDir": "PinyonScript",
+      "category": "05-handwriting-cartoon",
+      "displayName": "**Pinyon Script**（皇室鹅毛花体）",
+      "readmeDirCol": "`PinyonScript/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "经典倾斜浪漫的古典鹅毛笔花体，连笔极其华丽飘逸，适合红酒庄园、高端香水礼盒与婚礼请柬英文",
+      "complianceName": "**Pinyon Script**",
+      "complianceFilesCol": "`PinyonScript/` (`PinyonScript-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/pinyonscript)](https://github.com/google/fonts/tree/main/ofl/pinyonscript)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "典型 Copperplate 风格高倾斜连笔花体，大字号标题搭配极简衬线副标尽显贵气。"
+    },
+    {
       "familyDir": "PopGothic",
       "category": "05-handwriting-cartoon",
       "displayName": "**大波浪圆体** (PopGothic)",
@@ -2734,6 +3322,20 @@
       "complianceLicense": "`SIL OFL 1.1`",
       "rfn": "无",
       "complianceTip": "极简单线复古签名体，高定香水、植物系饮品轻奢质感突出。"
+    },
+    {
+      "familyDir": "Satisfy",
+      "category": "05-handwriting-cartoon",
+      "displayName": "**Satisfy**（美式复古霓虹连笔）",
+      "readmeDirCol": "`Satisfy/`",
+      "license": "`Apache 2.0`",
+      "readmeUsage": "经典美式 50 年代复古画报连笔手写体（`Apache 2.0` 极度宽松），适合苏打汽水、咖啡馆与复古冰淇淋包装",
+      "complianceName": "**Satisfy**",
+      "complianceFilesCol": "`Satisfy/` (`Satisfy-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (apache/satisfy)](https://github.com/google/fonts/tree/main/apache/satisfy)",
+      "complianceLicense": "`Apache 2.0`",
+      "rfn": "无",
+      "complianceTip": "`Apache 2.0` 协议无 RFN 限制，商业广告、转曲二次设计与衍生使用均极其自由。"
     },
     {
       "familyDir": "TitanOne",
@@ -2862,6 +3464,20 @@
       "complianceTip": "经典 Courier 打字机字体的现代高清优化版，兼具打字机韵味与极佳正文印刷清晰度。"
     },
     {
+      "familyDir": "CutiveMono",
+      "category": "06-monospace-code",
+      "displayName": "**Cutive Mono**（经典机械打字机）",
+      "readmeDirCol": "`CutiveMono/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "还原 20 世纪老式机械打字机墨印韵味的经典衬线等宽体，适合牛皮纸包装、复古咖啡溯源卡与影视剧本",
+      "complianceName": "**Cutive Mono**",
+      "complianceFilesCol": "`CutiveMono/` (`CutiveMono-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/cutivemono)](https://github.com/google/fonts/tree/main/ofl/cutivemono)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "比做旧故障打字机更干净优雅，适合需要“文艺打字机感”的长段英文说明。"
+    },
+    {
       "familyDir": "FiraCode",
       "category": "06-monospace-code",
       "displayName": "**Fira Code**（西文编程连字等宽）",
@@ -2904,6 +3520,34 @@
       "complianceTip": "带有优雅人文机械感与斜体细节的等宽家族，适合生产批号与精密规格标签。"
     },
     {
+      "familyDir": "Inconsolata",
+      "category": "06-monospace-code",
+      "displayName": "**Inconsolata**（人文编程等宽）",
+      "readmeDirCol": "`Inconsolata/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "开源界长盛不衰的人文几何编程等宽字体（字宽/字重双轴可变），曲线温润易读，适合技术文档与极简参数",
+      "complianceName": "**Inconsolata**",
+      "complianceFilesCol": "`Inconsolata/` (`Inconsolata[wdth,wght].ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/inconsolata)](https://github.com/google/fonts/tree/main/ofl/inconsolata)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "双轴可变版本灵活适配窄栏标签、技术手册与代码块排版。"
+    },
+    {
+      "familyDir": "IntelOneMono",
+      "category": "06-monospace-code",
+      "displayName": "**Intel One Mono**（英特尔开发者等宽）",
+      "readmeDirCol": "`IntelOneMono/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "Intel 官方与 Frere-Jones 联合打造的高清晰开发者等宽（5 核心字重），专为低视力与防混淆阅读优化",
+      "complianceName": "**Intel One Mono**",
+      "complianceFilesCol": "`IntelOneMono/` (`IntelOneMono-Bold.ttf`, `IntelOneMono-BoldItalic.ttf`, `IntelOneMono-Italic.ttf` 等 5 文件)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/intelonemono)](https://github.com/google/fonts/tree/main/ofl/intelonemono)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "`Intel`",
+      "complianceTip": "兼具专业代码高辨识与无障碍易读特征；RFN 为 `Intel`。"
+    },
+    {
       "familyDir": "JetBrainsMono",
       "category": "06-monospace-code",
       "displayName": "**JetBrains Mono**（西文等宽）",
@@ -2918,6 +3562,20 @@
       "complianceTip": "含正斜体，字符区分度极高的工业等宽字体，适合条码与配料数字。"
     },
     {
+      "familyDir": "MajorMonoDisplay",
+      "category": "06-monospace-code",
+      "displayName": "**Major Mono Display**（先锋解构等宽）",
+      "readmeDirCol": "`MajorMonoDisplay/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "极具建筑解构与未来实验美感的几何等宽展示体，大写字母艺术化变体惊艳，适合潮牌海报与唱片封面",
+      "complianceName": "**Major Mono Display**",
+      "complianceFilesCol": "`MajorMonoDisplay/` (`MajorMonoDisplay-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/majormonodisplay)](https://github.com/google/fonts/tree/main/ofl/majormonodisplay)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "极具辨识度的先锋极客展示字体，适合极少字母的品牌主视觉或副标编号。"
+    },
+    {
       "familyDir": "MapleMonoCN",
       "category": "06-monospace-code",
       "displayName": "**Maple Mono CN**（中英等宽）",
@@ -2930,6 +3588,34 @@
       "complianceLicense": "`SIL OFL 1.1`",
       "rfn": "`Maple Mono`",
       "complianceTip": "中英文 2:1 严格对齐圆角等宽体，成分参数表与科技感排版绝配。"
+    },
+    {
+      "familyDir": "MartianMono",
+      "category": "06-monospace-code",
+      "displayName": "**Martian Mono**（硬核粗犷赛博等宽）",
+      "readmeDirCol": "`MartianMono/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "Evil Martians 打造的硬朗宽大双轴可变等宽字体（字宽/字重），极具工业铭牌、机能潮牌与参数表质感",
+      "complianceName": "**Martian Mono**",
+      "complianceFilesCol": "`MartianMono/` (`MartianMono[wdth,wght].ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/martianmono)](https://github.com/google/fonts/tree/main/ofl/martianmono)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "比普通细等宽更有视觉存在感，非常适合作为科技饮品营养标签与编号主标。"
+    },
+    {
+      "familyDir": "MonaspaceNeon",
+      "category": "06-monospace-code",
+      "displayName": "**Monaspace Neon**（GitHub 纹理修复等宽）",
+      "readmeDirCol": "`MonaspaceNeon/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "GitHub Next 出品的新一代程序员等宽家族（`Regular`/`Bold`/`Italic`/`BoldItalic` OTF），首创纹理修复提升可读性",
+      "complianceName": "**Monaspace Neon**",
+      "complianceFilesCol": "`MonaspaceNeon/` (`MonaspaceNeon-Bold.otf`, `MonaspaceNeon-BoldItalic.otf`, `MonaspaceNeon-Italic.otf` 等 4 文件)",
+      "versionRepo": "`v1.101` · [githubnext/monaspace](https://github.com/githubnext/monaspace)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "`Monaspace`, `Neon` 等",
+      "complianceTip": "注意 RFN 包含 `Monaspace` 及其五种子家族名；科技品牌包装与代码展示标杆级等宽。"
     },
     {
       "familyDir": "ShareTechMono",
@@ -2960,6 +3646,20 @@
       "complianceTip": "Apache 2.0 极宽松授权的老式打字机斑驳墨迹体，档案标签与复古咖啡盒英文首选。"
     },
     {
+      "familyDir": "VictorMono",
+      "category": "06-monospace-code",
+      "displayName": "**Victor Mono**（西文连字手写斜体等宽）",
+      "readmeDirCol": "`VictorMono/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "纤细优雅、配备真手写连笔斜体的开发者可变等宽体（正斜双 VF），适合极客品牌手册与代码截屏海报",
+      "complianceName": "**Victor Mono**",
+      "complianceFilesCol": "`VictorMono/` (`VictorMono-Italic[wght].ttf`, `VictorMono[wght].ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/victormono)](https://github.com/google/fonts/tree/main/ofl/victormono)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "纤细比例优雅独特，搭配其斜体版形成鲜明视觉节奏。"
+    },
+    {
       "familyDir": "ArkPixel",
       "category": "07-pixel-retro",
       "displayName": "**方舟像素字体** (Ark Pixel 12px 简体)",
@@ -2986,6 +3686,20 @@
       "complianceLicense": "`SIL OFL 1.1`",
       "rfn": "`ChillBitmap`",
       "complianceTip": "`7px` 与 `16px` 双精度像素点阵（简体 `105/105`），满足硬核与高清复古需求。"
+    },
+    {
+      "familyDir": "ChillMoonmono",
+      "category": "07-pixel-retro",
+      "displayName": "**寒蝉月影等宽像素** (ChillMoonMono)",
+      "readmeDirCol": "`ChillMoonmono/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "原创带手写温度的人文西文等宽像素字体（908 字形），适合复古终端、像素独立游戏 UI 与潮流编号标签",
+      "complianceName": "**寒蝉月影像素**",
+      "complianceFilesCol": "`ChillMoonmono/` (`ChillMoonMono.otf`)",
+      "versionRepo": "`v1.000` · [Warren2060/ChillMoonmono](https://github.com/Warren2060/ChillMoonmono)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "经核验含 908 个拉丁/符号字形（纯西文/数字像素等宽，无汉字），适合英文像素 UI 与标签。"
     },
     {
       "familyDir": "Cubic11",
@@ -3016,6 +3730,20 @@
       "complianceTip": "经典 `16x16` 复古掌机点阵黑体（日文基准，测试集 `5/7`），电子宠物与街机感。"
     },
     {
+      "familyDir": "Doto",
+      "category": "07-pixel-retro",
+      "displayName": "**Doto**（Nothing 风圆点矩阵可变体）",
+      "readmeDirCol": "`Doto/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "以圆形 LED 点阵排布打造的极简先锋双轴可变体（圆度/字重），浓厚 Nothing 科技硬件与机场翻牌美学",
+      "complianceName": "**Doto**",
+      "complianceFilesCol": "`Doto/` (`Doto[ROND,wght].ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/doto)](https://github.com/google/fonts/tree/main/ofl/doto)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "当代数码硬件与功能饮料包装极具辨识度的点阵新贵。"
+    },
+    {
       "familyDir": "DSEG",
       "category": "07-pixel-retro",
       "displayName": "**DSEG**（7段/14段数码管）",
@@ -3042,6 +3770,62 @@
       "complianceLicense": "`SIL OFL 1.1`",
       "rfn": "无额外 RFN",
       "complianceTip": "`12px` 大陆简体专版像素黑体（含比例与等宽版，简体 `105/105`）。"
+    },
+    {
+      "familyDir": "Handjet",
+      "category": "07-pixel-retro",
+      "displayName": "**Handjet**（喷码点阵可变体）",
+      "readmeDirCol": "`Handjet/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "模拟工业喷墨打码机与 LED 点阵的多轴可变像素体（支持点形与栅格轴），冷链、潮饮与工业潮牌神级字体",
+      "complianceName": "**Handjet**",
+      "complianceFilesCol": "`Handjet/` (`Handjet[ELGR,ELSH,wght].ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/handjet)](https://github.com/google/fonts/tree/main/ofl/handjet)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "内置 `ELGR`/`ELSH`/`wght` 轴，可自由在圆点、菱形、方块喷码颗粒之间切换。"
+    },
+    {
+      "familyDir": "Jacquard12",
+      "category": "07-pixel-retro",
+      "displayName": "**Jacquard 12**（像素黑体哥特）",
+      "readmeDirCol": "`Jacquard12/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "将中世纪哥特 Blackletter 与 12px 像素织机网格大胆碰撞的创意展示体，RPG 游戏与暗黑潮牌绝配",
+      "complianceName": "**Jacquard 12**",
+      "complianceFilesCol": "`Jacquard12/` (`Jacquard12-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/jacquard12)](https://github.com/google/fonts/tree/main/ofl/jacquard12)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "兼具像素复古与古典哥特锋芒，极其适合潮流联名与电子音乐海报。"
+    },
+    {
+      "familyDir": "Micro5",
+      "category": "07-pixel-retro",
+      "displayName": "**Micro 5**（微型液晶像素）",
+      "readmeDirCol": "`Micro5/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "专为极小字号与狭窄空间打造的紧凑 5px 电子表像素体，适合日期批号、复古硬件铭牌与数字角标",
+      "complianceName": "**Micro 5**",
+      "complianceFilesCol": "`Micro5/` (`Micro5-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/micro5)](https://github.com/google/fonts/tree/main/ofl/micro5)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "方正紧凑极具 80 年代电子手表与计算器屏幕韵味。"
+    },
+    {
+      "familyDir": "PixelifySans",
+      "category": "07-pixel-retro",
+      "displayName": "**Pixelify Sans**（现代可变像素无衬线）",
+      "readmeDirCol": "`PixelifySans/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "最受欢迎的现代可变像素无衬线之一，字重平滑可调，适合复古游戏联动、潮玩包装与数码像素风海报",
+      "complianceName": "**Pixelify Sans**",
+      "complianceFilesCol": "`PixelifySans/` (`PixelifySans[wght].ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/pixelifysans)](https://github.com/google/fonts/tree/main/ofl/pixelifysans)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "在保持硬朗阶梯像素轮廓的同时拥有现代清晰比例，极易融入当代平面设计。"
     },
     {
       "familyDir": "PressStart2P",
@@ -3072,6 +3856,34 @@
       "complianceTip": "专为小字号像素网格设计的高清 8-bit 复古英文，游戏联名与参数小标绝佳。"
     },
     {
+      "familyDir": "Sixtyfour",
+      "category": "07-pixel-retro",
+      "displayName": "**Sixtyfour**（C64 复古扫描线等宽像素）",
+      "readmeDirCol": "`Sixtyfour/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "致敬 Commodore 64 经典 8-bit 计算机的扫描线可变像素等宽体，含光晕/扫描线轴，复古蒸汽波绝配",
+      "complianceName": "**Sixtyfour**",
+      "complianceFilesCol": "`Sixtyfour/` (`Sixtyfour[BLED,SCAN].ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/sixtyfour)](https://github.com/google/fonts/tree/main/ofl/sixtyfour)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "与彩字版 `Sixtyfour Convergence` 同门，纯单色矢量版本更方便印刷与转曲。"
+    },
+    {
+      "familyDir": "Tiny5",
+      "category": "07-pixel-retro",
+      "displayName": "**Tiny5**（超紧凑 5px 极限像素）",
+      "readmeDirCol": "`Tiny5/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "极致 5×5 像素网格构成的多轴可变点阵字体（含斜体），支持颗粒圆润/抖动等趣味轴，微缩数码感爆棚",
+      "complianceName": "**Tiny5**",
+      "complianceFilesCol": "`Tiny5/` (`Tiny5-Italic[BLED,JITT,ROND,wdth,wght].ttf`, `Tiny5[BLED,JITT,ROND,wdth,wght].ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/tiny5)](https://github.com/google/fonts/tree/main/ofl/tiny5)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "含 `BLED`/`JITT`/`ROND`/`wdth`/`wght` 五大创意轴，玩法极为丰富。"
+    },
+    {
       "familyDir": "VT323",
       "category": "07-pixel-retro",
       "displayName": "**VT323**（西文 CRT 终端像素）",
@@ -3084,6 +3896,48 @@
       "complianceLicense": "`SIL OFL 1.1`",
       "rfn": "无",
       "complianceTip": "复刻 DEC VT320 文本终端屏幕扫描线像素感，赛博朋克与复古电子产品风点缀。"
+    },
+    {
+      "familyDir": "BootstrapIcons",
+      "category": "08-icons-symbols",
+      "displayName": "**Bootstrap Icons**（官方开源图标库）",
+      "readmeDirCol": "`BootstrapIcons/`",
+      "license": "`MIT`",
+      "readmeUsage": "Bootstrap 官方维护的 2,077 枚高质量统一风格矢量图标字体（官方发布 `.woff2`），`MIT` 协议商业自由度极高",
+      "complianceName": "**Bootstrap Icons**",
+      "complianceFilesCol": "`BootstrapIcons/` (`bootstrap-icons.woff2`)",
+      "versionRepo": "`latest` · [twbs/icons](https://github.com/twbs/icons)",
+      "complianceLicense": "`MIT`",
+      "rfn": "无",
+      "complianceTip": "`MIT` 协议无 RFN 限制；含海量电商、社交、天气、UI、导航与工具图标，支持网页直引与转曲应用。"
+    },
+    {
+      "familyDir": "Boxicons",
+      "category": "08-icons-symbols",
+      "displayName": "**Boxicons**（商业极简矢量图标）",
+      "readmeDirCol": "`Boxicons/`",
+      "license": "`MIT`",
+      "readmeUsage": "含 1,638 枚简洁清爽商业级矢量图标（`.ttf`），线条干净统一，适合网页、SaaS 产品与品牌手册",
+      "complianceName": "**Boxicons**",
+      "complianceFilesCol": "`Boxicons/` (`boxicons.ttf`)",
+      "versionRepo": "`latest` · [atisawd/boxicons](https://github.com/atisawd/boxicons)",
+      "complianceLicense": "`MIT`",
+      "rfn": "无",
+      "complianceTip": "`MIT` 协议无 RFN 限制；含常规、填充与常见品牌分类图标。"
+    },
+    {
+      "familyDir": "Devicon",
+      "category": "08-icons-symbols",
+      "displayName": "**Devicon**（编程语言与技术栈图标）",
+      "readmeDirCol": "`Devicon/`",
+      "license": "`MIT`",
+      "readmeUsage": "专为开发者打造的 1,360 枚编程语言、框架、云服务与开发工具图标字体（`.ttf`），技术大会与文档神器",
+      "complianceName": "**Devicon**",
+      "complianceFilesCol": "`Devicon/` (`devicon.ttf`)",
+      "versionRepo": "`master` · [devicons/devicon](https://github.com/devicons/devicon)",
+      "complianceLicense": "`MIT`",
+      "rfn": "无",
+      "complianceTip": "`MIT` 协议开源（涉及第三方品牌标识时仅用于指向对应技术产品，勿用作自有商标）。"
     },
     {
       "familyDir": "FluentSystemIcons",
@@ -3112,6 +3966,20 @@
       "complianceLicense": "`SIL OFL 1.1`",
       "rfn": "`Font Awesome`",
       "complianceTip": "全球通用图标字库（仅收录 OFL 授权的桌面字体），涵盖水瓶、环保、认证图标。"
+    },
+    {
+      "familyDir": "Ionicons",
+      "category": "08-icons-symbols",
+      "displayName": "**Ionicons**（跨平台极简图标）",
+      "readmeDirCol": "`Ionicons/`",
+      "license": "`MIT`",
+      "readmeUsage": "Ionic 团队打造的高辨识度 699 枚跨平台移动端矢量图标字体（`.ttf`），几何匀称干净",
+      "complianceName": "**Ionicons**",
+      "complianceFilesCol": "`Ionicons/` (`ionicons.ttf`)",
+      "versionRepo": "`v4.6.3` · [ionic-team/ionicons](https://github.com/ionic-team/ionicons)",
+      "complianceLicense": "`MIT`",
+      "rfn": "无",
+      "complianceTip": "`MIT` 协议无 RFN 限制；线条清晰锐利，适合移动端产品展示图与设计说明。"
     },
     {
       "familyDir": "LibreBarcode128Text",
@@ -3224,6 +4092,48 @@
       "complianceLicense": "`SIL OFL 1.1`",
       "rfn": "无",
       "complianceTip": "完整收录西方五线谱、谱号与音符记号，音乐节联名与黑胶文化物料绝配。"
+    },
+    {
+      "familyDir": "NotoSansEgyptianHieroglyphs",
+      "category": "08-icons-symbols",
+      "displayName": "**Noto Sans Egyptian Hieroglyphs**（古埃及象形文）",
+      "readmeDirCol": "`NotoSansEgyptianHieroglyphs/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "涵盖 1,406 枚高精度古埃及圣书体象形符号的开源字库，博物馆文创、历史科普与神秘风包装装饰利器",
+      "complianceName": "**Noto Egyptian**",
+      "complianceFilesCol": "`NotoSansEgyptianHieroglyphs/` (`NotoSansEgyptianHieroglyphs-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/notosansegyptianhieroglyphs)](https://github.com/google/fonts/tree/main/ofl/notosansegyptianhieroglyphs)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "矢量精度极高，放大至大幅海报或文创周边丝印依然锐利。"
+    },
+    {
+      "familyDir": "NotoSansMath",
+      "category": "08-icons-symbols",
+      "displayName": "**Noto Sans Math**（国际数学公式符号）",
+      "readmeDirCol": "`NotoSansMath/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "Google Noto 家族权威数学符号字体（5,130 字形，覆盖微积分、集合、矩阵、逻辑与希腊字母），学术排版基石",
+      "complianceName": "**Noto Sans Math**",
+      "complianceFilesCol": "`NotoSansMath/` (`NotoSansMath-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/notosansmath)](https://github.com/google/fonts/tree/main/ofl/notosansmath)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "与库内 `STIX Two Math` 互补，适合无衬线风格的公式、科学科普与数据报告。"
+    },
+    {
+      "familyDir": "NotoSansRunic",
+      "category": "08-icons-symbols",
+      "displayName": "**Noto Sans Runic**（北欧如尼古代铭文）",
+      "readmeDirCol": "`NotoSansRunic/`",
+      "license": "`SIL OFL 1.1`",
+      "readmeUsage": "完整覆盖 Unicode 如尼文（Runes）区块的开源古代北欧铭文字体（431 字形），奇幻游戏、精酿酒标与潮牌图腾神器",
+      "complianceName": "**Noto Sans Runic**",
+      "complianceFilesCol": "`NotoSansRunic/` (`NotoSansRunic-Regular.ttf`)",
+      "versionRepo": "`Google Fonts` · [google/fonts (ofl/notosansrunic)](https://github.com/google/fonts/tree/main/ofl/notosansrunic)",
+      "complianceLicense": "`SIL OFL 1.1`",
+      "rfn": "无",
+      "complianceTip": "古朴神秘的线条美学，极适合游戏设定集、威士忌酒标与先锋饰品图案。"
     },
     {
       "familyDir": "NotoSansSymbols",
@@ -8363,6 +9273,1350 @@
       ],
       "category": "06-monospace-code",
       "familyDir": "CourierPrime"
+    },
+    {
+      "id": "ChillYunmoGothic",
+      "cssFamily": "Demo_ChillYunmoGothic",
+      "category": "01-sans-modern",
+      "catLabel": "现代无衬线",
+      "name": "寒蝉云墨黑",
+      "enName": "ChillYunmoGothic Medium",
+      "version": "GitHub",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/01-sans-modern/ChillYunmoGothic/ChillYunmoGothicMedium.otf",
+      "role": "温润圆角中文正文",
+      "desc": "基于思源黑体加圆润微调的现代中文黑体，线条柔和克制，适合茶饮、乳品与生活方式包装。",
+      "isCjk": true,
+      "scriptLang": "zh",
+      "tags": [
+        "ui-sans",
+        "cartoon-round"
+      ],
+      "familyDir": "ChillYunmoGothic"
+    },
+    {
+      "id": "MaokenAssortedSans",
+      "cssFamily": "Demo_MaokenAssortedSans",
+      "category": "01-sans-modern",
+      "catLabel": "现代无衬线",
+      "name": "猫啃什锦黑",
+      "enName": "MaokenAssortedSans",
+      "version": "v1.70",
+      "license": "SIL OFL 1.1",
+      "rfn": "Assorted, 什锦",
+      "localPath": "fonts/01-sans-modern/MaokenAssortedSans/MaokenAssortedSans.ttf",
+      "role": "综合现代黑体主副标",
+      "desc": "猫啃网开源社区打造的综合现代黑体，字符丰富、重心稳健，兼顾标题冲击与正文清晰。",
+      "isCjk": true,
+      "scriptLang": "zh",
+      "tags": [
+        "ui-sans"
+      ],
+      "familyDir": "MaokenAssortedSans"
+    },
+    {
+      "id": "Lxgw975Hei",
+      "cssFamily": "Demo_Lxgw975Hei",
+      "category": "01-sans-modern",
+      "catLabel": "现代无衬线",
+      "name": "霞鹜 975 黑体",
+      "enName": "LXGW 975 Hei SC (400W)",
+      "version": "26.06.20",
+      "license": "SIL OFL 1.1",
+      "rfn": "霞鹜, 落霞孤鹜, LXGW",
+      "localPath": "fonts/01-sans-modern/Lxgw975Hei/LXGW975HeiSC-400W.ttf",
+      "role": "多字重清晰正文黑",
+      "desc": "基于思源黑体优化比例的现代简体黑体（含常规与粗体双字重），字面清晰耐读。",
+      "isCjk": true,
+      "scriptLang": "zh",
+      "tags": [
+        "ui-sans"
+      ],
+      "familyDir": "Lxgw975Hei"
+    },
+    {
+      "id": "InclusiveSans",
+      "cssFamily": "Demo_InclusiveSans",
+      "category": "01-sans-modern",
+      "catLabel": "无障碍无衬线",
+      "name": "Inclusive Sans（无障碍易读）",
+      "enName": "Inclusive Sans (VF)",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/01-sans-modern/InclusiveSans/InclusiveSans[wght].ttf",
+      "role": "高辨识无障碍正文",
+      "desc": "专为无障碍阅读与弱视友好优化的人文可变无衬线体（含斜体），字符区分度极高。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "ui-sans",
+        "accessibility"
+      ],
+      "familyDir": "InclusiveSans"
+    },
+    {
+      "id": "ReadexPro",
+      "cssFamily": "Demo_ReadexPro",
+      "category": "01-sans-modern",
+      "catLabel": "无障碍无衬线",
+      "name": "Readex Pro（阅读流畅可变体）",
+      "enName": "Readex Pro (VF)",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "RevReading Lexend",
+      "localPath": "fonts/01-sans-modern/ReadexPro/ReadexPro[HEXP,wght].ttf",
+      "role": "长文阅读舒适无衬线",
+      "desc": "衍生自 Lexend 易读研究的现代无衬线可变体，有效减少字符拥挤感，适合英文说明与 UI。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "ui-sans",
+        "accessibility"
+      ],
+      "familyDir": "ReadexPro"
+    },
+    {
+      "id": "InstrumentSans",
+      "cssFamily": "Demo_InstrumentSans",
+      "category": "01-sans-modern",
+      "catLabel": "现代无衬线",
+      "name": "Instrument Sans（设计系统可变体）",
+      "enName": "Instrument Sans (VF)",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/01-sans-modern/InstrumentSans/InstrumentSans[wdth,wght].ttf",
+      "role": "潮流极简品牌英文",
+      "desc": "字宽与字重双轴可变的当代新怪诞无衬线（含斜体），与 Instrument Serif 同源绝配。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "ui-sans"
+      ],
+      "familyDir": "InstrumentSans"
+    },
+    {
+      "id": "HankenGrotesk",
+      "cssFamily": "Demo_HankenGrotesk",
+      "category": "01-sans-modern",
+      "catLabel": "现代无衬线",
+      "name": "Hanken Grotesk（新怪诞可变体）",
+      "enName": "Hanken Grotesk (VF)",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/01-sans-modern/HankenGrotesk/HankenGrotesk[wght].ttf",
+      "role": "极简包装副标英文",
+      "desc": "源自经典无衬线传统的现代可变新怪诞字体（含斜体），理性利落且百搭。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "ui-sans"
+      ],
+      "familyDir": "HankenGrotesk"
+    },
+    {
+      "id": "SchibstedGrotesk",
+      "cssFamily": "Demo_SchibstedGrotesk",
+      "category": "01-sans-modern",
+      "catLabel": "现代无衬线",
+      "name": "Schibsted Grotesk（北欧编辑）",
+      "enName": "Schibsted Grotesk (VF)",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/01-sans-modern/SchibstedGrotesk/SchibstedGrotesk[wght].ttf",
+      "role": "锐利编辑与品牌英文",
+      "desc": "北欧媒体出品的现代数字编辑可变无衬线（含斜体），几何感强且阅读利落。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "ui-sans"
+      ],
+      "familyDir": "SchibstedGrotesk"
+    },
+    {
+      "id": "Figtree",
+      "cssFamily": "Demo_Figtree",
+      "category": "01-sans-modern",
+      "catLabel": "现代无衬线",
+      "name": "Figtree（温润几何 UI）",
+      "enName": "Figtree (VF)",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/01-sans-modern/Figtree/Figtree[wght].ttf",
+      "role": "友善消费品与 UI 英文",
+      "desc": "兼具极简几何利落感与亲和力的人文可变无衬线（含斜体），年轻感十足。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "ui-sans"
+      ],
+      "familyDir": "Figtree"
+    },
+    {
+      "id": "FengYaSong",
+      "cssFamily": "Demo_FengYaSong",
+      "category": "02-serif-editorial",
+      "catLabel": "经典宋体",
+      "name": "猫啃网风雅宋",
+      "enName": "MaoKenWang FengYaSong",
+      "version": "v1.30",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/02-serif-editorial/FengYaSong/MaoKenWangFengYaSong.ttf",
+      "role": "雅致国风礼盒宋体",
+      "desc": "字符量超 4.2 万的开源古典宋体，融合传统书卷风骨与现代排版清晰度。",
+      "isCjk": true,
+      "scriptLang": "zh",
+      "tags": [
+        "fashion-serif",
+        "antique-fangsong"
+      ],
+      "familyDir": "FengYaSong"
+    },
+    {
+      "id": "Literata",
+      "cssFamily": "Demo_Literata",
+      "category": "02-serif-editorial",
+      "catLabel": "经典衬线",
+      "name": "Literata（图书护眼衬线）",
+      "enName": "Literata (VF)",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/02-serif-editorial/Literata/Literata[opsz,wght].ttf",
+      "role": "长文故事与刊物衬线",
+      "desc": "Google Play 图书专用光学尺寸可变衬线（含斜体），兼顾古典书卷气与现代屏幕清晰度。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "fashion-serif"
+      ],
+      "familyDir": "Literata"
+    },
+    {
+      "id": "Spectral",
+      "cssFamily": "Demo_Spectral",
+      "category": "02-serif-editorial",
+      "catLabel": "经典衬线",
+      "name": "Spectral（高雅出版衬线）",
+      "enName": "Spectral Regular",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/02-serif-editorial/Spectral/Spectral-Regular.ttf",
+      "role": "杂志与酒标正文衬线",
+      "desc": "Production Type 设计的优雅多字重出版衬线（五款核心字重），适合高端故事卡片。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "fashion-serif"
+      ],
+      "familyDir": "Spectral"
+    },
+    {
+      "id": "RozhaOne",
+      "cssFamily": "Demo_RozhaOne",
+      "category": "02-serif-editorial",
+      "catLabel": "时尚衬线",
+      "name": "Rozha One（高反差时尚衬线）",
+      "enName": "Rozha One",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/02-serif-editorial/RozhaOne/RozhaOne-Regular.ttf",
+      "role": "海报级高对比主标题",
+      "desc": "横竖反差极其强烈的时尚海报衬线，适合高奢包装、封面与艺术展览英文大字。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "fashion-serif"
+      ],
+      "familyDir": "RozhaOne"
+    },
+    {
+      "id": "Italiana",
+      "cssFamily": "Demo_Italiana",
+      "category": "02-serif-editorial",
+      "catLabel": "时尚衬线",
+      "name": "Italiana（意式高奢细衬线）",
+      "enName": "Italiana",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "Italiana",
+      "localPath": "fonts/02-serif-editorial/Italiana/Italiana-Regular.ttf",
+      "role": "轻奢优雅英文主标",
+      "desc": "受意大利古典书法启发的高对比极细时尚衬线，轻盈修长尽显法意优雅气质。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "fashion-serif"
+      ],
+      "familyDir": "Italiana"
+    },
+    {
+      "id": "Prata",
+      "cssFamily": "Demo_Prata",
+      "category": "02-serif-editorial",
+      "catLabel": "时尚衬线",
+      "name": "Prata（优雅滴水衬线）",
+      "enName": "Prata",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/02-serif-editorial/Prata/Prata-Regular.ttf",
+      "role": "经典奢华标题衬线",
+      "desc": "兼具锐利衬线与柔和泪滴末端的经典 Didone 风格衬线，高端礼盒与酒标常客。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "fashion-serif"
+      ],
+      "familyDir": "Prata"
+    },
+    {
+      "id": "YesevaOne",
+      "cssFamily": "Demo_YesevaOne",
+      "category": "02-serif-editorial",
+      "catLabel": "时尚衬线",
+      "name": "Yeseva One（浪漫展示衬线）",
+      "enName": "Yeseva One",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "Yeseva",
+      "localPath": "fonts/02-serif-editorial/YesevaOne/YesevaOne-Regular.ttf",
+      "role": "甜品与花茶主标英文",
+      "desc": "曲线柔美、笔画饱满的古典高对比展示衬线，自带法式浪漫与复古韵味。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "fashion-serif",
+        "retro-gothic"
+      ],
+      "familyDir": "YesevaOne"
+    },
+    {
+      "id": "UnboundedSans",
+      "cssFamily": "Demo_UnboundedSans",
+      "category": "03-display-decorative",
+      "catLabel": "展示标题",
+      "name": "无界黑",
+      "enName": "Unbounded Sans",
+      "version": "v1.100",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/03-display-decorative/UnboundedSans/UnboundedSans-Regular.ttf",
+      "role": "超宽先锋中文主标题",
+      "desc": "受西文 Unbounded 启发的超宽现代中文展示黑体，扁宽有力，海报与主视觉利器。",
+      "isCjk": true,
+      "scriptLang": "zh",
+      "tags": [
+        "scifi-mecha",
+        "ui-sans"
+      ],
+      "familyDir": "UnboundedSans"
+    },
+    {
+      "id": "KNBobohei",
+      "cssFamily": "Demo_KNBobohei",
+      "category": "03-display-decorative",
+      "catLabel": "展示标题",
+      "name": "荆南波波黑",
+      "enName": "KN Bobohei Bold",
+      "version": "v1.710",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/03-display-decorative/KNBobohei/KNBobohei-Bold.ttf",
+      "role": "活泼波浪 POP 标题",
+      "desc": "荆南字坊开源的粗重活泼波浪感 POP 标题字体，自带趣味律动与高醒目度。",
+      "isCjk": true,
+      "scriptLang": "zh",
+      "tags": [
+        "cartoon-round"
+      ],
+      "familyDir": "KNBobohei"
+    },
+    {
+      "id": "KNYuanmo",
+      "cssFamily": "Demo_KNYuanmo",
+      "category": "03-display-decorative",
+      "catLabel": "展示标题",
+      "name": "荆南缘默体",
+      "enName": "KN Yuanmo Regular",
+      "version": "v0.74",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/03-display-decorative/KNYuanmo/KNYuanmo-Regular.ttf",
+      "role": "扁圆粗重美术标题",
+      "desc": "重心偏低、笔画饱满圆润的超粗扁宽广告体，零食包装与趣味潮牌主标佳选。",
+      "isCjk": true,
+      "scriptLang": "zh",
+      "tags": [
+        "cartoon-round",
+        "retro-gothic"
+      ],
+      "familyDir": "KNYuanmo"
+    },
+    {
+      "id": "BungeeTint",
+      "cssFamily": "Demo_BungeeTint",
+      "category": "03-display-decorative",
+      "catLabel": "彩色矢量字",
+      "name": "Bungee Tint（双色招牌彩字）",
+      "enName": "Bungee Tint (COLRv0)",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/03-display-decorative/BungeeTint/BungeeTint-Regular.ttf",
+      "role": "复古双色立体主标",
+      "desc": "Bungee 招牌家族的 COLRv0 双色矢量版，无需图层叠加即可直出红黑立体海报字。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "color-font",
+        "retro-gothic"
+      ],
+      "familyDir": "BungeeTint"
+    },
+    {
+      "id": "SixtyfourConvergence",
+      "cssFamily": "Demo_SixtyfourConvergence",
+      "category": "03-display-decorative",
+      "catLabel": "彩色矢量字",
+      "name": "Sixtyfour Convergence（COLRv1 彩字）",
+      "enName": "Sixtyfour Convergence (COLRv1)",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/03-display-decorative/SixtyfourConvergence/SixtyfourConvergence[BLED,SCAN,XELA,YELA].ttf",
+      "role": "立体渐变像素彩字",
+      "desc": "结合复古 C64 扫描线与现代 COLRv1 多轴渐变的彩色立体像素矢量字，视觉冲击拉满。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "color-font",
+        "pixel",
+        "scifi-mecha"
+      ],
+      "familyDir": "SixtyfourConvergence"
+    },
+    {
+      "id": "ReemKufiFun",
+      "cssFamily": "Demo_ReemKufiFun",
+      "category": "03-display-decorative",
+      "catLabel": "彩色矢量字",
+      "name": "Reem Kufi Fun（几何彩绘字）",
+      "enName": "Reem Kufi Fun (COLRv0)",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "Josefin Sans",
+      "localPath": "fonts/03-display-decorative/ReemKufiFun/ReemKufiFun[wght].ttf",
+      "role": "几何彩绘艺术标题",
+      "desc": "带鲜明色彩与现代几何骨架的可变 COLRv0 彩字，极适合潮流海报与节日专题。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "color-font"
+      ],
+      "familyDir": "ReemKufiFun"
+    },
+    {
+      "id": "CairoPlay",
+      "cssFamily": "Demo_CairoPlay",
+      "category": "03-display-decorative",
+      "catLabel": "彩色矢量字",
+      "name": "Cairo Play（现代双色彩字）",
+      "enName": "Cairo Play (COLRv0)",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/03-display-decorative/CairoPlay/CairoPlay[slnt,wght].ttf",
+      "role": "现代彩色几何主标",
+      "desc": "具备倾斜与字重双可变轴的 COLRv0 现代几何彩字，色彩明快适合线上线下海报。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "color-font",
+        "ui-sans"
+      ],
+      "familyDir": "CairoPlay"
+    },
+    {
+      "id": "RubikWetPaint",
+      "cssFamily": "Demo_RubikWetPaint",
+      "category": "03-display-decorative",
+      "catLabel": "做旧涂鸦",
+      "name": "Rubik Wet Paint（滴漆涂鸦体）",
+      "enName": "Rubik Wet Paint",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/03-display-decorative/RubikWetPaint/RubikWetPaint-Regular.ttf",
+      "role": "滴漆街头涂鸦主标",
+      "desc": "还原湿润油漆垂滴质感的涂鸦展示体，万圣限定、街头潮饮与音乐节英文利器。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "typewriter-grunge",
+        "retro-gothic"
+      ],
+      "familyDir": "RubikWetPaint"
+    },
+    {
+      "id": "RubikBurned",
+      "cssFamily": "Demo_RubikBurned",
+      "category": "03-display-decorative",
+      "catLabel": "做旧涂鸦",
+      "name": "Rubik Burned（灼烧做旧体）",
+      "enName": "Rubik Burned",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/03-display-decorative/RubikBurned/RubikBurned-Regular.ttf",
+      "role": "焦灼烘焙风英文大字",
+      "desc": "呈现火焰焦灼侵蚀纹理的重磅展示体，重烘咖啡、烧烤辣味与摇滚物料首选。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "typewriter-grunge"
+      ],
+      "familyDir": "RubikBurned"
+    },
+    {
+      "id": "RubikBrokenFax",
+      "cssFamily": "Demo_RubikBrokenFax",
+      "category": "03-display-decorative",
+      "catLabel": "做旧涂鸦",
+      "name": "Rubik Broken Fax（故障传真体）",
+      "enName": "Rubik Broken Fax",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/03-display-decorative/RubikBrokenFax/RubikBrokenFax-Regular.ttf",
+      "role": "复古故障科技标题",
+      "desc": "模拟老式传真信号中断与扫描错位的故障体，适合先锋电子、机能潮牌英文视觉。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "typewriter-grunge",
+        "scifi-mecha"
+      ],
+      "familyDir": "RubikBrokenFax"
+    },
+    {
+      "id": "RubikVinyl",
+      "cssFamily": "Demo_RubikVinyl",
+      "category": "03-display-decorative",
+      "catLabel": "复古展示",
+      "name": "Rubik Vinyl（黑胶刻纹体）",
+      "enName": "Rubik Vinyl",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/03-display-decorative/RubikVinyl/RubikVinyl-Regular.ttf",
+      "role": "复古音乐刻纹主标",
+      "desc": "字形内部布满黑胶唱片螺旋刻纹的创意展示体，音乐联名与精酿特调吸睛利器。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "retro-gothic",
+        "typewriter-grunge"
+      ],
+      "familyDir": "RubikVinyl"
+    },
+    {
+      "id": "RubikMoonrocks",
+      "cssFamily": "Demo_RubikMoonrocks",
+      "category": "03-display-decorative",
+      "catLabel": "复古展示",
+      "name": "Rubik Moonrocks（陨石肌理体）",
+      "enName": "Rubik Moonrocks",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/03-display-decorative/RubikMoonrocks/RubikMoonrocks-Regular.ttf",
+      "role": "斑驳肌理太空主标",
+      "desc": "布满月球表面岩石斑驳肌理的创意展示体，宇航潮玩、气泡矿泉与复古海报首选。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "typewriter-grunge",
+        "scifi-mecha"
+      ],
+      "familyDir": "RubikMoonrocks"
+    },
+    {
+      "id": "BungeeShade",
+      "cssFamily": "Demo_BungeeShade",
+      "category": "03-display-decorative",
+      "catLabel": "复古展示",
+      "name": "Bungee Shade（3D 阴影招牌）",
+      "enName": "Bungee Shade",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/03-display-decorative/BungeeShade/BungeeShade-Regular.ttf",
+      "role": "美式立体阴影英文",
+      "desc": "Bungee 家族经典单色 3D 投影招牌字，自带美式霓虹街区复古立体感。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "retro-gothic"
+      ],
+      "familyDir": "BungeeShade"
+    },
+    {
+      "id": "BungeeInline",
+      "cssFamily": "Demo_BungeeInline",
+      "category": "03-display-decorative",
+      "catLabel": "复古展示",
+      "name": "Bungee Inline（内嵌线招牌）",
+      "enName": "Bungee Inline",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/03-display-decorative/BungeeInline/BungeeInline-Regular.ttf",
+      "role": "复古镂空招牌英文",
+      "desc": "笔画中心镂空内嵌白线的 Bungee 复古广告字，精酿、汽水与复古快闪常用。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "retro-gothic"
+      ],
+      "familyDir": "BungeeInline"
+    },
+    {
+      "id": "StardosStencil",
+      "cssFamily": "Demo_StardosStencil",
+      "category": "03-display-decorative",
+      "catLabel": "军工展示",
+      "name": "Stardos Stencil（衬线喷漆模版）",
+      "enName": "Stardos Stencil Bold",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "Stardos, Stardos Stencil",
+      "localPath": "fonts/03-display-decorative/StardosStencil/StardosStencil-Bold.ttf",
+      "role": "露营工装模版英文",
+      "desc": "将古典粗衬线融入军工镂空模版结构的双字重展示体，露营与硬派咖啡佳选。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "retro-gothic",
+        "scifi-mecha"
+      ],
+      "familyDir": "StardosStencil"
+    },
+    {
+      "id": "Wallpoet",
+      "cssFamily": "Demo_Wallpoet",
+      "category": "03-display-decorative",
+      "catLabel": "机甲科幻",
+      "name": "Wallpoet（硬核机甲模版）",
+      "enName": "Wallpoet",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "Wallpoet",
+      "localPath": "fonts/03-display-decorative/Wallpoet/Wallpoet-Regular.ttf",
+      "role": "装甲编号与科幻大字",
+      "desc": "切割锋利、充满重工业模版感的几何科幻展示体，能量饮与电竞外设首选。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "scifi-mecha"
+      ],
+      "familyDir": "Wallpoet"
+    },
+    {
+      "id": "MetalMania",
+      "cssFamily": "Demo_MetalMania",
+      "category": "03-display-decorative",
+      "catLabel": "哥特展示",
+      "name": "Metal Mania（重金属摇滚体）",
+      "enName": "Metal Mania",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/03-display-decorative/MetalMania/MetalMania-Regular.ttf",
+      "role": "摇滚暗黑限定主标",
+      "desc": "汲取重金属唱片封面灵感的尖刺哥特展示体，精酿黑啤与音乐节潮饮绝配。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "retro-gothic"
+      ],
+      "familyDir": "MetalMania"
+    },
+    {
+      "id": "LxgwSeal",
+      "cssFamily": "Demo_LxgwSeal",
+      "category": "04-calligraphy-antique",
+      "catLabel": "篆刻古籍",
+      "name": "霞鹜篆书（alpha 预览）",
+      "enName": "LXGW Seal Regular",
+      "version": "v0.001-alpha.10.8",
+      "license": "SIL OFL 1.1",
+      "rfn": "霞鹜, 落霞孤鹜, LXGW",
+      "localPath": "fonts/04-calligraphy-antique/LxgwSeal/LXGWSeal-Regular.ttf",
+      "role": "小篆古风印章单字",
+      "desc": "开源小篆字库早期预览版（207 汉字），古朴典雅，仅适合确认收录单字的印章与装饰。",
+      "isCjk": true,
+      "scriptLang": "zh",
+      "tags": [
+        "antique-fangsong",
+        "calligraphy"
+      ],
+      "familyDir": "LxgwSeal",
+      "sampleText": "开商和古印书吉嘉华国中水日月 · chunkaiyuanshangyongziti"
+    },
+    {
+      "id": "MaokenYingBiKaiShu",
+      "cssFamily": "Demo_MaokenYingBiKaiShu",
+      "category": "04-calligraphy-antique",
+      "catLabel": "硬笔楷书",
+      "name": "猫啃硬笔楷书简体",
+      "enName": "MaokenYingBiKaiShuJ v0.20",
+      "version": "v0.20",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/04-calligraphy-antique/MaokenYingBiKaiShu/MaokenYingBiKaiShuJ_0.20.ttf",
+      "role": "清爽钢笔正楷文案",
+      "desc": "结构端正清隽的开源硬笔楷书简体（105/105 全覆盖），文艺茶礼、信笺与教育物料佳选。",
+      "isCjk": true,
+      "scriptLang": "zh",
+      "tags": [
+        "calligraphy",
+        "handwriting-script"
+      ],
+      "familyDir": "MaokenYingBiKaiShu"
+    },
+    {
+      "id": "KNMaiyuan",
+      "cssFamily": "Demo_KNMaiyuan",
+      "category": "05-handwriting-cartoon",
+      "catLabel": "手写圆体",
+      "name": "荆南麦圆体",
+      "enName": "KN Maiyuan Regular",
+      "version": "v1.20",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/05-handwriting-cartoon/KNMaiyuan/KNMaiyuan-Regular.ttf",
+      "role": "萌系治愈中文手写",
+      "desc": "荆南字坊开源的可爱手写圆体，笔画圆润饱满，奶茶甜品、萌系文创与手账必备。",
+      "isCjk": true,
+      "scriptLang": "zh",
+      "tags": [
+        "cartoon-round",
+        "handwriting-script"
+      ],
+      "familyDir": "KNMaiyuan"
+    },
+    {
+      "id": "Lxgw975Yuan",
+      "cssFamily": "Demo_Lxgw975Yuan",
+      "category": "05-handwriting-cartoon",
+      "catLabel": "卡通圆体",
+      "name": "霞鹜 975 圆体",
+      "enName": "LXGW 975 Yuan SC (400W)",
+      "version": "26.07.26",
+      "license": "SIL OFL 1.1",
+      "rfn": "霞鹜, 落霞孤鹜, LXGW",
+      "localPath": "fonts/05-handwriting-cartoon/Lxgw975Yuan/LXGW975YuanSC-400W.ttf",
+      "role": "现代柔和中文圆体",
+      "desc": "集思源黑与狮尾圆体之长的双字重现代中文圆体，柔和清爽且正文清晰耐读。",
+      "isCjk": true,
+      "scriptLang": "zh",
+      "tags": [
+        "cartoon-round",
+        "ui-sans"
+      ],
+      "familyDir": "Lxgw975Yuan"
+    },
+    {
+      "id": "PinyonScript",
+      "cssFamily": "Demo_PinyonScript",
+      "category": "05-handwriting-cartoon",
+      "catLabel": "古典花体",
+      "name": "Pinyon Script（皇室花体）",
+      "enName": "Pinyon Script",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/05-handwriting-cartoon/PinyonScript/PinyonScript-Regular.ttf",
+      "role": "庄园酒标与请柬花体",
+      "desc": "华丽浪漫的古典鹅毛笔倾斜花体，庄园葡萄酒、香水礼盒与正式请柬英文首选。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "handwriting-script",
+        "fashion-serif"
+      ],
+      "familyDir": "PinyonScript"
+    },
+    {
+      "id": "AlexBrush",
+      "cssFamily": "Demo_AlexBrush",
+      "category": "05-handwriting-cartoon",
+      "catLabel": "手写花体",
+      "name": "Alex Brush（现代刷笔花体）",
+      "enName": "Alex Brush",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/05-handwriting-cartoon/AlexBrush/AlexBrush-Regular.ttf",
+      "role": "易读品牌签名英文",
+      "desc": "书写流畅、结构易读的优雅刷笔手写花体，适合包装礼盒、花店与甜品英文标语。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "handwriting-script"
+      ],
+      "familyDir": "AlexBrush"
+    },
+    {
+      "id": "Allura",
+      "cssFamily": "Demo_Allura",
+      "category": "05-handwriting-cartoon",
+      "catLabel": "手写花体",
+      "name": "Allura（浪漫连笔花体）",
+      "enName": "Allura",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/05-handwriting-cartoon/Allura/Allura-Regular.ttf",
+      "role": "轻盈法式英文副标",
+      "desc": "造型精致柔美的现代连笔手写体，美妆护肤、花果茶与节日限定包装英文优选。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "handwriting-script"
+      ],
+      "familyDir": "Allura"
+    },
+    {
+      "id": "Italianno",
+      "cssFamily": "Demo_Italianno",
+      "category": "05-handwriting-cartoon",
+      "catLabel": "手写花体",
+      "name": "Italianno（意式纤细花体）",
+      "enName": "Italianno",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/05-handwriting-cartoon/Italianno/Italianno-Regular.ttf",
+      "role": "意式精品包装签名",
+      "desc": "宛如钢笔书写的纤细意式连笔花体，咖啡、橄榄油与法意甜点包装高级感点缀。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "handwriting-script"
+      ],
+      "familyDir": "Italianno"
+    },
+    {
+      "id": "KaushanScript",
+      "cssFamily": "Demo_KaushanScript",
+      "category": "05-handwriting-cartoon",
+      "catLabel": "手写刷笔",
+      "name": "Kaushan Script（动感刷笔体）",
+      "enName": "Kaushan Script",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "Kaushan Script",
+      "localPath": "fonts/05-handwriting-cartoon/KaushanScript/KaushanScript-Regular.ttf",
+      "role": "活力潮牌英文标语",
+      "desc": "笔画潇洒有力、带强烈刷笔速度感的展示手写体，户外、精酿与运动潮饮绝配。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "handwriting-script"
+      ],
+      "familyDir": "KaushanScript"
+    },
+    {
+      "id": "Satisfy",
+      "cssFamily": "Demo_Satisfy",
+      "category": "05-handwriting-cartoon",
+      "catLabel": "手写花体",
+      "name": "Satisfy（复古美式连笔）",
+      "enName": "Satisfy",
+      "version": "Google Fonts",
+      "license": "Apache 2.0",
+      "rfn": "无",
+      "localPath": "fonts/05-handwriting-cartoon/Satisfy/Satisfy-Regular.ttf",
+      "role": "美式复古招牌手写",
+      "desc": "Apache 2.0 授权的经典美式复古刷笔连笔体，汽水罐、烘焙店与 Diner 海报最爱。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "handwriting-script",
+        "retro-gothic"
+      ],
+      "familyDir": "Satisfy"
+    },
+    {
+      "id": "MonaspaceNeon",
+      "cssFamily": "Demo_MonaspaceNeon",
+      "category": "06-monospace-code",
+      "catLabel": "编程等宽",
+      "name": "Monaspace Neon（GitHub 编程等宽）",
+      "enName": "Monaspace Neon Regular",
+      "version": "v1.101",
+      "license": "SIL OFL 1.1",
+      "rfn": "Monaspace, Neon 等",
+      "localPath": "fonts/06-monospace-code/MonaspaceNeon/MonaspaceNeon-Regular.otf",
+      "role": "新一代极客代码等宽",
+      "desc": "GitHub Next 打造的纹理修复现代等宽家族（四字重 OTF），兼顾极客科技感与高可读。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "mono-code",
+        "ui-sans"
+      ],
+      "familyDir": "MonaspaceNeon"
+    },
+    {
+      "id": "VictorMono",
+      "cssFamily": "Demo_VictorMono",
+      "category": "06-monospace-code",
+      "catLabel": "编程等宽",
+      "name": "Victor Mono（手写斜体编程等宽）",
+      "enName": "Victor Mono (VF)",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/06-monospace-code/VictorMono/VictorMono[wght].ttf",
+      "role": "修长代码与注释等宽",
+      "desc": "纤细利落且搭配真手写斜体轴的开源编程可变等宽体，极受开发者与极客品牌喜爱。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "mono-code",
+        "handwriting-script"
+      ],
+      "familyDir": "VictorMono"
+    },
+    {
+      "id": "MartianMono",
+      "cssFamily": "Demo_MartianMono",
+      "category": "06-monospace-code",
+      "catLabel": "编程等宽",
+      "name": "Martian Mono（硬核赛博等宽）",
+      "enName": "Martian Mono (VF)",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/06-monospace-code/MartianMono/MartianMono[wdth,wght].ttf",
+      "role": "工业铭牌与数据等宽",
+      "desc": "粗犷硬核的字宽/字重双轴可变等宽体，极具科幻仪器面板与机能潮流气质。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "mono-code",
+        "scifi-mecha"
+      ],
+      "familyDir": "MartianMono"
+    },
+    {
+      "id": "IntelOneMono",
+      "cssFamily": "Demo_IntelOneMono",
+      "category": "06-monospace-code",
+      "catLabel": "编程等宽",
+      "name": "Intel One Mono（高清晰等宽）",
+      "enName": "Intel One Mono Regular",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "Intel",
+      "localPath": "fonts/06-monospace-code/IntelOneMono/IntelOneMono-Regular.ttf",
+      "role": "低视力友好开发等宽",
+      "desc": "Intel 官方开源的高清晰五字重等宽字体，兼顾代码连贯性与弱视防混淆可读性。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "mono-code",
+        "accessibility"
+      ],
+      "familyDir": "IntelOneMono"
+    },
+    {
+      "id": "CutiveMono",
+      "cssFamily": "Demo_CutiveMono",
+      "category": "06-monospace-code",
+      "catLabel": "打字机等宽",
+      "name": "Cutive Mono（机械打字机）",
+      "enName": "Cutive Mono",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/06-monospace-code/CutiveMono/CutiveMono-Regular.ttf",
+      "role": "文艺复古英文打字机",
+      "desc": "基于经典老式机械打字机设计的干净衬线等宽体，牛皮纸咖啡袋与档案卡片首选。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "mono-code",
+        "typewriter-grunge"
+      ],
+      "familyDir": "CutiveMono"
+    },
+    {
+      "id": "MajorMonoDisplay",
+      "cssFamily": "Demo_MajorMonoDisplay",
+      "category": "06-monospace-code",
+      "catLabel": "先锋等宽",
+      "name": "Major Mono Display（解构等宽）",
+      "enName": "Major Mono Display",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/06-monospace-code/MajorMonoDisplay/MajorMonoDisplay-Regular.ttf",
+      "role": "实验几何海报等宽",
+      "desc": "带实验性解构线条与大小写错位设计的几何等宽展示体，先锋艺术与电子音乐利器。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "mono-code",
+        "scifi-mecha"
+      ],
+      "familyDir": "MajorMonoDisplay"
+    },
+    {
+      "id": "Inconsolata",
+      "cssFamily": "Demo_Inconsolata",
+      "category": "06-monospace-code",
+      "catLabel": "编程等宽",
+      "name": "Inconsolata（人文等宽可变体）",
+      "enName": "Inconsolata (VF)",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/06-monospace-code/Inconsolata/Inconsolata[wdth,wght].ttf",
+      "role": "经典技术参数等宽",
+      "desc": "广受好评的人文编程等宽双轴可变体，兼具清爽工业感与优雅细节。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "mono-code",
+        "ui-sans"
+      ],
+      "familyDir": "Inconsolata"
+    },
+    {
+      "id": "ChillMoonmono",
+      "cssFamily": "Demo_ChillMoonmono",
+      "category": "07-pixel-retro",
+      "catLabel": "像素点阵",
+      "name": "寒蝉月影等宽像素",
+      "enName": "ChillMoonMono OTF",
+      "version": "v1.000",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/07-pixel-retro/ChillMoonmono/ChillMoonMono.otf",
+      "role": "人文西文等宽像素",
+      "desc": "寒蝉字型原创的人文感西文等宽像素字体，兼具手写呼吸感与整齐终端矩阵。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "pixel",
+        "mono-code"
+      ],
+      "familyDir": "ChillMoonmono"
+    },
+    {
+      "id": "PixelifySans",
+      "cssFamily": "Demo_PixelifySans",
+      "category": "07-pixel-retro",
+      "catLabel": "像素点阵",
+      "name": "Pixelify Sans（可变像素体）",
+      "enName": "Pixelify Sans (VF)",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/07-pixel-retro/PixelifySans/PixelifySans[wght].ttf",
+      "role": "现代潮玩像素主标",
+      "desc": "极具现代设计感的可变字重像素无衬线，游戏联名、复古海报与数码风包装常客。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "pixel"
+      ],
+      "familyDir": "PixelifySans"
+    },
+    {
+      "id": "Tiny5",
+      "cssFamily": "Demo_Tiny5",
+      "category": "07-pixel-retro",
+      "catLabel": "像素点阵",
+      "name": "Tiny5（5px 五轴可变像素）",
+      "enName": "Tiny5 (VF)",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/07-pixel-retro/Tiny5/Tiny5[BLED,JITT,ROND,wdth,wght].ttf",
+      "role": "微缩电子屏点阵体",
+      "desc": "超紧凑 5px 极限网格五轴可变像素体（含斜体），微缩电子屏与复古小游戏神配。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "pixel"
+      ],
+      "familyDir": "Tiny5"
+    },
+    {
+      "id": "Micro5",
+      "cssFamily": "Demo_Micro5",
+      "category": "07-pixel-retro",
+      "catLabel": "像素点阵",
+      "name": "Micro 5（微型液晶像素）",
+      "enName": "Micro 5",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/07-pixel-retro/Micro5/Micro5-Regular.ttf",
+      "role": "复古电子表数字角标",
+      "desc": "超紧凑窄体 5px 电子屏像素字，日期批号、潮流吊牌与极客角标极佳点缀。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "pixel"
+      ],
+      "familyDir": "Micro5"
+    },
+    {
+      "id": "Sixtyfour",
+      "cssFamily": "Demo_Sixtyfour",
+      "category": "07-pixel-retro",
+      "catLabel": "像素点阵",
+      "name": "Sixtyfour（C64 扫描线像素）",
+      "enName": "Sixtyfour (VF)",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/07-pixel-retro/Sixtyfour/Sixtyfour[BLED,SCAN].ttf",
+      "role": "8-bit 主机与蒸汽波",
+      "desc": "复刻经典 C64 像素与 CRT 扫描线的可变等宽体，纯矢量单色直出复古电子海报。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "pixel",
+        "mono-code"
+      ],
+      "familyDir": "Sixtyfour"
+    },
+    {
+      "id": "Doto",
+      "cssFamily": "Demo_Doto",
+      "category": "07-pixel-retro",
+      "catLabel": "像素点阵",
+      "name": "Doto（LED 圆点矩阵）",
+      "enName": "Doto (VF)",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/07-pixel-retro/Doto/Doto[ROND,wght].ttf",
+      "role": "先锋 LED 点阵主标",
+      "desc": "极具当代工业科技感的 LED 圆点矩阵可变字体，数码硬件、功能潮饮与车站看板风绝配。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "pixel",
+        "scifi-mecha"
+      ],
+      "familyDir": "Doto"
+    },
+    {
+      "id": "Handjet",
+      "cssFamily": "Demo_Handjet",
+      "category": "07-pixel-retro",
+      "catLabel": "像素点阵",
+      "name": "Handjet（工业喷码点阵）",
+      "enName": "Handjet (VF)",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/07-pixel-retro/Handjet/Handjet[ELGR,ELSH,wght].ttf",
+      "role": "工业喷码与批号视觉",
+      "desc": "高度拟真的工业喷墨打码点阵多轴可变体，可调圆点/菱形/方块颗粒造型。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "pixel",
+        "typewriter-grunge"
+      ],
+      "familyDir": "Handjet"
+    },
+    {
+      "id": "Jacquard12",
+      "cssFamily": "Demo_Jacquard12",
+      "category": "07-pixel-retro",
+      "catLabel": "像素哥特",
+      "name": "Jacquard 12（像素哥特体）",
+      "enName": "Jacquard 12",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/07-pixel-retro/Jacquard12/Jacquard12-Regular.ttf",
+      "role": "暗黑像素与复古 RPG",
+      "desc": "融合古典哥特字形与 12px 提花织机像素网格的独特展示体，吸睛度极高。",
+      "isCjk": false,
+      "scriptLang": "en",
+      "tags": [
+        "pixel",
+        "retro-gothic"
+      ],
+      "familyDir": "Jacquard12"
+    },
+    {
+      "id": "BootstrapIcons",
+      "cssFamily": "Demo_BootstrapIcons",
+      "category": "08-icons-symbols",
+      "catLabel": "图标符号",
+      "name": "Bootstrap Icons（官方图标库）",
+      "enName": "Bootstrap Icons (WOFF2)",
+      "version": "latest",
+      "license": "MIT",
+      "rfn": "无",
+      "localPath": "fonts/08-icons-symbols/BootstrapIcons/bootstrap-icons.woff2",
+      "role": "全能 UI 与商业图标",
+      "desc": "Bootstrap 官方维护的 2,000+ 统一规范矢量图标库（MIT 许可），覆盖界面/电商/生活场景。",
+      "isCjk": false,
+      "scriptLang": "sym",
+      "tags": [
+        "icons-symbols"
+      ],
+      "familyDir": "BootstrapIcons",
+      "sampleText": "                          "
+    },
+    {
+      "id": "Boxicons",
+      "cssFamily": "Demo_Boxicons",
+      "category": "08-icons-symbols",
+      "catLabel": "图标符号",
+      "name": "Boxicons（商业简洁图标）",
+      "enName": "Boxicons TTF",
+      "version": "latest",
+      "license": "MIT",
+      "rfn": "无",
+      "localPath": "fonts/08-icons-symbols/Boxicons/boxicons.ttf",
+      "role": "清爽产品界面图标",
+      "desc": "1,600+ 枚风格极简统一的开源商业矢量图标（MIT 许可），适合网站与演示文稿。",
+      "isCjk": false,
+      "scriptLang": "sym",
+      "tags": [
+        "icons-symbols"
+      ],
+      "familyDir": "Boxicons",
+      "sampleText": "                          "
+    },
+    {
+      "id": "Devicon",
+      "cssFamily": "Demo_Devicon",
+      "category": "08-icons-symbols",
+      "catLabel": "图标符号",
+      "name": "Devicon（技术栈图标库）",
+      "enName": "Devicon TTF",
+      "version": "master",
+      "license": "MIT",
+      "rfn": "无",
+      "localPath": "fonts/08-icons-symbols/Devicon/devicon.ttf",
+      "role": "开发技术与工具图标",
+      "desc": "涵盖 1,300+ 编程语言、开源框架与开发工具图标的 MIT 字体，技术海报与简历必备。",
+      "isCjk": false,
+      "scriptLang": "sym",
+      "tags": [
+        "icons-symbols"
+      ],
+      "familyDir": "Devicon",
+      "sampleText": "                          "
+    },
+    {
+      "id": "Ionicons",
+      "cssFamily": "Demo_Ionicons",
+      "category": "08-icons-symbols",
+      "catLabel": "图标符号",
+      "name": "Ionicons（移动端极简图标）",
+      "enName": "Ionicons TTF",
+      "version": "v4.6.3",
+      "license": "MIT",
+      "rfn": "无",
+      "localPath": "fonts/08-icons-symbols/Ionicons/ionicons.ttf",
+      "role": "移动端与跨平台图标",
+      "desc": "Ionic 团队维护的经典跨平台矢量图标库（MIT 许可），几何匀称耐看。",
+      "isCjk": false,
+      "scriptLang": "sym",
+      "tags": [
+        "icons-symbols"
+      ],
+      "familyDir": "Ionicons",
+      "sampleText": "                          "
+    },
+    {
+      "id": "NotoSansMath",
+      "cssFamily": "Demo_NotoSansMath",
+      "category": "08-icons-symbols",
+      "catLabel": "专业符号",
+      "name": "Noto Sans Math（数学符号）",
+      "enName": "Noto Sans Math",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/08-icons-symbols/NotoSansMath/NotoSansMath-Regular.ttf",
+      "role": "无衬线学术数学符号",
+      "desc": "覆盖 5,100+ 国际标准数学运算符与符号的无衬线专业字库，科研海报与数据文档基石。",
+      "isCjk": false,
+      "scriptLang": "sym",
+      "tags": [
+        "icons-symbols"
+      ],
+      "familyDir": "NotoSansMath",
+      "sampleText": "∀  ∃  ∈  ∑  ∞  ∫  ≈  ≠  ≤  ≥  ∂  ∇  ℝ  ℂ"
+    },
+    {
+      "id": "NotoSansRunic",
+      "cssFamily": "Demo_NotoSansRunic",
+      "category": "08-icons-symbols",
+      "catLabel": "古代符号",
+      "name": "Noto Sans Runic（如尼铭文）",
+      "enName": "Noto Sans Runic",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/08-icons-symbols/NotoSansRunic/NotoSansRunic-Regular.ttf",
+      "role": "奇幻神秘图腾装饰",
+      "desc": "Google Noto 收录的北欧如尼文古代铭文字体，奇幻潮玩、精酿酒标与饰品图腾利器。",
+      "isCjk": false,
+      "scriptLang": "sym",
+      "tags": [
+        "icons-symbols",
+        "antique-fangsong"
+      ],
+      "familyDir": "NotoSansRunic",
+      "sampleText": "ᚠ  ᚡ  ᚢ  ᚣ  ᚤ  ᚥ  ᚦ  ᚧ  ᚨ  ᚩ  ᚪ  ᚫ"
+    },
+    {
+      "id": "NotoSansEgyptianHieroglyphs",
+      "cssFamily": "Demo_NotoSansEgyptianHieroglyphs",
+      "category": "08-icons-symbols",
+      "catLabel": "古代符号",
+      "name": "Noto Egyptian Hieroglyphs（古埃及象形文）",
+      "enName": "Noto Sans Egyptian",
+      "version": "Google Fonts",
+      "license": "SIL OFL 1.1",
+      "rfn": "无",
+      "localPath": "fonts/08-icons-symbols/NotoSansEgyptianHieroglyphs/NotoSansEgyptianHieroglyphs-Regular.ttf",
+      "role": "古文明文创象形装饰",
+      "desc": "收录 1,400+ 古埃及圣书体象形文字矢量符号，博物馆文创与异域主题设计神器。",
+      "isCjk": false,
+      "scriptLang": "sym",
+      "tags": [
+        "icons-symbols",
+        "antique-fangsong"
+      ],
+      "familyDir": "NotoSansEgyptianHieroglyphs",
+      "sampleText": "𓀀  𓀙  𓀲  𓁋  𓁤  𓁽  𓂖  𓂯  𓃈  𓃡  𓃺  𓄓"
     }
   ]
 }
