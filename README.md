@@ -6,7 +6,7 @@
 
 ## 核心特点
 
-- **纯开源可商用**：共收录 **293 个纯开源字体家族（474 个核心字重与风格文件）**，主动排除企业闭源免费字库（如阿里巴巴普惠体、OPPO Sans、HarmonyOS Sans、MiSans、优设标题黑等）。
+- **纯开源可商用**：共收录 **293 个纯开源字体家族（475 个核心字重与风格文件）**，主动排除企业闭源免费字库（如阿里巴巴普惠体、OPPO Sans、HarmonyOS Sans、MiSans、优设标题黑等）。
 - **8 大正交形态分类 × 14 项风格标签全覆盖**：涵盖极简无衬线与**无障碍高易读体**（`Atkinson Hyperlegible Next/Mono`、`Lexend`、`Andika`、`Inclusive Sans`、`Readex Pro`、`Intel One Mono`）、经典正文与**高对比时尚标题宋**、高冲击展示黑体、**硬核机甲/赛博装甲体**、**COLRv0/v1 彩色矢量艺术字**（`Nabla`、`Bungee Spice`、`Bungee Tint`、`Honk`、`Foldit`、`Kalnia Glaze`、`Sixtyfour Convergence`、`Cairo Play`、`Reem Kufi Fun`）、做旧印章/喷漆涂鸦/故障/复古美术汉字、传统毛笔书法（含行楷/草书/战国古篆/小篆预览/硬笔楷书/雕版仿宋）、日常手写/花体与糖果卡通圆体、**编程连字/纹理修复/剧本打字机等宽**、多尺寸中文点阵像素与 LED 圆点矩阵/喷码点阵/液晶数码管、十万字生僻字兜底字库，以及矢量图标、终端/气象符号、可读条形码、彩色 Emoji、乐谱、国际数学公式与古文明象形符号字体。
 - **授权原件留档与单一数据源校验**：`fonts/` 下每个字体目录均随附从官方源码仓库同步保存的 `LICENSE` 或 `OFL.txt` 原件；通过 [`fonts-catalog.json`](fonts-catalog.json) 与 [`build_showcase.py`](build_showcase.py) 实现目录结构、协议原件与画册的一体化校验构建。
 - **离线预览试字**：根目录提供单文件轻量子集画册 [`font-showcase.html`](font-showcase.html)（覆盖全库 **293 个家族共 307 款精选展字重**，支持**8 大风格目录 × 5 大语种体系 × 14 项子风格细分**三维交叉筛选、无障碍防混淆对比与 COLRv1 彩色矢量预览、字号调节、瀑布列表/多栏网格切换、勾选同屏精比、关键词搜索及文件夹路径一键复制）。
@@ -21,7 +21,9 @@ Fonts/
 ├── README.md                    # 项目说明文档（共 293 家族索引）
 ├── COMPLIANCE_GUIDE.md          # 商业广告与实体包装开源商用字体合规手册
 ├── fonts-catalog.json           # 单一数据源元数据中心（8 大类 × 5 语种 × 14 标签）
-├── build_showcase.py            # 合规校验与画册 WOFF2 轻量子集构建脚本
+├── build_showcase.py            # 合规校验、文档同步、探测与画册构建工具
+├── templates/
+│   └── showcase.template.html   # 纯净前端画册源码模板（与产物解耦）
 ├── font-showcase.html           # 纯开源商用字体对比画册（本地浏览器直接打开）
 ├── .gitignore                   # Git 忽略配置（忽略 cache/ 临时缓存目录）
 └── fonts/                       # 已归档字体文件与官方协议原件
@@ -39,6 +41,7 @@ Fonts/
 
 ## 收录字体一览（共 293 个字体家族）
 
+<!-- AUTO-GENERATED:README-TABLES:START -->
 ### 01 现代无衬线与 UI 正文（`fonts/01-sans-modern/`，共 35 家族）
 
 | 字体名称 | 目录 | 开源协议 | 适用场景 |
@@ -347,7 +350,7 @@ Fonts/
 
 | 字体名称 | 目录 | 开源协议 | 适用场景 |
 | :--- | :--- | :--- | :--- |
-| **Bootstrap Icons**（官方开源图标库） | `BootstrapIcons/` | `MIT` | Bootstrap 官方维护的 2,077 枚高质量统一风格矢量图标字体（官方发布 `.woff2`），`MIT` 协议商业自由度极高 |
+| **Bootstrap Icons**（官方开源图标库） | `BootstrapIcons/` | `MIT` | Bootstrap 官方维护的 2,077 枚高质量统一风格矢量图标字体（含桌面 `.ttf` 与 `.woff2`），`MIT` 协议商业自由度极高 |
 | **Boxicons**（商业极简矢量图标） | `Boxicons/` | `MIT` | 含 1,638 枚简洁清爽商业级矢量图标（`.ttf`），线条干净统一，适合网页、SaaS 产品与品牌手册 |
 | **Devicon**（编程语言与技术栈图标） | `Devicon/` | `MIT` | 专为开发者打造的 1,360 枚编程语言、框架、云服务与开发工具图标字体（`.ttf`），技术大会与文档神器 |
 | **Fluent System Icons**（微软线性图标） | `FluentSystemIcons/` | `MIT` | 微软官方万余枚现代 UI 线性/面性桌面图标字库，圆角现代且商用极自由 |
@@ -371,14 +374,20 @@ Fonts/
 | **Symbols Nerd Font**（开发终端图标） | `SymbolsNerdFont/` | `MIT`（内含 `OFL`/`MIT` 图标集） | 聚合 10,000+ 编程、Git、Powerline 与终端图标的纯符号补丁字体（含常规与等宽两套） |
 | **Tabler Icons**（极简 2px 线性图标） | `TablerIcons/` | `MIT` | 收录超五千枚像素对齐 2px 线性矢量图标，电商、物流与产品功能标识极全 |
 | **Weather Icons**（气象与环境图标） | `WeatherIcons/` | `SIL OFL 1.1` | 收录 200+ 晴雨雷雪、风级风向、月相与气压矢量图标，适合冷链、户外装备与气象看板 |
+<!-- AUTO-GENERATED:README-TABLES:END -->
 
 ---
 
 ## 快速使用
 
-1. **预览选字**：使用任意现代浏览器直接打开根目录下的 [`font-showcase.html`](font-showcase.html) 进行高密度试字与多字体同屏对比（已内联全部 **307** 款精选展字重的轻量子集，支持 8 大分类 × 5 大语种 × 14 项细粒度子风格标签三维交叉筛选，无需启动服务器）。
-2. **安装使用**：进入 `fonts/` 下对应分类与字体文件夹，双击 `.ttf` 或 `.otf` 文件安装到系统即可在平面设计软件中使用。
-3. **合规核查**：具体商业应用细节（如商标注册、保留字体名限制、`IPA v1.0` 条款差异、COLRv1 印前处理、软件/网页嵌入及转曲规范），请完整阅读 [`COMPLIANCE_GUIDE.md`](COMPLIANCE_GUIDE.md)。
+1. **预览选字**：使用任意现代浏览器直接打开根目录下的 [`font-showcase.html`](font-showcase.html) 进行秒开离线试字与多字体同屏对比（已内联全部 **307** 款精选展字重的轻量子集与 404B 全 Unicode 缺字显形兜底字体，支持 8 大分类 × 5 大语种 × 14 项风格细分 × 开源协议四维筛选、深浅纸底切换、合规单导出与状态持久化）。
+2. **自定义文案按需试字**：运行 `python build_showcase.py --serve`（或在 `file://` 双击打开时点击提示条授权读取本地项目根目录），输入任意真实包装品名即可通过 `IntersectionObserver` 按需懒加载本地 `fonts/` 原字库并实时探测缺字。
+3. **维护与扩库工具**：
+   - `python build_showcase.py`：从纯净模板 [`templates/showcase.template.html`](templates/showcase.template.html) 构建单文件画册并扫描国标一级 3,755 常用简体覆盖率；
+   - `python build_showcase.py --sync-docs` / `--check-docs`：基于注释锚点一键同步或零差异审计 `README.md` 与 `COMPLIANCE_GUIDE.md`；
+   - `python build_showcase.py --inspect <字体文件或目录>`：自动探测新字体版本、可变轴、COLR 彩字表与常用字覆盖率，生成标准 `fonts-catalog.json` 候选模板。
+4. **安装使用**：进入 `fonts/` 下对应分类与字体文件夹，双击 `.ttf` 或 `.otf` 文件安装到系统即可在平面设计软件中使用。
+5. **合规核查**：具体商业应用细节（如商标注册、保留字体名限制、`IPA v1.0` 条款差异、COLRv1 印前处理、软件/网页嵌入及转曲规范），请完整阅读 [`COMPLIANCE_GUIDE.md`](COMPLIANCE_GUIDE.md)。
 
 ---
 

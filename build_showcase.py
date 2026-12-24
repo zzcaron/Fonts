@@ -1,39 +1,54 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-纯开源商用字体画册构建与审计脚本（build_showcase.py）
-功能：
-1. 以 fonts-catalog.json 作为唯一数据源（SSOT），执行完整目录与协议原件前置审计（validate_catalog）。
-2. 按固定文案策略与专属 sampleText，利用 fontTools 抽取极简 WOFF2 子集至 cache/subsets/；
-   对含 COLR/CPAL 表的 COLRv1 彩色字体自动跳过破坏性实例化，保证渐变色板表完整保留。
-3. 将子集编码为 Base64 Data URI 内联写回 font-showcase.html，并依据 fonts-catalog.json
-   动态渲染 8 大风格大类 × 5 语种 × 14 细粒度标签筛选栏，输出零外链单文件画册。
-4. 支持 --export-tables 导出供 README.md 与 COMPLIANCE_GUIDE.md 同步使用的 Markdown 表格，
-   支持 --check-docs 校验两份文档与元数据中心的一致性。
+纯开源商用字体画册构建、审计与探测工具（build_showcase.py）
+核心能力：
+1. 以 fonts-catalog.json 作为唯一数据源（SSOT），执行完整目录、跨层外键、协议族与授权原件前置审计。
+2. 基于 Python 内置 GB2312 一级常用字集（3,755 字）扫描完整原字库 cmap 覆盖率与样张缺字清单（增量缓存）。
+3. 抽取极简 WOFF2 子集至 cache/subsets/（对 COLRv1 彩色字体自动跳过破坏性实例化），
+   并程序化合成 404B 全 Unicode cmap Format 13 空心方框兜底字体（Demo_TofuFallback）。
+4. 从纯净模板 templates/showcase.template.html 确定性渲染零外链单文件画册 font-showcase.html。
+5. 支持 --sync-docs（锚点驱动自动同步 README.md 与 COMPLIANCE_GUIDE.md）、
+   --check-docs（零容忍逐字一致性校验）、--export-tables、
+   --serve（本地轻量预览服务解锁原字库按需试字）、
+   --inspect <文件或目录>（新字体自动探测并生成 catalog JSON 候选模板）。
 """
 
 import argparse
 import base64
 from collections import Counter
-import html as html_lib
+import difflib
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import io
 import json
+import mimetypes
 import re
 import sys
 from pathlib import Path
 from typing import Optional, Tuple
+import webbrowser
 
+from fontTools.fontBuilder import FontBuilder
+from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.subset import Options, Subsetter, load_font
 from fontTools.ttLib import TTFont
+from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 from fontTools.varLib import instancer
 
 ROOT_DIR = Path(__file__).resolve().parent
 CATALOG_PATH = ROOT_DIR / "fonts-catalog.json"
+TEMPLATE_PATH = ROOT_DIR / "templates" / "showcase.template.html"
 HTML_PATH = ROOT_DIR / "font-showcase.html"
 README_PATH = ROOT_DIR / "README.md"
 COMPLIANCE_PATH = ROOT_DIR / "COMPLIANCE_GUIDE.md"
-CACHE_SUBSET_DIR = ROOT_DIR / "cache" / "subsets"
-EXPORT_TABLES_PATH = ROOT_DIR / "cache" / "exported_tables.md"
+CACHE_DIR = ROOT_DIR / "cache"
+CACHE_SUBSET_DIR = CACHE_DIR / "subsets"
+COVERAGE_CACHE_PATH = CACHE_SUBSET_DIR / "coverage_meta.json"
+EXPORT_TABLES_PATH = CACHE_DIR / "exported_tables.md"
+
+# 子集化算法版本号：仅在修改子集策略时递增，避免调整 CLI/模板导致全库无意义重压
+SUBSET_ALGO_VERSION = 2
 
 FIXED_TRIAL_TEXT = "纯开源商用字体chunkaiyuanshangyongziti"
 FIXED_LATIN_TEXT = "chunkaiyuanshangyongziti"
@@ -47,12 +62,56 @@ OLD_CATEGORY_DIRS = (
     "05-icons-symbols",
 )
 
+README_TABLES_START = "<!-- AUTO-GENERATED:README-TABLES:START -->"
+README_TABLES_END = "<!-- AUTO-GENERATED:README-TABLES:END -->"
+COMPLIANCE_TABLES_START = "<!-- AUTO-GENERATED:COMPLIANCE-TABLES:START -->"
+COMPLIANCE_TABLES_END = "<!-- AUTO-GENERATED:COMPLIANCE-TABLES:END -->"
+
+DESKTOP_FONT_EXTS = (".ttf", ".otf", ".ttc")
+
+
+def build_gb2312_level1_chars() -> list[str]:
+    """返回 GB2312 国标一级常用简体汉字列表（16 至 55 区，精确 3,755 字）。"""
+    chars = []
+    for row in range(16, 56):
+        for col in range(1, 95):
+            if row == 55 and col > 89:
+                continue
+            chars.append(bytes([row + 0xA0, col + 0xA0]).decode("gb2312"))
+    return chars
+
+
+GB2312_LEVEL1_CHARS = build_gb2312_level1_chars()
+GB2312_LEVEL1_CODEPOINTS = frozenset(ord(ch) for ch in GB2312_LEVEL1_CHARS)
+GB2312_LEVEL1_COUNT = len(GB2312_LEVEL1_CODEPOINTS)
+
 
 def load_catalog() -> dict:
     """加载单一数据源 fonts-catalog.json。"""
     if not CATALOG_PATH.exists():
         raise FileNotFoundError(f"找不到元数据中心: {CATALOG_PATH}")
     return json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+
+
+def normalize_license_family(lic_raw: str) -> str:
+    """将协议文本归一化为标准开源协议族名，便于跨层校验与文档统计。"""
+    lic = str(lic_raw or "").strip().strip("`")
+    low = lic.lower()
+    if "sil ofl" in low or low.startswith("ofl"):
+        return "SIL OFL 1.1"
+    if "apache" in low:
+        return "Apache 2.0"
+    if "ipa" in low:
+        return "IPA Font License v1.0"
+    if "isc" in low:
+        return "ISC"
+    if "mit" in low:
+        return "MIT"
+    if "unlicense" in low or "public domain" in low:
+        return "The Unlicense"
+    if "m+" in low or "自由软件" in low:
+        return "M+ 自由软件许可"
+    return lic
 
 
 def has_license_file(family_path: Path) -> bool:
@@ -67,7 +126,7 @@ def has_license_file(family_path: Path) -> bool:
 
 
 def validate_catalog(catalog: dict) -> None:
-    """校验元数据、磁盘 8 大目录结构、孤儿目录及授权原件完整性。"""
+    """校验元数据、磁盘 8 大目录结构、跨层外键、协议族一致性与授权原件完整性。"""
     fonts_dir = ROOT_DIR / "fonts"
     categories = catalog.get("categories", [])
     cat_ids = {c["id"] for c in categories}
@@ -90,24 +149,25 @@ def validate_catalog(catalog: dict) -> None:
 
     # 3. 校验 families 元数据与协议原件
     families = catalog.get("families", [])
-    catalog_fam_keys = set()
+    fam_by_key = {}
     for fam in families:
         key = (fam["category"], fam["familyDir"])
-        if key in catalog_fam_keys:
+        if key in fam_by_key:
             raise RuntimeError(f"families 存在重复家族记录: {key}")
-        catalog_fam_keys.add(key)
+        fam_by_key[key] = fam
         fam_path = fonts_dir / fam["category"] / fam["familyDir"]
         if not fam_path.is_dir():
             raise FileNotFoundError(f"家族目录不存在: {fam_path}")
         if not has_license_file(fam_path):
             raise RuntimeError(f"家族目录缺少 LICENSE/OFL 授权原件: {fam_path}")
 
+    catalog_fam_keys = set(fam_by_key.keys())
     if disk_families != catalog_fam_keys:
         orphan = sorted(disk_families - catalog_fam_keys)
         missing = sorted(catalog_fam_keys - disk_families)
         raise RuntimeError(f"磁盘家族目录与 catalog 不一致！孤儿={orphan}, 缺失={missing}")
 
-    # 4. 校验每条展字重条目
+    # 4. 校验每条展字重条目及与所属家族的外键/协议族一致性
     seen_ids = set()
     seen_css = set()
     font_fam_keys = set()
@@ -136,7 +196,20 @@ def validate_catalog(catalog: dict) -> None:
         parts = meta["localPath"].split("/")
         if len(parts) < 4:
             raise RuntimeError(f"{fid} 的 localPath 格式异常: {meta['localPath']}")
-        font_fam_keys.add((parts[1], parts[2]))
+        fk = (parts[1], parts[2])
+        font_fam_keys.add(fk)
+
+        if meta.get("familyDir") != fk[1]:
+            raise RuntimeError(f"{fid} 的 familyDir ({meta.get('familyDir')}) 与路径 ({fk[1]}) 不一致")
+        if fk not in fam_by_key:
+            raise RuntimeError(f"{fid} 引用的家族 {fk} 不存在于 families")
+
+        fam_lic = normalize_license_family(fam_by_key[fk]["license"])
+        font_lic = normalize_license_family(meta.get("license", ""))
+        if fam_lic != font_lic:
+            raise RuntimeError(
+                f"{fid} 的协议族 ({font_lic}) 与所属家族 {fk[1]} ({fam_lic}) 不一致"
+            )
 
         for rel in [meta["localPath"], *meta.get("extraPaths", [])]:
             full = ROOT_DIR / rel
@@ -165,6 +238,132 @@ def parse_target_weight(font_meta: dict) -> Optional[int]:
     return int(match.group(1)) if match else None
 
 
+def build_tofu_woff2_b64() -> str:
+    """
+    程序化合成全 Unicode 范围的极简空心方框兜底字体（Demo_TofuFallback）。
+    利用 OpenType cmap Format 13（多对一范围恒定映射），将 U+0021 至 U+323AF 映射至空心方框，
+    总 WOFF2 体积仅约 404 字节，确保缺失字符 100% 被拦截显形而绝不泄露给系统黑体。
+    """
+    fb = FontBuilder(1000, isTTF=True)
+    fb.setupGlyphOrder([".notdef", "space", "tofu"])
+
+    pen = TTGlyphPen(None)
+    pen.moveTo((100, 20))
+    pen.lineTo((100, 780))
+    pen.lineTo((900, 780))
+    pen.lineTo((900, 20))
+    pen.closePath()
+    pen.moveTo((175, 95))
+    pen.lineTo((825, 95))
+    pen.lineTo((825, 705))
+    pen.lineTo((175, 705))
+    pen.closePath()
+    tofu_glyph = pen.glyph()
+    empty_glyph = TTGlyphPen(None).glyph()
+
+    fb.setupGlyf({".notdef": tofu_glyph, "space": empty_glyph, "tofu": tofu_glyph})
+    fb.setupHorizontalMetrics({".notdef": (1000, 100), "space": (320, 0), "tofu": (1000, 100)})
+    fb.setupCharacterMap({0x20: "space", 0xFFFD: "tofu"})
+
+    st13 = CmapSubtable.newSubtable(13)
+    st13.platformID = 0
+    st13.platEncID = 6
+    st13.language = 0
+    cmap13 = {0x20: "space", 0xA0: "space", 0x3000: "space"}
+    for cp in range(0x0021, 0xD800):
+        if cp not in cmap13:
+            cmap13[cp] = "tofu"
+    for cp in range(0xE000, 0xFFFE):
+        cmap13[cp] = "tofu"
+    for cp in range(0x10000, 0x323B0):
+        cmap13[cp] = "tofu"
+    st13.cmap = cmap13
+    fb.font["cmap"].tables.append(st13)
+
+    fb.setupHorizontalHeader(ascent=850, descent=-150)
+    fb.setupNameTable({"familyName": "Demo_TofuFallback", "styleName": "Regular"})
+    fb.setupOS2(sTypoAscender=850, sTypoDescender=-150, usWinAscent=850, usWinDescent=150)
+    fb.setupPost()
+
+    buf = io.BytesIO()
+    fb.font.flavor = "woff2"
+    fb.font.save(buf)
+    return base64.b64encode(buf.getvalue()).decode("ascii")
+
+
+def load_coverage_cache() -> dict:
+    """读取原字库覆盖率与特性扫描增量缓存。"""
+    if COVERAGE_CACHE_PATH.exists():
+        try:
+            data = json.loads(COVERAGE_CACHE_PATH.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return data
+        except Exception:
+            pass
+    return {}
+
+
+def save_coverage_cache(cache: dict) -> None:
+    """写回原字库覆盖率增量缓存至 cache/subsets/coverage_meta.json。"""
+    CACHE_SUBSET_DIR.mkdir(parents=True, exist_ok=True)
+    COVERAGE_CACHE_PATH.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def scan_font_metrics(src_paths: list[Path], target_text: str, cache: dict, cache_key: str) -> dict:
+    """
+    扫描完整原字库集合的 cmap 覆盖率（GB2312 一级 3,755 常用简体字）与样张缺字列表。
+    通过文件大小 + mtime + 样张文本哈希指纹实现秒级增量缓存。
+    """
+    sig_parts = [f"v{SUBSET_ALGO_VERSION}", target_text]
+    for p in src_paths:
+        st = p.stat()
+        sig_parts.append(f"{p.name}:{st.st_size}:{int(st.st_mtime)}")
+    signature = "|".join(sig_parts)
+
+    cached = cache.get(cache_key)
+    if cached and cached.get("sig") == signature:
+        return cached["metrics"]
+
+    union_cps = set()
+    has_fvar = False
+    is_color = False
+    glyph_total = 0
+
+    for p in src_paths:
+        tt = TTFont(str(p), lazy=True)
+        cmap = tt.getBestCmap() or {}
+        union_cps.update(cmap.keys())
+        if "fvar" in tt:
+            has_fvar = True
+        if "COLR" in tt and "CPAL" in tt:
+            is_color = True
+        glyph_total += len(tt.getGlyphOrder())
+        tt.close()
+
+    sc_hit = len(union_cps & GB2312_LEVEL1_CODEPOINTS)
+    sc_cov = round(sc_hit / GB2312_LEVEL1_COUNT * 100.0, 1)
+
+    seen = set()
+    missing_sample = []
+    for ch in target_text:
+        if ch.isspace() or ch in seen:
+            continue
+        seen.add(ch)
+        if ord(ch) not in union_cps:
+            missing_sample.append(ch)
+
+    metrics = {
+        "scHit": sc_hit,
+        "scCov": sc_cov,
+        "missingSample": missing_sample,
+        "hasFvar": has_fvar,
+        "isColor": is_color,
+        "glyphTotal": glyph_total,
+    }
+    cache[cache_key] = {"sig": signature, "metrics": metrics}
+    return metrics
+
+
 def subset_to_woff2(
     src_path: Path,
     text: str,
@@ -172,20 +371,17 @@ def subset_to_woff2(
     cache_name: Optional[str] = None,
     require_color: bool = False,
 ) -> Tuple[bytes, int, bool]:
-    """将源字体文件按给定文本精确子集化并压缩为 WOFF2 字节流，返回 (woff2_bytes, 保留字形数, 是否含COLR)。"""
+    """将源字体文件按给定文本精确子集化并压缩为 WOFF2 字节流。"""
     font = load_font(str(src_path), Options())
     is_color = "COLR" in font and "CPAL" in font
 
-    # 若为非彩色可变字体且指定了目标字重，优先实例化静态字重以剔除 gvar/fvar 体积开销；
-    # 对 COLRv1 彩色字体跳过静态实例化，避免破坏 PaintVar* 彩色渐变指令。
+    # 对非彩色可变字体实例化目标字重以大幅瘦身；对 COLRv1 彩色字体保留完整表结构
     if (not is_color) and ("fvar" in font) and (target_weight is not None):
         axes = {axis.axisTag: axis for axis in font["fvar"].axes}
         if "wght" in axes:
             axis = axes["wght"]
             clamped = max(axis.minValue, min(axis.maxValue, float(target_weight)))
-            axis_limits = {
-                tag: ax.defaultValue for tag, ax in axes.items() if tag != "wght"
-            }
+            axis_limits = {tag: ax.defaultValue for tag, ax in axes.items() if tag != "wght"}
             axis_limits["wght"] = clamped
             try:
                 font = instancer.instantiateVariableFont(font, axis_limits, inplace=True)
@@ -206,7 +402,7 @@ def subset_to_woff2(
     try:
         subsetter.subset(font)
     except Exception:
-        # 少数第三方字体的 GSUB/GPOS 布局表存在格式瑕疵时，仅剔除布局表后回退子集化（严禁丢弃 COLR/CPAL）
+        # 少数第三方字体的 GSUB/GPOS 存在结构瑕疵时，仅剔除布局表后回退子集化（保留 COLR/CPAL）
         font.close()
         font = load_font(str(src_path), Options())
         for tbl in ("GSUB", "GPOS"):
@@ -220,8 +416,7 @@ def subset_to_woff2(
         raise RuntimeError(f"COLRv1 彩色字体 {src_path.name} 子集化后丢失 COLR/CPAL 表！")
     is_color = "COLR" in font and "CPAL" in font
 
-    glyph_order = font.getGlyphOrder()
-    real_glyphs = max(0, len(glyph_order) - 1)
+    real_glyphs = max(0, len(font.getGlyphOrder()) - 1)
 
     buf = io.BytesIO()
     font.flavor = "woff2"
@@ -236,41 +431,65 @@ def subset_to_woff2(
     return woff2_bytes, real_glyphs, is_color
 
 
-def build_font_faces(fonts: list[dict]) -> Tuple[str, dict]:
-    """生成全部 @font-face 内联规则并返回统计信息。"""
-    face_blocks = []
+def build_font_faces_and_payload(fonts: list[dict]) -> Tuple[str, list[dict], dict]:
+    """生成全部 @font-face（含 Tofu 兜底字体）、增强后的运行时 FONTS 数组及构建统计。"""
+    tofu_b64 = build_tofu_woff2_b64()
+    face_blocks = [
+        "@font-face {\n"
+        "  font-family: 'Demo_TofuFallback';\n"
+        f"  src: url('data:font/woff2;base64,{tofu_b64}') format('woff2');\n"
+        "  font-weight: 100 900;\n"
+        "  font-style: normal;\n"
+        "  font-display: block;\n"
+        "}"
+    ]
+
+    cov_cache = load_coverage_cache()
+    catalog_mtime = CATALOG_PATH.stat().st_mtime
+
     total_raw_bytes = 0
     total_woff2_bytes = 0
     empty_warnings = []
     color_verified = []
+    runtime_fonts = []
+    partial_sample_count = 0
 
     for meta in fonts:
-        text = get_target_text(meta)
-        target_wght = parse_target_weight(meta)
-        css_family = meta["cssFamily"]
+        item = dict(meta)
+        if item["id"] == "Plangothic":
+            item["sampleText"] = PLANGOTHIC_SAMPLE
 
-        src_files = [ROOT_DIR / meta["localPath"], *(ROOT_DIR / p for p in meta.get("extraPaths", []))]
+        text = get_target_text(item)
+        target_wght = parse_target_weight(item)
+        css_family = item["cssFamily"]
+        src_files = [ROOT_DIR / item["localPath"], *(ROOT_DIR / p for p in item.get("extraPaths", []))]
 
+        # 扫描完整原字库的常用简体覆盖率与真实缺字清单
+        metrics = scan_font_metrics(src_files, text, cov_cache, item["id"])
+        item["scHit"] = metrics["scHit"]
+        item["scCov"] = metrics["scCov"]
+        item["missingSample"] = metrics["missingSample"]
+        item["hasFvar"] = metrics["hasFvar"]
+        item["isColor"] = metrics["isColor"]
+        if metrics["missingSample"] and item.get("scriptLang") in ("zh", "ja"):
+            partial_sample_count += 1
+
+        entry_subset_bytes = 0
         for idx, src_path in enumerate(src_files):
-            if not src_path.exists():
-                raise FileNotFoundError(f"找不到字体文件: {src_path}")
-
             total_raw_bytes += src_path.stat().st_size
             suffix = f"_{idx + 1}" if len(src_files) > 1 else ""
-            cache_file = f"{meta['id']}{suffix}.woff2"
+            cache_file = f"{item['id']}{suffix}.woff2"
             cache_path = CACHE_SUBSET_DIR / cache_file
-            if (
-                cache_path.exists()
-                and cache_path.stat().st_mtime
-                >= max(src_path.stat().st_mtime, Path(__file__).stat().st_mtime, CATALOG_PATH.stat().st_mtime)
-            ):
+
+            if cache_path.exists() and cache_path.stat().st_mtime >= max(src_path.stat().st_mtime, catalog_mtime):
                 woff2_bytes = cache_path.read_bytes()
                 tt_tmp = TTFont(io.BytesIO(woff2_bytes), lazy=True)
                 real_glyphs = max(0, len(tt_tmp.getGlyphOrder()) - 1)
                 is_color = "COLR" in tt_tmp and "CPAL" in tt_tmp
+                has_fvar_sub = "fvar" in tt_tmp
                 tt_tmp.close()
             else:
-                require_color = "color-font" in (meta.get("tags") or [])
+                require_color = "color-font" in (item.get("tags") or [])
                 woff2_bytes, real_glyphs, is_color = subset_to_woff2(
                     src_path,
                     text,
@@ -278,19 +497,20 @@ def build_font_faces(fonts: list[dict]) -> Tuple[str, dict]:
                     cache_name=cache_file,
                     require_color=require_color,
                 )
-            if real_glyphs == 0:
-                empty_warnings.append(f"{meta['id']} ({src_path.name})")
-            if is_color:
-                color_verified.append(meta["id"])
+                tt_tmp = TTFont(io.BytesIO(woff2_bytes), lazy=True)
+                has_fvar_sub = "fvar" in tt_tmp
+                tt_tmp.close()
 
+            if real_glyphs == 0:
+                empty_warnings.append(f"{item['id']} ({src_path.name})")
+            if is_color:
+                color_verified.append(item["id"])
+
+            entry_subset_bytes += len(woff2_bytes)
             total_woff2_bytes += len(woff2_bytes)
             b64 = base64.b64encode(woff2_bytes).decode("ascii")
 
-            tt_check = TTFont(io.BytesIO(woff2_bytes), lazy=True)
-            has_fvar = "fvar" in tt_check
-            tt_check.close()
-
-            if has_fvar:
+            if has_fvar_sub:
                 css_weight = "100 900"
             elif target_wght is not None:
                 css_weight = str(target_wght)
@@ -307,209 +527,117 @@ def build_font_faces(fonts: list[dict]) -> Tuple[str, dict]:
                 "}"
             )
 
+        item["runtimeSubsetKb"] = round(entry_subset_bytes / 1024, 1)
+        runtime_fonts.append(item)
+
+    save_coverage_cache(cov_cache)
+
     stats = {
         "font_count": len(fonts),
-        "face_count": len(face_blocks),
+        "face_count": len(face_blocks) - 1,
         "raw_mb": round(total_raw_bytes / (1024 * 1024), 2),
         "woff2_kb": round(total_woff2_bytes / 1024, 2),
+        "tofu_bytes": len(base64.b64decode(tofu_b64)),
+        "partial_cjk_sample_count": partial_sample_count,
         "empty_warnings": empty_warnings,
         "color_fonts_verified": color_verified,
     }
-    return "\n".join(face_blocks), stats
+    return "\n".join(face_blocks), runtime_fonts, stats
 
 
-def update_fonts_metadata(fonts: list[dict]) -> list[dict]:
-    """同步更新 FONTS 元数据中的固定文案字段（如 Plangothic 样例文本）。"""
-    updated = []
-    for meta in fonts:
-        item = dict(meta)
-        if item["id"] == "Plangothic":
-            item["sampleText"] = PLANGOTHIC_SAMPLE
-        updated.append(item)
-    return updated
+def render_html_from_template(catalog: dict, font_faces_css: str, runtime_fonts: list[dict], summary: dict) -> str:
+    """从纯净源码模板 templates/showcase.template.html 确定性生成单文件画册 HTML。"""
+    if not TEMPLATE_PATH.exists():
+        raise FileNotFoundError(f"找不到前端模板文件: {TEMPLATE_PATH}")
+    tpl = TEMPLATE_PATH.read_text(encoding="utf-8")
 
-
-def render_filter_bars(catalog: dict, updated_fonts: list[dict]) -> Tuple[str, str, str]:
-    """根据 fonts-catalog.json 动态生成 8 大类、5 语种、14 风格标签三组筛选栏 HTML。"""
-    total_cnt = len(updated_fonts)
-    cat_counts = Counter(f.get("category", "") for f in updated_fonts)
-    lang_counts = Counter(f.get("scriptLang", "") for f in updated_fonts)
-    tag_counts = Counter()
-    for f in updated_fonts:
-        for t in f.get("tags") or []:
-            tag_counts[t] += 1
-
-    cat_buttons = [f'      <button class="chip active" onclick="filterCategory(\'all\', this)">全部 ({total_cnt})</button>']
-    for c in catalog["categories"]:
-        cid = c["id"]
-        label = html_lib.escape(c.get("shortLabel") or c["label"])
-        cat_buttons.append(
-            f'      <button class="chip" onclick="filterCategory(\'{cid}\', this)">{label} ({cat_counts[cid]})</button>'
-        )
-    tabs_html = '<div class="tabs">\n' + "\n".join(cat_buttons) + "\n    </div>"
-
-    lang_buttons = [
-        '      <span class="lang-label">语种体系</span>',
-        f'      <button class="chip subtle-lang active" onclick="filterLang(\'all\', this)">全部语种 ({total_cnt})</button>',
-    ]
-    for lg in catalog["langs"]:
-        lid = lg["id"]
-        label = html_lib.escape(lg["label"])
-        lang_buttons.append(
-            f'      <button class="chip subtle-lang" onclick="filterLang(\'{lid}\', this)">{label} ({lang_counts[lid]})</button>'
-        )
-    lang_html = '<div class="lang-tabs">\n' + "\n".join(lang_buttons) + "\n    </div>"
-
-    tag_buttons = [
-        '      <span class="lang-label">风格细分</span>',
-        f'      <button class="chip subtle-lang active" onclick="filterTag(\'all\', this)">全部风格 ({total_cnt})</button>',
-    ]
-    for tg in catalog["tags"]:
-        tid = tg["id"]
-        label = html_lib.escape(tg["label"])
-        tag_buttons.append(
-            f'      <button class="chip subtle-lang" onclick="filterTag(\'{tid}\', this)">{label} ({tag_counts[tid]})</button>'
-        )
-    tag_html = '<div class="lang-tabs tag-tabs">\n' + "\n".join(tag_buttons) + "\n    </div>"
-
-    return tabs_html, lang_html, tag_html
-
-
-def transform_html(html: str, new_font_faces: str, catalog: dict, updated_fonts: list[dict]) -> str:
-    """替换 font-showcase.html 中的 @font-face、筛选栏、底部提示与 FONTS 数组。"""
-    style_start = html.find("<style>")
-    root_start = html.find(":root {")
-    if style_start == -1 or root_start == -1:
-        raise RuntimeError("未找到 <style> 或 :root { 标记")
-    html = (
-        html[: style_start + len("<style>")]
-        + "\n"
-        + new_font_faces
-        + "\n\n"
-        + html[root_start:]
+    required_markers = (
+        "<!-- __TOTAL_COUNT__ -->",
+        "/* __FONT_FACES_CSS__ */",
+        "/* __CATALOG_PAYLOAD_JS__ */",
+        "<!-- __NOTE_BOX__ -->",
     )
+    for mk in required_markers:
+        if mk not in tpl:
+            raise RuntimeError(f"模板缺少必需占位标记: {mk}")
 
+    total_cnt = len(runtime_fonts)
     cat_num = len(catalog["categories"])
     lang_num = len(catalog["langs"])
     tag_num = len(catalog["tags"])
 
-    old_note_re = re.compile(r'<section class="note-box">.*?</section>', re.S)
-    new_note = (
+    payload_js = "\n".join(
+        [
+            f"const CATEGORIES = {json.dumps(catalog['categories'], ensure_ascii=False)};",
+            f"const LANGS = {json.dumps(catalog['langs'], ensure_ascii=False)};",
+            f"const TAGS = {json.dumps(catalog['tags'], ensure_ascii=False)};",
+            f"const REPO_META = {json.dumps({'familyCount': summary['family_count'], 'fontFileCount': summary['total_font_files']}, ensure_ascii=False)};",
+            f"const FONTS = {json.dumps(runtime_fonts, ensure_ascii=False)};",
+        ]
+    )
+
+    note_box = (
         '<section class="note-box">\n'
-        '    <strong>单文件轻量子集说明：</strong>\n'
-        f'    本画册已内联固定文案（<code>纯开源商用字体chunkaiyuanshangyongziti</code> 及无障碍防混淆、COLRv1 彩色艺术字与专属图标样例）的 WOFF2 极简子集，支持零外链、极低内存离线浏览与“{cat_num} 大风格目录 × {lang_num} 大语种 × {tag_num} 项风格细分”三维筛选；'
-        '点击任意字体右上角 <code>📁 文件夹</code> 可复制本地 <code>fonts\\</code> 完整字库路径，合规细节见 <code>COMPLIANCE_GUIDE.md</code>。\n'
+        '    <strong>双模轻量子集与缺字防伪说明：</strong>\n'
+        f'    本画册覆盖全库 <strong>{summary["family_count"]} 个纯开源家族（{summary["total_font_files"]} 个桌面字体文件，{total_cnt} 款展字重）</strong>，'
+        '默认内联极简 WOFF2 子集实现零外链离线秒开；在顶部输入自定义文案时，自动通过 <code>IntersectionObserver</code> 按需懒加载本地 <code>fonts/</code> 原字库（支持 <code>python build_showcase.py --serve</code> 静默直连，或双击 <code>file://</code> 下授权本地目录离线直读）。'
+        f'内置 404B 全 Unicode <code>Demo_TofuFallback</code> 缺字显形兜底字体与国标一级常用简体（3,755 字）覆盖率徽章，支持“{cat_num} 大风格目录 × {lang_num} 大语种 × {tag_num} 项风格细分 × 开源协议”四维筛选；合规细节见 <code>COMPLIANCE_GUIDE.md</code>。\n'
         '  </section>'
     )
-    html, cnt = old_note_re.subn(lambda _: new_note, html, count=1)
-    if cnt != 1:
-        raise RuntimeError("替换 .note-box 失败")
 
-    fonts_json = json.dumps(updated_fonts, ensure_ascii=False)
-    html, cnt = re.subn(
-        r"const FONTS = \[.*?\];",
-        lambda _: f"const FONTS = {fonts_json};",
-        html,
-        count=1,
-        flags=re.S,
-    )
-    if cnt != 1:
-        raise RuntimeError("替换 FONTS 数组失败")
-
-    total_cnt = len(updated_fonts)
-    html = re.sub(
-        r"<title>.*?</title>",
-        f"<title>纯开源商用字体 · {total_cnt} 款字重高密度完整对比画册</title>",
-        html,
-        count=1,
-    )
-    html = re.sub(
-        r'(<span class="count-pill" id="countPill">)显示 \d+ / \d+ 款(</span>)',
-        rf"\g<1>显示 {total_cnt} / {total_cnt} 款\g<2>",
-        html,
-        count=1,
-    )
-
-    tabs_html, lang_html, tag_html = render_filter_bars(catalog, updated_fonts)
-    html, cnt = re.subn(r'<div class="tabs">.*?</div>', lambda _: tabs_html, html, count=1, flags=re.S)
-    if cnt != 1:
-        raise RuntimeError("替换 .tabs 失败")
-
-    html, cnt = re.subn(r'<div class="lang-tabs">.*?</div>', lambda _: lang_html, html, count=1, flags=re.S)
-    if cnt != 1:
-        raise RuntimeError("替换 .lang-tabs 失败")
-
-    html, cnt = re.subn(r'<div class="lang-tabs tag-tabs">.*?</div>', lambda _: tag_html, html, count=1, flags=re.S)
-    if cnt != 1:
-        raise RuntimeError("替换 .tag-tabs 失败")
-
+    html = tpl.replace("<!-- __TOTAL_COUNT__ -->", str(total_cnt))
+    html = html.replace("/* __FONT_FACES_CSS__ */", font_faces_css, 1)
+    html = html.replace("/* __CATALOG_PAYLOAD_JS__ */", payload_js, 1)
+    html = html.replace("<!-- __NOTE_BOX__ -->", note_box, 1)
     return html
 
 
 def compute_repo_summary(catalog: dict) -> dict:
-    """计算全库核心统计与协议分布，用于文档导出与核验。"""
+    """计算全库核心统计与协议分布，用于文档同步与一致性核验。"""
     fonts_dir = ROOT_DIR / "fonts"
-    total_font_files = 0
-    for f in fonts_dir.rglob("*"):
-        if f.is_file() and f.suffix.lower() in (".ttf", ".otf", ".ttc"):
-            total_font_files += 1
-
-    lic_counts = Counter()
-    for fam in catalog["families"]:
-        lic = fam["license"].strip("`")
-        if "SIL OFL" in lic:
-            lic_counts["SIL OFL 1.1"] += 1
-        elif "Apache" in lic:
-            lic_counts["Apache 2.0"] += 1
-        elif "IPA" in lic:
-            lic_counts["IPA Font License v1.0"] += 1
-        elif "ISC" in lic:
-            lic_counts["ISC"] += 1
-        elif "MIT" in lic:
-            lic_counts["MIT"] += 1
-        elif "Unlicense" in lic:
-            lic_counts["The Unlicense"] += 1
-        elif "M+" in lic:
-            lic_counts["M+ 自由软件许可"] += 1
-        else:
-            lic_counts[lic] += 1
-
+    total_font_files = sum(
+        1 for f in fonts_dir.rglob("*") if f.is_file() and f.suffix.lower() in DESKTOP_FONT_EXTS
+    )
+    by_cat_counts = Counter(fam["category"] for fam in catalog["families"])
+    lic_counts = Counter(normalize_license_family(fam["license"]) for fam in catalog["families"])
     return {
         "family_count": len(catalog["families"]),
         "font_entry_count": len(catalog["fonts"]),
         "total_font_files": total_font_files,
+        "by_cat_counts": dict(by_cat_counts),
         "license_counts": dict(lic_counts),
     }
 
 
-def export_tables(catalog: dict) -> None:
-    """导出按 8 大目录分组的 README 与 COMPLIANCE 表格片段至 cache/exported_tables.md。"""
-    summary = compute_repo_summary(catalog)
-    lines = [
-        "# 元数据导出汇总（供文档同步使用）\n",
-        f"- 家族总数: {summary['family_count']}\n",
-        f"- 展字重总数: {summary['font_entry_count']}\n",
-        f"- 核心字体文件总数: {summary['total_font_files']}\n",
-        f"- 协议分布: {json.dumps(summary['license_counts'], ensure_ascii=False)}\n\n",
-    ]
+def render_readme_tables_block(catalog: dict) -> str:
+    """生成 README.md 8 大分类收录表 Markdown 片段。"""
     by_cat = {c["id"]: [] for c in catalog["categories"]}
     for fam in catalog["families"]:
         by_cat[fam["category"]].append(fam)
 
-    lines.append("## README.md 分组表格\n\n")
+    lines = []
     for c in catalog["categories"]:
         fams = by_cat[c["id"]]
         lines.append(f"### {c['label']}（`fonts/{c['id']}/`，共 {len(fams)} 家族）\n\n")
-        lines.append("| 字体名称 | 目录 | 开源协议 | 适用场景 |\n| :--- | :--- | :--- | :--- |\n")
+        lines.append("| 字体名称 | 目录 | 开源协议 | 适用场景 |\n")
+        lines.append("| :--- | :--- | :--- | :--- |\n")
         for fam in fams:
             lines.append(f"| {fam['displayName']} | {fam['readmeDirCol']} | {fam['license']} | {fam['readmeUsage']} |\n")
         lines.append("\n")
+    return "".join(lines).rstrip("\n")
 
-    lines.append("## COMPLIANCE_GUIDE.md 分组表格\n\n")
+
+def render_compliance_tables_block(catalog: dict) -> str:
+    """生成 COMPLIANCE_GUIDE.md 8 大分类合规详表 Markdown 片段。"""
+    by_cat = {c["id"]: [] for c in catalog["categories"]}
+    for fam in catalog["families"]:
+        by_cat[fam["category"]].append(fam)
+
+    lines = []
     for c in catalog["categories"]:
         fams = by_cat[c["id"]]
         lines.append(f"### {c['label']}（`fonts/{c['id']}/`，共 {len(fams)} 个家族）\n\n")
-        lines.append("| 字体名称 | 归档目录与核心文件 | 版本与官方仓库 | 开源协议 | 保留字体名（RFN） | 商业广告与包装搭配建议 |\n")
+        lines.append("| 字体名称 | 归档目录与核心文件 | 版本与官方仓库 | 开源协议 | 保留字体名（RFN） | 饮料罐与广告搭配建议 |\n")
         lines.append("| :--- | :--- | :--- | :--- | :--- | :--- |\n")
         for fam in fams:
             lines.append(
@@ -517,38 +645,216 @@ def export_tables(catalog: dict) -> None:
                 f"{fam['complianceLicense']} | {fam['rfn']} | {fam['complianceTip']} |\n"
             )
         lines.append("\n")
+    return "".join(lines).rstrip("\n")
 
-    EXPORT_TABLES_PATH.parent.mkdir(parents=True, exist_ok=True)
-    EXPORT_TABLES_PATH.write_text("".join(lines), encoding="utf-8")
-    print(f"已导出表格与统计至 {EXPORT_TABLES_PATH}")
+
+def replace_anchor_block(text: str, start_marker: str, end_marker: str, new_body: str, doc_name: str) -> str:
+    """替换文档中注释锚点包裹的自动生成区块。"""
+    if start_marker not in text or end_marker not in text:
+        raise RuntimeError(f"{doc_name} 缺少同步锚点: {start_marker} / {end_marker}")
+    pattern = re.compile(re.escape(start_marker) + r".*?" + re.escape(end_marker), re.S)
+    replacement = f"{start_marker}\n{new_body}\n{end_marker}"
+    updated, count = pattern.subn(lambda _: replacement, text, count=1)
+    if count != 1:
+        raise RuntimeError(f"{doc_name} 替换锚点区块失败")
+    return updated
+
+
+def render_synced_readme(text: str, catalog: dict, summary: dict) -> str:
+    """生成与 SSOT 完全对齐的 README.md 内容。"""
+    fam_cnt = summary["family_count"]
+    file_cnt = summary["total_font_files"]
+    entry_cnt = summary["font_entry_count"]
+
+    out = text
+    out = re.sub(
+        r"共收录 \*\*\d+ 个纯开源字体家族（\d+ 个核心字重与风格文件）\*\*",
+        f"共收录 **{fam_cnt} 个纯开源字体家族（{file_cnt} 个核心字重与风格文件）**",
+        out,
+        count=1,
+    )
+    out = re.sub(
+        r"覆盖全库 \*\*\d+ 个家族共 \d+ 款精选展字重\*\*",
+        f"覆盖全库 **{fam_cnt} 个家族共 {entry_cnt} 款精选展字重**",
+        out,
+        count=1,
+    )
+    out = re.sub(
+        r"# 项目说明文档（共 \d+ 家族索引）",
+        f"# 项目说明文档（共 {fam_cnt} 家族索引）",
+        out,
+        count=1,
+    )
+    out = re.sub(
+        r"## 收录字体一览（共 \d+ 个字体家族）",
+        f"## 收录字体一览（共 {fam_cnt} 个字体家族）",
+        out,
+        count=1,
+    )
+    out = re.sub(
+        r"已内联全部 \*\*\d+\*\* 款精选展字重的轻量子集",
+        f"已内联全部 **{entry_cnt}** 款精选展字重的轻量子集",
+        out,
+        count=1,
+    )
+    for cat in catalog["categories"]:
+        cid = cat["id"]
+        cnt = summary["by_cat_counts"].get(cid, 0)
+        out = re.sub(
+            rf"( {re.escape(cid)}/\s+# .*?（)\d+( 家族）)",
+            rf"\g<1>{cnt}\g<2>",
+            out,
+            count=1,
+        )
+
+    out = replace_anchor_block(
+        out,
+        README_TABLES_START,
+        README_TABLES_END,
+        render_readme_tables_block(catalog),
+        README_PATH.name,
+    )
+    return out
+
+
+def render_synced_compliance(text: str, catalog: dict, summary: dict) -> str:
+    """生成与 SSOT 完全对齐的 COMPLIANCE_GUIDE.md 内容。"""
+    fam_cnt = summary["family_count"]
+    file_cnt = summary["total_font_files"]
+    lic = summary["license_counts"]
+
+    out = text
+    out = re.sub(
+        r"# 商业广告与饮料罐包装开源商用字体合规手册（\d+ 家族全量版）",
+        f"# 商业广告与饮料罐包装开源商用字体合规手册（{fam_cnt} 家族全量版）",
+        out,
+        count=1,
+    )
+    out = re.sub(
+        r"使用本库 \*\*\d+ 个字体家族（\d+ 个字体文件）\*\*",
+        f"使用本库 **{fam_cnt} 个字体家族（{file_cnt} 个字体文件）**",
+        out,
+        count=1,
+    )
+    out = re.sub(
+        r"## 二、 已归档纯开源字体全量清单（\d+ 个家族）",
+        f"## 二、 已归档纯开源字体全量清单（{fam_cnt} 个家族）",
+        out,
+        count=1,
+    )
+    out = re.sub(
+        r"上述 \*\*\d+ 个纯开源字体家族\*\*",
+        f"上述 **{fam_cnt} 个纯开源字体家族**",
+        out,
+        count=1,
+    )
+    out = re.sub(
+        r"(\* \*\*`SIL OFL 1\.1`\*\*（)\d+( 个家族）)",
+        rf"\g<1>{lic.get('SIL OFL 1.1', 0)}\g<2>",
+        out,
+        count=1,
+    )
+    out = re.sub(
+        r"(\* \*\*`Apache License 2\.0`\*\*（[^）]*?共 )\d+( 个家族）)",
+        rf"\g<1>{lic.get('Apache 2.0', 0)}\g<2>",
+        out,
+        count=1,
+    )
+    out = re.sub(
+        r"(\* \*\*`IPA Font License v1\.0`\*\*（[^）]*?共 )\d+( 个家族）)",
+        rf"\g<1>{lic.get('IPA Font License v1.0', 0)}\g<2>",
+        out,
+        count=1,
+    )
+    out = re.sub(
+        r"(\* \*\*`MIT License`\*\*（[^）]*?共 )\d+( 个家族）)",
+        rf"\g<1>{lic.get('MIT', 0)}\g<2>",
+        out,
+        count=1,
+    )
+    out = re.sub(
+        r"(\* \*\*`ISC License`\*\*（[^）]*?共 )\d+( 个家族)",
+        rf"\g<1>{lic.get('ISC', 0)}\g<2>",
+        out,
+        count=1,
+    )
+    out = re.sub(
+        r"(\* \*\*`The Unlicense / Public Domain`\*\*（[^）]*?，)\d+( 个家族）)",
+        rf"\g<1>{lic.get('The Unlicense', 0)}\g<2>",
+        out,
+        count=1,
+    )
+    out = re.sub(
+        r"(\* \*\*`M\+ 自由软件许可`\*\*（[^）]*?，)\d+( 个家族）)",
+        rf"\g<1>{lic.get('M+ 自由软件许可', 0)}\g<2>",
+        out,
+        count=1,
+    )
+
+    out = replace_anchor_block(
+        out,
+        COMPLIANCE_TABLES_START,
+        COMPLIANCE_TABLES_END,
+        render_compliance_tables_block(catalog),
+        COMPLIANCE_PATH.name,
+    )
+    return out
+
+
+def sync_docs(catalog: dict) -> int:
+    """锚点驱动自动同步 README.md 与 COMPLIANCE_GUIDE.md（保留原文换行风格）。"""
+    summary = compute_repo_summary(catalog)
+    changed = []
+    for path, renderer in ((README_PATH, render_synced_readme), (COMPLIANCE_PATH, render_synced_compliance)):
+        raw = path.read_text(encoding="utf-8")
+        newline = "\r\n" if "\r\n" in raw else "\n"
+        norm_in = raw.replace("\r\n", "\n")
+        norm_out = renderer(norm_in, catalog, summary)
+        if norm_out != norm_in:
+            final = norm_out.replace("\n", newline) if newline == "\r\n" else norm_out
+            path.write_text(final, encoding="utf-8")
+            changed.append(path.name)
+
+    if changed:
+        print(f"文档同步完成，已更新：{', '.join(changed)}（家族={summary['family_count']}，桌面字库={summary['total_font_files']}，展字重={summary['font_entry_count']}）")
+    else:
+        print("README.md 与 COMPLIANCE_GUIDE.md 已是最新状态，无需写入。")
+    return 0
 
 
 def check_docs(catalog: dict) -> int:
-    """校验 README.md 与 COMPLIANCE_GUIDE.md 与 fonts-catalog.json 的一致性。"""
+    """零容忍逐字比对 README.md / COMPLIANCE_GUIDE.md 与 SSOT 同步结果，并扫描排版波浪号与旧目录。"""
     summary = compute_repo_summary(catalog)
-    fam_cnt = str(summary["family_count"])
-    entry_cnt = str(summary["font_entry_count"])
     errors = []
 
-    for doc_path in (README_PATH, COMPLIANCE_PATH):
-        text = doc_path.read_text(encoding="utf-8")
-        name = doc_path.name
-        if fam_cnt not in text:
-            errors.append(f"{name} 未包含最新家族总数 {fam_cnt}")
-        if doc_path == README_PATH and entry_cnt not in text:
-            errors.append(f"{name} 未包含最新展字重数 {entry_cnt}")
+    for path, renderer in ((README_PATH, render_synced_readme), (COMPLIANCE_PATH, render_synced_compliance)):
+        raw = path.read_text(encoding="utf-8")
+        norm_in = raw.replace("\r\n", "\n")
+        name = path.name
+
+        try:
+            expected = renderer(norm_in, catalog, summary)
+            if norm_in != expected:
+                diff = list(
+                    difflib.unified_diff(
+                        norm_in.splitlines(),
+                        expected.splitlines(),
+                        fromfile=f"{name} (当前)",
+                        tofile=f"{name} (SSOT 预期)",
+                        lineterm="",
+                        n=1,
+                    )
+                )
+                preview = "\n    ".join(diff[:20])
+                errors.append(f"{name} 与 SSOT 不一致，请运行 python build_showcase.py --sync-docs：\n    {preview}")
+        except RuntimeError as exc:
+            errors.append(str(exc))
+
         for old_dir in OLD_CATEGORY_DIRS:
-            if old_dir in text:
+            if old_dir in norm_in:
                 errors.append(f"{name} 仍残留旧目录名: {old_dir}")
-        for cat in catalog["categories"]:
-            if cat["id"] not in text:
-                errors.append(f"{name} 缺少新目录名: {cat['id']}")
-        for fam in catalog["families"]:
-            token = f"`{fam['familyDir']}/`"
-            if token not in text:
-                errors.append(f"{name} 表格缺少家族目录: {token}")
-        # 检查是否存在未转义的半角波浪号（排除代码块与 URL）
-        stripped = re.sub(r"```.*?```", "", text, flags=re.S)
+
+        stripped = re.sub(r"```.*?```", "", norm_in, flags=re.S)
         stripped = re.sub(r"`[^`]*`", "", stripped)
         for idx, line in enumerate(stripped.splitlines(), 1):
             if re.search(r"(?<!\\)(?<!~)~(?!~)", line):
@@ -560,15 +866,242 @@ def check_docs(catalog: dict) -> int:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
-    print(f"文档一致性校验全部通过！（家族数={fam_cnt}，展字重数={entry_cnt}，8 大目录与全部家族 100% 匹配）")
+    print(
+        f"文档零差异校验全部通过！（家族数={summary['family_count']}，"
+        f"桌面字库文件={summary['total_font_files']}，展字重数={summary['font_entry_count']}）"
+    )
     return 0
 
 
+def export_tables(catalog: dict) -> None:
+    """保留既有 --export-tables 导出功能至 cache/exported_tables.md。"""
+    summary = compute_repo_summary(catalog)
+    lines = [
+        "# 元数据导出汇总\n",
+        f"- 家族总数: {summary['family_count']}\n",
+        f"- 展字重总数: {summary['font_entry_count']}\n",
+        f"- 桌面核心字体文件总数: {summary['total_font_files']}\n",
+        f"- 协议分布: {json.dumps(summary['license_counts'], ensure_ascii=False)}\n\n",
+        "## README.md 分组表格\n\n",
+        render_readme_tables_block(catalog),
+        "\n\n## COMPLIANCE_GUIDE.md 分组表格\n\n",
+        render_compliance_tables_block(catalog),
+        "\n",
+    ]
+    EXPORT_TABLES_PATH.parent.mkdir(parents=True, exist_ok=True)
+    EXPORT_TABLES_PATH.write_text("".join(lines), encoding="utf-8")
+    print(f"已导出表格与统计至 {EXPORT_TABLES_PATH}")
+
+
+def _read_name_record(name_tbl, name_id: int) -> str:
+    """优先读取英文或通用平台 name 表记录。"""
+    for pid, eid, lid in ((3, 1, 0x0409), (3, 1, 0x0804), (1, 0, 0)):
+        rec = name_tbl.getName(name_id, pid, eid, lid)
+        if rec:
+            try:
+                return rec.toUnicode().strip()
+            except Exception:
+                continue
+    for rec in name_tbl.names:
+        if rec.nameID == name_id:
+            try:
+                return rec.toUnicode().strip()
+            except Exception:
+                continue
+    return ""
+
+
+def inspect_target(target_arg: str) -> int:
+    """探测待入库字体文件或家族目录，输出元数据审计报告及标准 catalog JSON 候选模板。"""
+    target = Path(target_arg)
+    if not target.is_absolute():
+        target = (ROOT_DIR / target).resolve()
+    if not target.exists():
+        print(f"错误：找不到目标路径 {target}", file=sys.stderr)
+        return 1
+
+    if target.is_dir():
+        font_files = sorted(
+            f for f in target.iterdir() if f.is_file() and f.suffix.lower() in DESKTOP_FONT_EXTS
+        )
+        if not font_files:
+            print(f"错误：目录 {target} 下未找到 .ttf/.otf/.ttc 字体文件", file=sys.stderr)
+            return 1
+        primary = font_files[0]
+        fam_dir = target.name
+        has_lic = has_license_file(target)
+    else:
+        font_files = [target]
+        primary = target
+        fam_dir = target.parent.name
+        has_lic = has_license_file(target.parent)
+
+    tt = TTFont(str(primary), lazy=True)
+    name_tbl = tt["name"] if "name" in tt else None
+    fam_name = _read_name_record(name_tbl, 1) if name_tbl else fam_dir
+    subfam = _read_name_record(name_tbl, 2) if name_tbl else "Regular"
+    full_name = _read_name_record(name_tbl, 4) if name_tbl else fam_name
+    version_str = _read_name_record(name_tbl, 5) if name_tbl else ""
+    lic_desc = _read_name_record(name_tbl, 13) if name_tbl else ""
+    weight_class = tt["OS/2"].usWeightClass if "OS/2" in tt else 400
+    has_fvar = "fvar" in tt
+    axes = (
+        [{"tag": ax.axisTag, "min": ax.minValue, "default": ax.defaultValue, "max": ax.maxValue} for ax in tt["fvar"].axes]
+        if has_fvar
+        else []
+    )
+    is_color = "COLR" in tt and "CPAL" in tt
+    glyph_count = len(tt.getGlyphOrder())
+    cmap = tt.getBestCmap() or {}
+    tt.close()
+
+    cps = set(cmap.keys())
+    sc_hit = len(cps & GB2312_LEVEL1_CODEPOINTS)
+    sc_cov = round(sc_hit / GB2312_LEVEL1_COUNT * 100.0, 1)
+    trial_missing = [ch for ch in dict.fromkeys(FIXED_TRIAL_TEXT) if ord(ch) not in cps]
+
+    # 推断相对路径与分类
+    try:
+        rel_path = primary.relative_to(ROOT_DIR).as_posix()
+        parts = rel_path.split("/")
+        cat_guess = parts[1] if len(parts) >= 4 and parts[0] == "fonts" else "01-sans-modern"
+    except ValueError:
+        rel_path = str(primary)
+        cat_guess = "01-sans-modern"
+
+    ver_short = ""
+    vm = re.search(r"v?\d+(?:\.\d+)+", version_str, re.I)
+    if vm:
+        ver_short = vm.group(0) if vm.group(0).lower().startswith("v") else f"v{vm.group(0)}"
+
+    guess_lic = "待核验协议原件"
+    lic_low = lic_desc.lower()
+    if "open font license" in lic_low or re.search(r"\bofl\b", lic_low):
+        guess_lic = "SIL OFL 1.1"
+    elif "apache" in lic_low:
+        guess_lic = "Apache 2.0"
+    elif "ipa font license" in lic_low:
+        guess_lic = "IPA Font License v1.0"
+    elif re.search(r"\bmit license\b|\bmit\b", lic_low):
+        guess_lic = "MIT"
+    elif re.search(r"\bisc license\b|\bisc\b", lic_low):
+        guess_lic = "ISC"
+
+    is_cjk = sc_hit >= 100
+    report = {
+        "primary_file": rel_path,
+        "sibling_font_files": [f.name for f in font_files],
+        "has_license_file_in_dir": has_lic,
+        "family_name": fam_name,
+        "subfamily": subfam,
+        "full_name": full_name,
+        "version_raw": version_str,
+        "weight_class": weight_class,
+        "glyph_count": glyph_count,
+        "is_variable": has_fvar,
+        "axes": axes,
+        "is_color_colr": is_color,
+        "gb2312_l1_hit": f"{sc_hit}/{GB2312_LEVEL1_COUNT} ({sc_cov}%)",
+        "missing_in_default_trial": "".join(trial_missing) if is_cjk else "(非 CJK 跳过)",
+    }
+    print("=== 字体元数据自动探测报告 ===")
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+    tags_guess = []
+    if is_color:
+        tags_guess.append("color-font")
+    template = {
+        "family_template": {
+            "familyDir": fam_dir,
+            "category": cat_guess,
+            "displayName": f"**{fam_name}**",
+            "readmeDirCol": f"`{fam_dir}/`",
+            "license": f"`{guess_lic}`",
+            "readmeUsage": "待补充商业适用场景说明",
+            "complianceName": f"**{fam_name}**",
+            "complianceFilesCol": f"`{fam_dir}/` (`{primary.name}`)",
+            "versionRepo": f"`{ver_short or 'latest'}` · [官方仓库](https://github.com/...)",
+            "complianceLicense": f"`{guess_lic}`",
+            "rfn": "待核验 LICENSE/OFL 原文",
+            "complianceTip": "待补充商业印刷与搭配建议。",
+        },
+        "font_template": {
+            "id": re.sub(r"[^A-Za-z0-9]", "", fam_dir),
+            "cssFamily": "Demo_" + re.sub(r"[^A-Za-z0-9]", "", fam_dir),
+            "category": cat_guess,
+            "catLabel": "待填写",
+            "name": fam_name,
+            "enName": full_name,
+            "version": ver_short or "latest",
+            "license": guess_lic,
+            "rfn": "待核验 LICENSE/OFL 原文",
+            "localPath": rel_path,
+            "role": "待填写定位",
+            "desc": "待填写描述",
+            "isCjk": is_cjk,
+            "scriptLang": "zh" if is_cjk else "en",
+            "tags": tags_guess,
+            "familyDir": fam_dir,
+        },
+    }
+    print("\n=== fonts-catalog.json 候选条目模板 ===")
+    print(json.dumps(template, ensure_ascii=False, indent=2))
+    return 0
+
+
+def serve_showcase(port: int) -> None:
+    """启动零依赖本地预览服务，解锁浏览器直连按需加载 fonts/ 原字库自定义试字。"""
+    mimetypes.add_type("font/woff2", ".woff2")
+    mimetypes.add_type("font/ttf", ".ttf")
+    mimetypes.add_type("font/otf", ".otf")
+    mimetypes.add_type("font/collection", ".ttc")
+
+    class QuietHandler(SimpleHTTPRequestHandler):
+        def end_headers(self):
+            self.send_header("Cache-Control", "no-store")
+            super().end_headers()
+
+        def log_message(self, fmt, *args):
+            # 仅打印异常请求避免刷屏
+            if args and len(args) >= 2 and str(args[1]).startswith(("4", "5")):
+                super().log_message(fmt, *args)
+
+    handler = partial(QuietHandler, directory=str(ROOT_DIR))
+    url = f"http://127.0.0.1:{port}/font-showcase.html"
+    print(f"本地预览服务已启动：{url}（按 Ctrl+C 停止）")
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", port), handler)
+    except OSError as exc:
+        print(f"端口 {port} 启动失败: {exc}，请使用 --port 指定其他端口", file=sys.stderr)
+        sys.exit(1)
+    try:
+        webbrowser.open(url)
+    except Exception:
+        pass
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\n本地预览服务已关闭。")
+        server.server_close()
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="纯开源商用字体画册构建与审计脚本")
+    parser = argparse.ArgumentParser(description="纯开源商用字体画册构建、审计与探测工具")
     parser.add_argument("--export-tables", action="store_true", help="导出分组 Markdown 清单至 cache/exported_tables.md")
-    parser.add_argument("--check-docs", action="store_true", help="校验 README.md 与 COMPLIANCE_GUIDE.md 一致性")
+    parser.add_argument("--sync-docs", action="store_true", help="锚点驱动自动同步 README.md 与 COMPLIANCE_GUIDE.md")
+    parser.add_argument("--check-docs", action="store_true", help="零差异校验 README.md 与 COMPLIANCE_GUIDE.md 一致性")
+    parser.add_argument("--inspect", metavar="PATH", help="探测新字体文件或家族目录，输出覆盖率报告与 catalog 候选模板")
+    parser.add_argument("--serve", action="store_true", help="启动本地 HTTP 预览服务以解锁原字库按需自定义试字")
+    parser.add_argument("--port", type=int, default=8765, help="指定 --serve 监听端口（默认 8765）")
     args = parser.parse_args()
+
+    # --inspect 允许探测尚未录入 catalog 的外部或新入库文件
+    if args.inspect:
+        sys.exit(inspect_target(args.inspect))
+
+    if args.serve:
+        serve_showcase(args.port)
+        return
 
     catalog = load_catalog()
     validate_catalog(catalog)
@@ -577,13 +1110,15 @@ def main() -> None:
         export_tables(catalog)
         return
 
+    if args.sync_docs:
+        sys.exit(sync_docs(catalog))
+
     if args.check_docs:
         sys.exit(check_docs(catalog))
 
-    html = HTML_PATH.read_text(encoding="utf-8")
-    updated_fonts = update_fonts_metadata(catalog["fonts"])
-    new_font_faces, stats = build_font_faces(updated_fonts)
-    new_html = transform_html(html, new_font_faces, catalog, updated_fonts)
+    summary = compute_repo_summary(catalog)
+    font_faces_css, runtime_fonts, stats = build_font_faces_and_payload(catalog["fonts"])
+    new_html = render_html_from_template(catalog, font_faces_css, runtime_fonts, summary)
     HTML_PATH.write_text(new_html, encoding="utf-8")
 
     html_kb = round(HTML_PATH.stat().st_size / 1024, 2)

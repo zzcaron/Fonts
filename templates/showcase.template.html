@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>纯开源商用字体 · <!-- __TOTAL_COUNT__ --> 款字重高密度完整对比画册</title>
+<style>
+/* __FONT_FACES_CSS__ */
+
+:root {
+  --bg: #0f1115;
+  --header-bg: rgba(15, 17, 21, 0.94);
+  --panel: #161920;
+  --panel-2: #1e232d;
+  --panel-hover: #252b37;
+  --border: #2a313e;
+  --border-strong: #475569;
+  --text: #f3f5f8;
+  --sample-text: #f8fafc;
+  --muted: #8b95a7;
+  --accent: #38bdf8;
+  --accent-ink: #0b1120;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --sample-size: 32px;
+}
+
+/* 浅色印刷纸底模式：用于模拟白卡纸、罐体亮面及海报浅底对比度 */
+html[data-theme="light"] {
+  --bg: #f4f2ec;
+  --header-bg: rgba(244, 242, 236, 0.94);
+  --panel: #ffffff;
+  --panel-2: #ece9e1;
+  --panel-hover: #e3dfd4;
+  --border: #d8d3c8;
+  --border-strong: #a8a29e;
+  --text: #1c1917;
+  --sample-text: #111827;
+  --muted: #64748b;
+  --accent: #0284c7;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(2, 132, 199, 0.1);
+  --ok: #047857;
+  --ok-soft: rgba(4, 120, 87, 0.1);
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.1);
+  --danger: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.1);
+  --shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;
+  line-height: 1.42;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+/* 吸顶极简主控栏 */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--header-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 9px 18px;
+}
+.header-inner {
+  max-width: 1640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bar-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.brand-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.brand-row h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.count-pill {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* 主控输入行：自定义试字、字号滑块、关键词搜索 */
+.bar-controls {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.5fr) minmax(180px, 0.9fr) minmax(220px, 1.1fr);
+  gap: 8px;
+  align-items: center;
+}
+@media (max-width: 1020px) {
+  .bar-controls { grid-template-columns: 1fr 1fr; }
+  .bar-controls .trial-wrap { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .bar-controls { grid-template-columns: 1fr; }
+}
+.input-wrap,
+.size-wrap {
+  display: flex;
+  align-items: center;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0 10px;
+  height: 35px;
+  gap: 7px;
+  min-width: 0;
+}
+.input-wrap:focus-within,
+.size-wrap:focus-within { border-color: var(--accent); }
+.input-label {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  user-select: none;
+}
+.input-wrap input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+}
+.input-wrap select {
+  background: transparent;
+  border: none;
+  border-left: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+  padding-left: 6px;
+  outline: none;
+  cursor: pointer;
+  max-width: 108px;
+}
+.input-wrap select option {
+  background: var(--panel);
+  color: var(--text);
+}
+.clear-x {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 4px;
+  display: none;
+}
+.clear-x:hover { color: var(--text); background: var(--panel-hover); }
+.clear-x.show { display: inline-block; }
+
+.size-wrap input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.size-val {
+  font-size: 12px;
+  color: var(--text);
+  min-width: 34px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 自定义试字提示条（仅在输入自定义文案且未走 http 静默直连或需授权本地目录时显示） */
+.custom-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--text);
+}
+.custom-banner.show { display: flex; }
+.custom-banner.warn {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+}
+.custom-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* 按钮与胶囊体系 */
+.chip {
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.35;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.14s, background 0.14s, color 0.14s;
+}
+.chip:hover { border-color: var(--accent); }
+.chip.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.chip.subtle {
+  background: transparent;
+  color: var(--muted);
+}
+.chip.subtle:hover { color: var(--text); }
+.chip.warn-active {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+  color: var(--warn);
+  font-weight: 700;
+}
+.chip.subtle-lang {
+  padding: 3px 9px;
+  font-size: 11px;
+}
+
+/* 视图切换分段按钮 */
+.seg-group {
+  display: inline-flex;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.seg-btn.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+/* 折叠状态激活筛选摘要行 */
+.active-summary {
+  display: none;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.active-summary.show { display: flex; }
+
+/* 可折叠筛选抽屉 */
+.filter-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 2px;
+  border-top: 1px solid var(--border);
+}
+.filter-drawer.collapsed { display: none; }
+.tabs,
+.lang-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.lang-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin-right: 2px;
+  white-space: nowrap;
+}
+
+.container {
+  max-width: 1640px;
+  margin: 0 auto;
+  padding: 12px 18px 52px;
+}
+
+.specimen-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.specimen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 10px;
+}
+@media (max-width: 480px) {
+  .specimen-grid { grid-template-columns: 1fr; }
+}
+
+/* 字体展示卡片 */
+.specimen-item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 98px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: border-color 0.14s, background 0.14s;
+}
+.specimen-item:hover { border-color: var(--border-strong); }
+.specimen-item.pinned {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+html[data-theme="light"] .specimen-item.pinned {
+  background: #f0f9ff;
+}
+
+.sp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sp-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.sp-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+.sp-en {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 280px;
+}
+
+/* 紧凑徽章：语种、协议、RFN、覆盖率、缺字与加载状态 */
+.badge {
+  font-size: 10px;
+  line-height: 1.3;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.badge.ok {
+  border-color: rgba(52, 211, 153, 0.45);
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.badge.warn {
+  border-color: rgba(251, 191, 36, 0.5);
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+.badge.danger {
+  border-color: rgba(248, 113, 113, 0.5);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.badge.accent {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.sp-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.sp-btn {
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s;
+}
+.sp-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.sp-btn.copied {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+  color: var(--ok);
+  font-weight: 700;
+}
+.sp-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.sp-sample {
+  font-size: var(--sample-size, 32px);
+  color: var(--sample-text);
+  line-height: 1.32;
+  word-break: break-word;
+  padding: 2px 0;
+}
+.specimen-list .sp-sample {
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+/* 缺字显形标记：绝不允许系统字体静默顶替 */
+.tofu-miss {
+  font-family: 'Demo_TofuFallback', monospace !important;
+  color: var(--danger);
+  background: var(--danger-soft);
+  border: 1px dashed rgba(248, 113, 113, 0.65);
+  border-radius: 4px;
+  padding: 0 2px;
+  margin: 0 1px;
+  font-style: normal;
+  font-weight: 400;
+}
+
+/* 可展开合规与元数据详情抽屉 */
+.sp-detail {
+  margin-top: 2px;
+  padding: 8px 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 5px 16px;
+}
+.sp-detail strong { color: var(--text); font-weight: 600; }
+.sp-detail .full-row { grid-column: 1 / -1; }
+.sp-detail code {
+  font-family: Consolas, monospace;
+  color: var(--accent);
+  font-size: 11px;
+}
+
+.empty-state {
+  background: var(--panel);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 36px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.copy-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(12px);
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  box-shadow: var(--shadow);
+  z-index: 60;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s, transform 0.18s;
+  max-width: min(92vw, 760px);
+  word-break: break-all;
+}
+.copy-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.copy-toast code {
+  color: var(--accent);
+  font-family: Consolas, monospace;
+}
+
+.note-box {
+  margin-top: 22px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.note-box strong { color: var(--text); }
+.note-box code {
+  color: var(--accent);
+  font-family: Consolas, monospace;
+  font-size: 11.5px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="bar-top">
+      <div class="brand-row">
+        <h1>纯开源商用字体对比画册</h1>
+        <span class="count-pill" id="countPill">显示 <!-- __TOTAL_COUNT__ --> / <!-- __TOTAL_COUNT__ --> 款</span>
+      </div>
+      <div class="toolbar-actions">
+        <button class="chip" id="btnToggleFilters" type="button" onclick="toggleFiltersDrawer()">收起筛选 ▴</button>
+        <button class="chip warn-active" id="btnTofuMode" type="button" onclick="toggleTofuMode()" title="缺字显形模式会用醒目方框标出当前字体缺失的字符，防止系统字体静默顶替">缺字显形: 开</button>
+        <button class="chip" id="btnTheme" type="button" onclick="toggleTheme()" title="切换深色暗房与浅色印刷纸底">浅色纸底</button>
+        <button class="chip" id="btnOnlySelected" type="button" onclick="toggleOnlySelected()">仅看已选 (0)</button>
+        <button class="chip" id="btnExportSelected" type="button" onclick="exportSelectedMarkdown()" style="display:none;">📋 导出合规单</button>
+        <button class="chip subtle" id="btnClearSelected" type="button" onclick="clearSelected()" style="display:none;">清空已选</button>
+        <div class="seg-group" role="group" aria-label="视图切换">
+          <button class="seg-btn active" id="btnViewList" type="button" onclick="setViewMode('list')">瀑布列表</button>
+          <button class="seg-btn" id="btnViewGrid" type="button" onclick="setViewMode('grid')">多栏网格</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bar-controls">
+      <div class="input-wrap trial-wrap">
+        <span class="input-label">试字</span>
+        <input id="inCustomText" type="text" placeholder="留空使用秒开子集；输入任意文案按需加载本地原字库" oninput="onCustomTextInput()" />
+        <button class="clear-x" id="btnClearTrial" type="button" title="清空自定义文案" onclick="clearCustomText()">×</button>
+        <select id="presetSelect" title="快捷商业试字预设" onchange="applyPreset(this.value)">
+          <option value="">商业预设</option>
+          <option value="零糖乌龙茶 ZERO SUGAR 500mL">饮料罐品名</option>
+          <option value="1lI | 0O | rn m | 8B | gq">防混淆易读</option>
+          <option value="¥29.9 / 2026.12.24 · 330ML">数字与价格</option>
+          <option value="纯开源商用字体 琥珀臻选 东方茶韵">国潮包装语</option>
+        </select>
+      </div>
+      <div class="size-wrap">
+        <span class="input-label">字号</span>
+        <input id="inSize" type="range" min="18" max="64" value="32" oninput="updateSampleSize()" />
+        <span class="size-val" id="sizeVal">32px</span>
+      </div>
+      <div class="input-wrap">
+        <span class="input-label">搜索</span>
+        <input id="inSearch" type="text" placeholder="字体名 / 中文标签 / 协议 / 免RFN" oninput="renderFonts()" />
+        <button class="clear-x" id="btnClearSearch" type="button" title="清空搜索" onclick="clearSearch()">×</button>
+      </div>
+    </div>
+
+    <div class="custom-banner" id="customBanner">
+      <span id="customBannerText"></span>
+      <div class="custom-banner-actions">
+        <button class="chip active" id="btnPickFontsDir" type="button" onclick="pickLocalFontsDirectory()" style="display:none;">📂 选择本地项目目录读取原字库</button>
+        <button class="chip" id="btnCopyServeCmd" type="button" onclick="copyServeCommand()" style="display:none;">📋 复制 --serve 命令</button>
+        <button class="chip subtle" type="button" onclick="clearCustomText()">返回秒开子集</button>
+      </div>
+    </div>
+    <input id="dirFallbackInput" type="file" webkitdirectory directory multiple style="display:none;" onchange="onFallbackDirSelected(event)" />
+
+    <div class="active-summary" id="activeSummary"></div>
+
+    <div class="filter-drawer" id="filterDrawer">
+      <div class="tabs" id="catTabs"></div>
+      <div class="lang-tabs" id="langTabs"></div>
+      <div class="lang-tabs tag-tabs" id="tagTabs"></div>
+      <div class="lang-tabs license-tabs" id="licenseTabs"></div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <section class="specimen-list" id="fontGrid"></section>
+
+  <!-- __NOTE_BOX__ -->
+</div>
+
+<script>
+/* __CATALOG_PAYLOAD_JS__ */
+
+const STORAGE_KEY = 'oss_fonts_showcase_state_v1';
+const FIXED_TRIAL_TEXT = '纯开源商用字体chunkaiyuanshangyongziti';
+const FIXED_LATIN_TEXT = 'chunkaiyuanshangyongziti';
+const MAX_CONCURRENT_LOADS = 4;
+
+const LANG_SHORT_MAP = {
+  zh: '中文',
+  en: '纯西文',
+  ja: '日系',
+  ko: '韩文',
+  sym: '图标/符号'
+};
+
+const LICENSE_FILTERS = [
+  { id: 'all', label: '全部协议' },
+  { id: 'permissive-no-rfn', label: '免 RFN 宽松 (MIT/Apache/ISC/Unlicense/M+)' },
+  { id: 'ofl', label: 'SIL OFL 1.1' },
+  { id: 'ipa', label: 'IPA v1.0' }
+];
+
+// 构建标签中文名查找表，用于中文标签搜索命中
+const TAG_LABEL_MAP = {};
+TAGS.forEach(t => { TAG_LABEL_MAP[t.id] = t.label; });
+const CAT_LABEL_MAP = {};
+CATEGORIES.forEach(c => { CAT_LABEL_MAP[c.id] = c.shortLabel || c.label; });
+
+let currentCategory = 'all';
+let currentLang = 'all';
+let currentTag = 'all';
+let currentLicense = 'all';
+let customText = '';
+let viewMode = 'list';
+let themeMode = 'dark';
+let tofuMode = true;
+let filtersCollapsed = false;
+let onlySelected = false;
+const selectedIds = new Set();
+const expandedDetailIds = new Set();
+
+// 原字库按需懒加载状态
+const loadedFullFonts = new Map(); // id -> { family: string, status: 'loaded'|'error' }
+const loadingFullSet = new Set();
+const loadQueue = [];
+let activeLoadCount = 0;
+let localDirHandle = null; // FileSystemDirectoryHandle（file:// 离线按需直读）
+const fallbackFileMap = new Map(); // relPath -> File（webkitdirectory 兜底）
+let cardObserver = null;
+const customMissingCache = new Map(); // `${id}|${text}` -> string[]
+
+const IS_HTTP_MODE = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+
+// ---------- 协议分类与 RFN 辅助判断 ----------
+function getLicenseGroup(licRaw) {
+  const lic = String(licRaw || '').toLowerCase();
+  if (lic.includes('ipa')) return 'ipa';
+  if (lic.includes('ofl')) return 'ofl';
+  if (lic.includes('mit') || lic.includes('apache') || lic.includes('isc') || lic.includes('unlicense') || lic.includes('public domain') || lic.includes('m+')) {
+    return 'permissive-no-rfn';
+  }
+  return 'other';
+}
+
+function hasRfnRestriction(rfnRaw) {
+  const s = String(rfnRaw || '').trim();
+  if (!s) return false;
+  if (s === '无' || s.startsWith('无限制') || s.startsWith('无额外') || s.startsWith('无 RFN')) return false;
+  return true;
+}
+
+function getLicenseBadgeInfo(font) {
+  const grp = getLicenseGroup(font.license);
+  if (grp === 'permissive-no-rfn') {
+    return { text: `${font.license} · 免RFN`, cls: 'ok' };
+  }
+  if (grp === 'ipa') {
+    return { text: 'IPA v1.0 · 改名条款', cls: 'warn' };
+  }
+  if (hasRfnRestriction(font.rfn)) {
+    return { text: `${font.license} · 含RFN`, cls: 'warn' };
+  }
+  return { text: font.license, cls: '' };
+}
+
+// ---------- 本地状态持久化 ----------
+function loadPersistedState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const st = JSON.parse(raw);
+    if (Array.isArray(st.selectedIds)) {
+      const validIds = new Set(FONTS.map(f => f.id));
+      st.selectedIds.forEach(id => {
+        if (validIds.has(id)) selectedIds.add(id);
+      });
+    }
+    if (st.viewMode === 'list' || st.viewMode === 'grid') viewMode = st.viewMode;
+    if (st.themeMode === 'dark' || st.themeMode === 'light') themeMode = st.themeMode;
+    if (typeof st.tofuMode === 'boolean') tofuMode = st.tofuMode;
+    if (typeof st.filtersCollapsed === 'boolean') filtersCollapsed = st.filtersCollapsed;
+    if (typeof st.sampleSize === 'number' && st.sampleSize >= 18 && st.sampleSize <= 64) {
+      document.getElementById('inSize').value = String(st.sampleSize);
+    }
+  } catch (_) {}
+}
+
+function savePersistedState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      selectedIds: Array.from(selectedIds),
+      sampleSize: Number(document.getElementById('inSize').value || 32),
+      viewMode,
+      themeMode,
+      tofuMode,
+      filtersCollapsed
+    }));
+  } catch (_) {}
+}
+
+// ---------- 动态渲染筛选栏 ----------
+function renderFilterBars() {
+  const total = FONTS.length;
+  const catCnt = {};
+  const langCnt = {};
+  const tagCnt = {};
+  const licCnt = { 'permissive-no-rfn': 0, ofl: 0, ipa: 0 };
+
+  FONTS.forEach(f => {
+    catCnt[f.category] = (catCnt[f.category] || 0) + 1;
+    langCnt[f.scriptLang] = (langCnt[f.scriptLang] || 0) + 1;
+    (f.tags || []).forEach(t => { tagCnt[t] = (tagCnt[t] || 0) + 1; });
+    const g = getLicenseGroup(f.license);
+    if (licCnt[g] !== undefined) licCnt[g] += 1;
+  });
+
+  document.getElementById('catTabs').innerHTML = [
+    `<span class="lang-label">风格大类</span>`,
+    `<button class="chip ${currentCategory === 'all' ? 'active' : ''}" type="button" onclick="filterCategory('all')">全部 (${total})</button>`,
+    ...CATEGORIES.map(c =>
+      `<button class="chip ${currentCategory === c.id ? 'active' : ''}" type="button" onclick="filterCategory('${c.id}')">${escapeHtml(c.shortLabel || c.label)} (${catCnt[c.id] || 0})</button>`
+    )
+  ].join('');
+
+  document.getElementById('langTabs').innerHTML = [
+    `<span class="lang-label">语种体系</span>`,
+    `<button class="chip subtle-lang ${currentLang === 'all' ? 'active' : ''}" type="button" onclick="filterLang('all')">全部语种 (${total})</button>`,
+    ...LANGS.map(l =>
+      `<button class="chip subtle-lang ${currentLang === l.id ? 'active' : ''}" type="button" onclick="filterLang('${l.id}')">${escapeHtml(l.label)} (${langCnt[l.id] || 0})</button>`
+    )
+  ].join('');
+
+  document.getElementById('tagTabs').innerHTML = [
+    `<span class="lang-label">风格细分</span>`,
+    `<button class="chip subtle-lang ${currentTag === 'all' ? 'active' : ''}" type="button" onclick="filterTag('all')">全部风格 (${total})</button>`,
+    ...TAGS.map(t =>
+      `<button class="chip subtle-lang ${currentTag === t.id ? 'active' : ''}" type="button" onclick="filterTag('${t.id}')">${escapeHtml(t.label)} (${tagCnt[t.id] || 0})</button>`
+    )
+  ].join('');
+
+  document.getElementById('licenseTabs').innerHTML = [
+    `<span class="lang-label">开源协议</span>`,
+    ...LICENSE_FILTERS.map(lf => {
+      const cnt = lf.id === 'all' ? total : (licCnt[lf.id] || 0);
+      return `<button class="chip subtle-lang ${currentLicense === lf.id ? 'active' : ''}" type="button" onclick="filterLicense('${lf.id}')">${escapeHtml(lf.label)} (${cnt})</button>`;
+    })
+  ].join('');
+}
+
+function renderActiveSummary() {
+  const box = document.getElementById('activeSummary');
+  if (!filtersCollapsed) {
+    box.classList.remove('show');
+    return;
+  }
+  const pills = [];
+  if (currentCategory !== 'all') pills.push(`大类: ${CAT_LABEL_MAP[currentCategory] || currentCategory}`);
+  if (currentLang !== 'all') pills.push(`语种: ${LANG_SHORT_MAP[currentLang] || currentLang}`);
+  if (currentTag !== 'all') pills.push(`风格: ${TAG_LABEL_MAP[currentTag] || currentTag}`);
+  if (currentLicense !== 'all') {
+    const lf = LICENSE_FILTERS.find(x => x.id === currentLicense);
+    pills.push(`协议: ${lf ? lf.label : currentLicense}`);
+  }
+  if (onlySelected) pills.push(`仅看已选`);
+  if (!pills.length) {
+    box.classList.remove('show');
+    return;
+  }
+  box.innerHTML = [
+    `<span>当前筛选：</span>`,
+    ...pills.map(p => `<span class="badge accent">${escapeHtml(p)}</span>`),
+    `<button class="chip subtle-lang" type="button" onclick="resetFilters()">重置筛选</button>`
+  ].join('');
+  box.classList.add('show');
+}
+
+// ---------- UI 控制动作 ----------
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', themeMode);
+  document.getElementById('btnTheme').textContent = themeMode === 'dark' ? '浅色纸底' : '深色暗房';
+}
+function toggleTheme() {
+  themeMode = themeMode === 'dark' ? 'light' : 'dark';
+  applyTheme();
+  savePersistedState();
+}
+
+function applyTofuMode() {
+  const btn = document.getElementById('btnTofuMode');
+  btn.textContent = tofuMode ? '缺字显形: 开' : '缺字显形: 关';
+  btn.classList.toggle('warn-active', tofuMode);
+}
+function toggleTofuMode() {
+  tofuMode = !tofuMode;
+  applyTofuMode();
+  savePersistedState();
+  renderFonts();
+}
+
+function applyFiltersDrawer() {
+  const drawer = document.getElementById('filterDrawer');
+  const btn = document.getElementById('btnToggleFilters');
+  drawer.classList.toggle('collapsed', filtersCollapsed);
+  btn.textContent = filtersCollapsed ? '展开筛选 ▾' : '收起筛选 ▴';
+  renderActiveSummary();
+}
+function toggleFiltersDrawer() {
+  filtersCollapsed = !filtersCollapsed;
+  applyFiltersDrawer();
+  savePersistedState();
+}
+
+function updateSampleSize() {
+  const size = Number(document.getElementById('inSize').value || 32);
+  document.getElementById('sizeVal').textContent = size + 'px';
+  document.getElementById('fontGrid').style.setProperty('--sample-size', size + 'px');
+  savePersistedState();
+}
+
+function setViewMode(mode) {
+  viewMode = mode;
+  document.getElementById('btnViewList').classList.toggle('active', mode === 'list');
+  document.getElementById('btnViewGrid').classList.toggle('active', mode === 'grid');
+  document.getElementById('fontGrid').className = mode === 'list' ? 'specimen-list' : 'specimen-grid';
+  savePersistedState();
+}
+
+function filterCategory(cat) {
+  currentCategory = cat;
+  renderFilterBars();
+  renderActiveSummary();
+  renderFonts();
+}
+function filterLang(lang) {
+  currentLang = lang;
+  renderFilterBars();
+  renderActiveSummary();
+  renderFonts();
+}
+function filterTag(tag) {
+  currentTag = tag;
+  renderFilterBars();
+  renderActiveSummary();
+  renderFonts();
+}
+function filterLicense(lic) {
+  currentLicense = lic;
+  renderFilterBars();
+  renderActiveSummary();
+  renderFonts();
+}
+
+function toggleSelect(id) {
+  if (selectedIds.has(id)) selectedIds.delete(id);
+  else selectedIds.add(id);
+  updateSelectionBar();
+  savePersistedState();
+  renderFonts();
+}
+
+function toggleDetail(id) {
+  if (expandedDetailIds.has(id)) expandedDetailIds.delete(id);
+  else expandedDetailIds.add(id);
+  renderFonts();
+}
+
+function toggleOnlySelected() {
+  onlySelected = !onlySelected;
+  updateSelectionBar();
+  renderActiveSummary();
+  renderFonts();
+}
+
+function clearSelected() {
+  selectedIds.clear();
+  onlySelected = false;
+  updateSelectionBar();
+  savePersistedState();
+  renderActiveSummary();
+  renderFonts();
+}
+
+function resetFilters() {
+  currentCategory = 'all';
+  currentLang = 'all';
+  currentTag = 'all';
+  currentLicense = 'all';
+  onlySelected = false;
+  document.getElementById('inSearch').value = '';
+  document.getElementById('btnClearSearch').classList.remove('show');
+  updateSelectionBar();
+  renderFilterBars();
+  renderActiveSummary();
+  renderFonts();
+}
+
+function clearSearch() {
+  document.getElementById('inSearch').value = '';
+  document.getElementById('btnClearSearch').classList.remove('show');
+  renderFonts();
+}
+
+function updateSelectionBar() {
+  const n = selectedIds.size;
+  const btnOnly = document.getElementById('btnOnlySelected');
+  const btnClear = document.getElementById('btnClearSelected');
+  const btnExport = document.getElementById('btnExportSelected');
+  btnOnly.textContent = `仅看已选 (${n})`;
+  btnOnly.classList.toggle('active', onlySelected);
+  btnClear.style.display = n > 0 ? 'inline-block' : 'none';
+  btnExport.style.display = n > 0 ? 'inline-block' : 'none';
+}
+
+// ---------- 自定义试字与双模按需原字库加载 ----------
+let customDebounceTimer = null;
+function onCustomTextInput() {
+  const val = document.getElementById('inCustomText').value;
+  document.getElementById('btnClearTrial').classList.toggle('show', val.length > 0);
+  clearTimeout(customDebounceTimer);
+  customDebounceTimer = setTimeout(() => {
+    customText = val.trim();
+    customMissingCache.clear();
+    updateCustomBanner();
+    renderFonts();
+  }, 160);
+}
+
+function applyPreset(val) {
+  if (!val) return;
+  document.getElementById('inCustomText').value = val;
+  document.getElementById('presetSelect').value = '';
+  document.getElementById('btnClearTrial').classList.add('show');
+  customText = val.trim();
+  customMissingCache.clear();
+  updateCustomBanner();
+  renderFonts();
+}
+
+function clearCustomText() {
+  document.getElementById('inCustomText').value = '';
+  document.getElementById('btnClearTrial').classList.remove('show');
+  customText = '';
+  updateCustomBanner();
+  renderFonts();
+}
+
+function hasLocalDirPermission() {
+  return IS_HTTP_MODE || !!localDirHandle || fallbackFileMap.size > 0;
+}
+
+function updateCustomBanner() {
+  const banner = document.getElementById('customBanner');
+  const textEl = document.getElementById('customBannerText');
+  const btnPick = document.getElementById('btnPickFontsDir');
+  const btnServe = document.getElementById('btnCopyServeCmd');
+
+  if (!customText) {
+    banner.classList.remove('show', 'warn');
+    return;
+  }
+
+  banner.classList.add('show');
+  if (IS_HTTP_MODE) {
+    banner.classList.remove('warn');
+    btnPick.style.display = 'none';
+    btnServe.style.display = 'none';
+    textEl.textContent = `自定义试字已启用（已载入本地原字库 ${loadedFullFonts.size} 款）：滚动到哪张卡片即按需加载其完整字库，杜绝全量爆内存。`;
+  } else if (localDirHandle || fallbackFileMap.size > 0) {
+    banner.classList.remove('warn');
+    btnPick.style.display = 'none';
+    btnServe.style.display = 'none';
+    textEl.textContent = `离线目录授权已就绪（已载入原字库 ${loadedFullFonts.size} 款）：正在按可视视口按需读取本地字体文件。`;
+  } else {
+    banner.classList.add('warn');
+    btnPick.style.display = 'inline-block';
+    btnServe.style.display = 'inline-block';
+    textEl.textContent = '当前为双击离线打开（file://），浏览器拦截跨域直接读取 fonts/ 原字库。请选择一次本地项目根目录（或运行 python build_showcase.py --serve）即可解锁任意文案按需试字。';
+  }
+}
+
+async function pickLocalFontsDirectory() {
+  if (window.showDirectoryPicker) {
+    try {
+      const handle = await window.showDirectoryPicker({ mode: 'read' });
+      localDirHandle = handle;
+      updateCustomBanner();
+      renderFonts();
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  document.getElementById('dirFallbackInput').click();
+}
+
+function onFallbackDirSelected(event) {
+  fallbackFileMap.clear();
+  const files = event.target.files || [];
+  for (const file of files) {
+    const rel = String(file.webkitRelativePath || '').replace(/\\/g, '/');
+    const idx = rel.indexOf('fonts/');
+    if (idx >= 0) {
+      fallbackFileMap.set(rel.slice(idx), file);
+    }
+  }
+  if (fallbackFileMap.size > 0) {
+    showCopyToast(`已建立本地字库索引（${fallbackFileMap.size} 个文件），正在按需加载可视字体。`);
+    updateCustomBanner();
+    renderFonts();
+  } else {
+    showCopyToast('未在所选目录内检测到 <code>fonts/</code> 子目录，请确认选择的是项目根目录或 fonts 文件夹。');
+  }
+}
+
+async function copyServeCommand() {
+  const cmd = 'python build_showcase.py --serve';
+  const ok = await copyTextToClipboard(cmd);
+  if (ok) {
+    showCopyToast(`已复制启动命令：<code>${cmd}</code>，在项目根目录终端回车运行即可自动打开全功能预览。`);
+  } else {
+    window.prompt('请手动复制以下命令在项目根目录运行：', cmd);
+  }
+}
+
+async function readLocalFileByRelPath(relPath) {
+  const norm = String(relPath || '').replace(/\\/g, '/');
+  if (fallbackFileMap.has(norm)) {
+    return await fallbackFileMap.get(norm).arrayBuffer();
+  }
+  if (localDirHandle) {
+    const parts = norm.split('/').filter(Boolean);
+    const tryNavigate = async (rootHandle, segs) => {
+      let cur = rootHandle;
+      for (let i = 0; i < segs.length - 1; i++) {
+        cur = await cur.getDirectoryHandle(segs[i]);
+      }
+      const fh = await cur.getFileHandle(segs[segs.length - 1]);
+      const f = await fh.getFile();
+      return await f.arrayBuffer();
+    };
+    try {
+      return await tryNavigate(localDirHandle, parts);
+    } catch (_) {
+      // 兼容用户直接选中了 fonts/ 目录而非项目根目录的情况
+      if (parts[0] === 'fonts') {
+        return await tryNavigate(localDirHandle, parts.slice(1));
+      }
+      throw _;
+    }
+  }
+  throw new Error('未授权本地目录');
+}
+
+function enqueueFullFontLoad(font) {
+  if (!customText || !hasLocalDirPermission()) return;
+  if (loadedFullFonts.has(font.id) || loadingFullSet.has(font.id)) return;
+  if (font.scriptLang === 'sym' && !font.localPath) return;
+  loadingFullSet.add(font.id);
+  loadQueue.push(font);
+  pumpLoadQueue();
+}
+
+function pumpLoadQueue() {
+  while (activeLoadCount < MAX_CONCURRENT_LOADS && loadQueue.length > 0) {
+    const font = loadQueue.shift();
+    activeLoadCount += 1;
+    loadSingleFullFont(font).finally(() => {
+      activeLoadCount -= 1;
+      loadingFullSet.delete(font.id);
+      pumpLoadQueue();
+    });
+  }
+}
+
+async function loadSingleFullFont(font) {
+  const fullFamily = `Full_${font.id}`;
+  const paths = [font.localPath, ...(font.extraPaths || [])];
+  const wghtMatch = font.enName.match(/wght=(\d+)/);
+  const weightDesc = font.hasFvar ? '100 900' : (wghtMatch ? wghtMatch[1] : 'normal');
+  try {
+    for (const rel of paths) {
+      let ff;
+      if (IS_HTTP_MODE) {
+        const url = './' + rel.split('/').map(encodeURIComponent).join('/');
+        ff = new FontFace(fullFamily, `url("${url}")`, { weight: weightDesc, style: 'normal' });
+      } else {
+        const buf = await readLocalFileByRelPath(rel);
+        ff = new FontFace(fullFamily, buf, { weight: weightDesc, style: 'normal' });
+      }
+      await ff.load();
+      document.fonts.add(ff);
+    }
+    loadedFullFonts.set(font.id, { family: fullFamily, status: 'loaded' });
+  } catch (err) {
+    loadedFullFonts.set(font.id, { family: font.cssFamily, status: 'error' });
+  }
+  updateCustomBanner();
+  refreshCardSample(font.id);
+}
+
+// ---------- 离屏 Canvas 实时缺字探测（复用双画布减少 GC 开销） ----------
+let probeCanvas1 = null;
+let probeCanvas2 = null;
+let probeCtx1 = null;
+let probeCtx2 = null;
+function detectMissingCharsForCustomText(font, familyName, text) {
+  const cacheKey = `${font.id}|${familyName}|${text}`;
+  if (customMissingCache.has(cacheKey)) return customMissingCache.get(cacheKey);
+  if (!probeCanvas1) {
+    probeCanvas1 = document.createElement('canvas');
+    probeCanvas1.width = 48; probeCanvas1.height = 48;
+    probeCtx1 = probeCanvas1.getContext('2d', { willReadFrequently: true });
+    probeCanvas2 = document.createElement('canvas');
+    probeCanvas2.width = 48; probeCanvas2.height = 48;
+    probeCtx2 = probeCanvas2.getContext('2d', { willReadFrequently: true });
+  }
+  const wghtMatch = font.enName.match(/wght=(\d+)/);
+  const fw = wghtMatch ? wghtMatch[1] : 'normal';
+  const testFont = `${fw} 32px '${familyName}', 'Demo_TofuFallback'`;
+  const baseFont = `${fw} 32px 'Demo_TofuFallback'`;
+  const uniqueChars = Array.from(new Set(Array.from(text))).filter(ch => !/\s/.test(ch));
+  const missing = [];
+
+  for (const ch of uniqueChars) {
+    probeCtx1.clearRect(0, 0, 48, 48);
+    probeCtx1.textBaseline = 'top';
+    probeCtx1.font = testFont;
+    probeCtx1.fillText(ch, 2, 2);
+
+    probeCtx2.clearRect(0, 0, 48, 48);
+    probeCtx2.textBaseline = 'top';
+    probeCtx2.font = baseFont;
+    probeCtx2.fillText(ch, 2, 2);
+
+    const d1 = probeCtx1.getImageData(0, 0, 48, 48).data;
+    const d2 = probeCtx2.getImageData(0, 0, 48, 48).data;
+    let identical = true;
+    for (let i = 3; i < d1.length; i += 4) {
+      if (d1[i] !== d2[i]) {
+        identical = false;
+        break;
+      }
+    }
+    if (identical) missing.push(ch);
+  }
+  customMissingCache.set(cacheKey, missing);
+  return missing;
+}
+
+// 渲染带缺字显形标记的样张 HTML
+function buildSampleHtml(text, missingSet) {
+  if (!tofuMode || !missingSet || missingSet.size === 0) {
+    return escapeHtml(text);
+  }
+  let out = '';
+  for (const ch of Array.from(text)) {
+    if (missingSet.has(ch)) {
+      out += `<span class="tofu-miss" title="该字库缺失「${escapeHtml(ch)}」">${escapeHtml(ch)}</span>`;
+    } else {
+      out += escapeHtml(ch);
+    }
+  }
+  return out;
+}
+
+function getDefaultSpecimenText(font) {
+  if (font.sampleText) return font.sampleText;
+  return font.isCjk ? FIXED_TRIAL_TEXT : FIXED_LATIN_TEXT;
+}
+
+function getActiveFontFamily(font) {
+  if (customText) {
+    const st = loadedFullFonts.get(font.id);
+    if (st && st.status === 'loaded') return st.family;
+  }
+  return font.cssFamily;
+}
+
+function getMissingInfo(font, displayText) {
+  if (!customText) {
+    const list = Array.isArray(font.missingSample) ? font.missingSample : [];
+    return { list, exact: true };
+  }
+  const st = loadedFullFonts.get(font.id);
+  if (st && st.status === 'loaded') {
+    const list = detectMissingCharsForCustomText(font, st.family, displayText);
+    return { list, exact: true };
+  }
+  return { list: [], exact: false };
+}
+
+function refreshCardSample(fontId) {
+  const card = document.querySelector(`.specimen-item[data-font-id="${CSS.escape(fontId)}"]`);
+  if (!card) return;
+  const font = FONTS.find(f => f.id === fontId);
+  if (!font) return;
+  const displayText = customText || getDefaultSpecimenText(font);
+  const activeFamily = getActiveFontFamily(font);
+  const { list: missingList } = getMissingInfo(font, displayText);
+  const missingSet = new Set(missingList);
+  const sampleEl = card.querySelector('.sp-sample');
+  if (sampleEl) {
+    const fallbackChain = tofuMode ? `'Demo_TofuFallback', sans-serif` : `sans-serif`;
+    sampleEl.style.fontFamily = `'${activeFamily}', ${fallbackChain}`;
+    sampleEl.innerHTML = buildSampleHtml(displayText, missingSet);
+  }
+  const loadBadge = card.querySelector('[data-role="load-badge"]');
+  if (loadBadge) {
+    const st = loadedFullFonts.get(font.id);
+    if (!customText) {
+      loadBadge.remove();
+    } else if (st && st.status === 'loaded') {
+      loadBadge.className = 'badge ok';
+      loadBadge.textContent = '原字库已载入';
+    } else if (st && st.status === 'error') {
+      loadBadge.className = 'badge danger';
+      loadBadge.textContent = '原字库加载失败';
+    }
+  }
+  const missBadge = card.querySelector('[data-role="miss-badge"]');
+  if (missingList.length > 0) {
+    const txt = `缺 ${missingList.length} 字: ${missingList.slice(0, 6).join('')}${missingList.length > 6 ? '…' : ''}`;
+    if (missBadge) {
+      missBadge.textContent = txt;
+      missBadge.title = `缺失字符：${missingList.join(' ')}`;
+    } else {
+      const titleRow = card.querySelector('.sp-title');
+      if (titleRow) {
+        const sp = document.createElement('span');
+        sp.className = 'badge danger';
+        sp.setAttribute('data-role', 'miss-badge');
+        sp.title = `缺失字符：${missingList.join(' ')}`;
+        sp.textContent = txt;
+        titleRow.appendChild(sp);
+      }
+    }
+  } else if (missBadge && customText) {
+    missBadge.remove();
+  }
+}
+
+// ---------- 列表渲染与可视区按需观察 ----------
+function setupIntersectionObserver() {
+  if (cardObserver) cardObserver.disconnect();
+  if (!customText || !hasLocalDirPermission()) return;
+  cardObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const fid = entry.target.getAttribute('data-font-id');
+      const font = FONTS.find(f => f.id === fid);
+      if (font) enqueueFullFontLoad(font);
+      cardObserver.unobserve(entry.target);
+    }
+  }, { rootMargin: '260px 0px' });
+
+  document.querySelectorAll('.specimen-item[data-font-id]').forEach(el => {
+    const fid = el.getAttribute('data-font-id');
+    if (selectedIds.has(fid)) {
+      const font = FONTS.find(f => f.id === fid);
+      if (font) enqueueFullFontLoad(font);
+    } else {
+      cardObserver.observe(el);
+    }
+  });
+}
+
+function getFilteredFonts() {
+  const kw = (document.getElementById('inSearch').value || '').trim().toLowerCase();
+  document.getElementById('btnClearSearch').classList.toggle('show', kw.length > 0);
+
+  let list = currentCategory === 'all' ? FONTS : FONTS.filter(f => f.category === currentCategory);
+  if (currentLang !== 'all') list = list.filter(f => f.scriptLang === currentLang);
+  if (currentTag !== 'all') list = list.filter(f => Array.isArray(f.tags) && f.tags.includes(currentTag));
+  if (currentLicense !== 'all') list = list.filter(f => getLicenseGroup(f.license) === currentLicense);
+  if (onlySelected) list = list.filter(f => selectedIds.has(f.id));
+
+  if (kw) {
+    list = list.filter(f => {
+      const tagIds = Array.isArray(f.tags) ? f.tags : [];
+      const tagZh = tagIds.map(t => TAG_LABEL_MAP[t] || '').join(' ');
+      const licBadge = getLicenseBadgeInfo(f).text;
+      const langLabel = LANG_SHORT_MAP[f.scriptLang] || '';
+      const haystack = [
+        f.name, f.enName, f.catLabel, f.role, f.license, licBadge,
+        f.rfn, f.desc || '', f.version || '', langLabel,
+        tagIds.join(' '), tagZh,
+        hasRfnRestriction(f.rfn) ? '有rfn 含rfn' : '免rfn 无rfn'
+      ].join(' ').toLowerCase();
+      return haystack.includes(kw);
+    });
+  }
+  return list;
+}
+
+function renderFonts() {
+  const grid = document.getElementById('fontGrid');
+  const list = getFilteredFonts();
+  document.getElementById('countPill').textContent = `显示 ${list.length} / ${FONTS.length} 款`;
+
+  if (list.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-state">
+        <div>${onlySelected && selectedIds.size === 0 ? '尚未勾选任何对比字体，请先在字体右上角点击“+ 对比”。' : '当前筛选条件下没有匹配的字体。'}</div>
+        <button class="chip active" type="button" onclick="resetFilters()">显示全部 ${FONTS.length} 款字体</button>
+      </div>
+    `;
+    return;
+  }
+
+  const fallbackChain = tofuMode ? `'Demo_TofuFallback', sans-serif` : `sans-serif`;
+
+  grid.innerHTML = list.map(f => {
+    const isPinned = selectedIds.has(f.id);
+    const isExpanded = expandedDetailIds.has(f.id);
+    const displayText = customText || getDefaultSpecimenText(f);
+    const activeFamily = getActiveFontFamily(f);
+    const { list: missingList } = getMissingInfo(f, displayText);
+    const missingSet = new Set(missingList);
+    const folderPath = getFontFolderPath(f.localPath);
+    const wghtMatch = f.enName.match(/wght=(\d+)/);
+    const fontWeight = wghtMatch ? wghtMatch[1] : 'normal';
+    const langText = LANG_SHORT_MAP[f.scriptLang] || '多语种';
+    const licInfo = getLicenseBadgeInfo(f);
+    const isColor = (f.tags || []).includes('color-font') || f.isColor;
+    const st = customText ? loadedFullFonts.get(f.id) : null;
+
+    let scBadgeHtml = '';
+    if (typeof f.scCov === 'number' && (f.scriptLang === 'zh' || f.scriptLang === 'ja')) {
+      const cls = f.scCov >= 98 ? 'ok' : (f.scCov >= 80 ? 'warn' : 'danger');
+      scBadgeHtml = `<span class="badge ${cls}" title="国标一级常用简体汉字（3,755 字）覆盖率：${f.scHit}/3755">简体 ${f.scCov}%</span>`;
+    }
+
+    let missBadgeHtml = '';
+    if (missingList.length > 0) {
+      const preview = missingList.slice(0, 6).join('') + (missingList.length > 6 ? '…' : '');
+      missBadgeHtml = `<span class="badge danger" data-role="miss-badge" title="缺失字符：${escapeHtml(missingList.join(' '))}">缺 ${missingList.length} 字: ${escapeHtml(preview)}</span>`;
+    }
+
+    let loadBadgeHtml = '';
+    if (customText) {
+      if (st && st.status === 'loaded') {
+        loadBadgeHtml = `<span class="badge ok" data-role="load-badge">原字库已载入</span>`;
+      } else if (st && st.status === 'error') {
+        loadBadgeHtml = `<span class="badge danger" data-role="load-badge">原字库加载失败</span>`;
+      } else if (hasLocalDirPermission()) {
+        loadBadgeHtml = `<span class="badge accent" data-role="load-badge">待载入原字库</span>`;
+      } else {
+        loadBadgeHtml = `<span class="badge" data-role="load-badge">仅子集预览</span>`;
+      }
+    }
+
+    const detailHtml = isExpanded ? `
+      <div class="sp-detail">
+        <div><strong>开源协议：</strong>${escapeHtml(f.license)}</div>
+        <div><strong>保留字体名（RFN）：</strong>${escapeHtml(f.rfn || '无')}</div>
+        <div><strong>版本：</strong>${escapeHtml(f.version || '未知')}</div>
+        <div><strong>子集大小：</strong>${typeof f.runtimeSubsetKb === 'number' ? f.runtimeSubsetKb + ' KB' : '-'}</div>
+        ${typeof f.scCov === 'number' ? `<div><strong>国标常用简体（3,755）：</strong>${f.scHit} / 3755（${f.scCov}%）</div>` : ''}
+        <div><strong>属性特征：</strong>${f.hasFvar ? '可变字体（VF）' : '静态字重'}${isColor ? ' · COLR 彩色矢量（传统印刷前建议转图）' : ''}</div>
+        <div class="full-row"><strong>风格标签：</strong>${escapeHtml((f.tags || []).map(t => TAG_LABEL_MAP[t] || t).join(' / ') || '-')}</div>
+        <div class="full-row"><strong>适用定位：</strong>${escapeHtml(f.role || '')}${f.desc ? ' — ' + escapeHtml(f.desc) : ''}</div>
+        <div class="full-row"><strong>本地文件：</strong><code>${escapeHtml(f.localPath)}</code>${(f.extraPaths && f.extraPaths.length) ? ' + <code>' + escapeHtml(f.extraPaths.join(', ')) + '</code>' : ''}</div>
+      </div>
+    ` : '';
+
+    return `
+      <article class="specimen-item ${isPinned ? 'pinned' : ''}" data-font-id="${escapeHtml(f.id)}">
+        <div class="sp-head">
+          <div class="sp-title">
+            <span class="sp-name">${escapeHtml(f.name)}</span>
+            <span class="sp-en" title="${escapeHtml(f.enName)}">${escapeHtml(f.enName)}</span>
+            <span class="badge">${escapeHtml(langText)}</span>
+            <span class="badge ${licInfo.cls}">${escapeHtml(licInfo.text)}</span>
+            ${isColor ? '<span class="badge warn" title="含 COLR/CPAL 彩色矢量表，传统 RIP 印前建议转高精度 CMYK 位图">COLR 彩字</span>' : ''}
+            ${scBadgeHtml}
+            ${missBadgeHtml}
+            ${loadBadgeHtml}
+          </div>
+          <div class="sp-actions">
+            <button class="sp-btn ${isExpanded ? 'active' : ''}" type="button" onclick="toggleDetail('${f.id}')">ⓘ 合规</button>
+            <button class="sp-btn" type="button" title="复制文件夹路径：${escapeHtml(folderPath)}" onclick="copyFontFolder('${f.id}', this)">📁 文件夹</button>
+            <button class="sp-btn ${isPinned ? 'active' : ''}" type="button" onclick="toggleSelect('${f.id}')">${isPinned ? '✓ 已选' : '+ 对比'}</button>
+          </div>
+        </div>
+        <div class="sp-sample" style="font-family:'${activeFamily}', ${fallbackChain}; font-weight:${fontWeight}; font-feature-settings:'liga' 1;">${buildSampleHtml(displayText, missingSet)}</div>
+        ${detailHtml}
+      </article>
+    `;
+  }).join('');
+
+  setupIntersectionObserver();
+}
+
+// ---------- 选字合规单 Markdown 导出 ----------
+async function exportSelectedMarkdown() {
+  const chosen = FONTS.filter(f => selectedIds.has(f.id));
+  if (!chosen.length) return;
+  const lines = [
+    '# 商业项目选字合规核查清单',
+    '',
+    `> 共导出 **${chosen.length}** 款候选字体，均源自纯开源商用字体库。`,
+    '',
+    '| 字体名称 | 风格分类 | 语种 | 开源协议 | 保留字体名（RFN） | 常用简体覆盖率 | 本地路径 |',
+    '| :--- | :--- | :--- | :--- | :--- | :--- | :--- |'
+  ];
+  chosen.forEach(f => {
+    const cov = typeof f.scCov === 'number' ? `${f.scCov}% (${f.scHit}/3755)` : '-';
+    const cat = CAT_LABEL_MAP[f.category] || f.category;
+    const lang = LANG_SHORT_MAP[f.scriptLang] || f.scriptLang;
+    lines.push(`| ${f.name} (${f.enName}) | ${cat} | ${lang} | \`${f.license}\` | ${f.rfn || '无'} | ${cov} | \`${f.localPath}\` |`);
+  });
+  const md = lines.join('\n');
+  const ok = await copyTextToClipboard(md);
+  if (ok) {
+    showCopyToast(`已复制 <strong>${chosen.length}</strong> 款字体的 Markdown 选字合规单，可直接粘贴到需求文档或法务邮件中。`);
+  } else {
+    window.prompt('当前浏览器限制自动写入剪贴板，请手动复制 Markdown 选字合规单：', md);
+  }
+}
+
+// ---------- 路径解析、剪贴板与提示 ----------
+let toastTimer = null;
+function getFontFolderPath(localPath) {
+  const normRel = String(localPath || '').replace(/\\/g, '/');
+  const slashIdx = normRel.lastIndexOf('/');
+  const relDir = slashIdx >= 0 ? normRel.slice(0, slashIdx) : '';
+  if (window.location.protocol === 'file:') {
+    const rawPathname = decodeURIComponent(window.location.pathname || '');
+    const lastSlash = rawPathname.lastIndexOf('/');
+    let baseDir = lastSlash >= 0 ? rawPathname.slice(0, lastSlash) : '';
+    const isWindowsDrive = /^\/[A-Za-z]:/.test(baseDir);
+    if (isWindowsDrive) baseDir = baseDir.slice(1);
+    else if (window.location.host) baseDir = '//' + window.location.host + baseDir;
+    const isUnixLocal = !isWindowsDrive && !window.location.host;
+    const fullDir = relDir ? (baseDir ? `${baseDir}/${relDir}` : relDir) : baseDir;
+    return isUnixLocal ? fullDir : fullDir.replace(/\//g, '\\');
+  }
+  return relDir.replace(/\//g, '\\');
+}
+
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (_) {}
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  ta.style.top = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function showCopyToast(htmlContent) {
+  let toast = document.getElementById('copyToast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'copyToast';
+    toast.className = 'copy-toast';
+    document.body.appendChild(toast);
+  }
+  toast.innerHTML = htmlContent;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3600);
+}
+
+async function copyFontFolder(id, btnEl) {
+  const font = FONTS.find(item => item.id === id);
+  if (!font) return;
+  const folderPath = getFontFolderPath(font.localPath);
+  const copied = await copyTextToClipboard(folderPath);
+  if (copied) {
+    if (btnEl) {
+      btnEl.textContent = '✓ 已复制';
+      btnEl.classList.add('copied');
+      clearTimeout(btnEl._resetTimer);
+      btnEl._resetTimer = setTimeout(() => {
+        btnEl.textContent = '📁 文件夹';
+        btnEl.classList.remove('copied');
+      }, 1800);
+    }
+    showCopyToast(`已复制文件夹路径，粘贴到资源管理器地址栏回车即可打开：<br><code>${escapeHtml(folderPath)}</code>`);
+  } else {
+    window.prompt('当前浏览器限制自动写入剪贴板，请手动复制该字体文件夹路径：', folderPath);
+  }
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+// 初始化启动
+loadPersistedState();
+applyTheme();
+applyTofuMode();
+setViewMode(viewMode);
+updateSelectionBar();
+updateSampleSize();
+renderFilterBars();
+applyFiltersDrawer();
+updateCustomBanner();
+renderFonts();
+</script>
+</body>
+</html>

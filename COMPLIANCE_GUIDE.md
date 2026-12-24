@@ -6,7 +6,7 @@
 
 ## 一、 实体商品包装（饮料罐）与商业广告法务红线速查
 
-针对**饮料罐大规模生产印刷、户外/线上商业广告、电商详情页及品牌联名物料**，使用本库 **293 个字体家族（474 个字体文件）** 遵循以下合规边界：
+针对**饮料罐大规模生产印刷、户外/线上商业广告、电商详情页及品牌联名物料**，使用本库 **293 个字体家族（475 个字体文件）** 遵循以下合规边界：
 
 | 商业行为 | 是否合法允许 | 核心条款与实操建议 |
 | :--- | :--- | :--- |
@@ -33,6 +33,7 @@
 
 > 全部文件按 8 大正交形态分类存放于 `fonts/` 对应子目录中，每个子目录均已随附从官方仓库同步拉取的 `LICENSE` / `OFL.txt` 原件以备法务审计留档。
 
+<!-- AUTO-GENERATED:COMPLIANCE-TABLES:START -->
 ### 01 现代无衬线与 UI 正文（`fonts/01-sans-modern/`，共 35 个家族）
 
 | 字体名称 | 归档目录与核心文件 | 版本与官方仓库 | 开源协议 | 保留字体名（RFN） | 饮料罐与广告搭配建议 |
@@ -341,7 +342,7 @@
 
 | 字体名称 | 归档目录与核心文件 | 版本与官方仓库 | 开源协议 | 保留字体名（RFN） | 饮料罐与广告搭配建议 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Bootstrap Icons** | `BootstrapIcons/` (`bootstrap-icons.woff2`) | `latest` · [twbs/icons](https://github.com/twbs/icons) | `MIT` | 无 | `MIT` 协议无 RFN 限制；含海量电商、社交、天气、UI、导航与工具图标，支持网页直引与转曲应用。 |
+| **Bootstrap Icons** | `BootstrapIcons/` (`bootstrap-icons.ttf`, `.woff2`) | `latest` · [twbs/icons](https://github.com/twbs/icons) | `MIT` | 无 | `MIT` 协议无 RFN 限制；含海量电商、社交、天气、UI、导航与工具图标，支持网页直引与转曲应用。 |
 | **Boxicons** | `Boxicons/` (`boxicons.ttf`) | `latest` · [atisawd/boxicons](https://github.com/atisawd/boxicons) | `MIT` | 无 | `MIT` 协议无 RFN 限制；含常规、填充与常见品牌分类图标。 |
 | **Devicon** | `Devicon/` (`devicon.ttf`) | `master` · [devicons/devicon](https://github.com/devicons/devicon) | `MIT` | 无 | `MIT` 协议开源（涉及第三方品牌标识时仅用于指向对应技术产品，勿用作自有商标）。 |
 | **Fluent System Icons**（微软图标） | `FluentSystemIcons/` (`Regular`, `Filled.ttf`) | `v1.0` · [microsoft/fluentui-system-icons](https://github.com/microsoft/fluentui-system-icons) | `MIT` | 无 RFN 限制 | 万余枚圆角现代 UI 线性与面性桌面图标字库，商业使用与改造极度自由。 |
@@ -365,6 +366,7 @@
 | **Symbols Nerd Font**（开发终端图标） | `SymbolsNerdFont/` (`Regular`, `Mono-Regular.ttf`) | `v3.5.1` · [ryanoasis/nerd-fonts](https://github.com/ryanoasis/nerd-fonts) | `MIT`（内含 `OFL`/`MIT` 图标集） | 无 RFN 限制 | 聚合 10,000+ 编程、Git 分支、Powerline 与终端图标的纯符号补丁字体（含常规与等宽两套），技术文档与极客物料标配。 |
 | **Tabler Icons**（2px 线性图标） | `TablerIcons/` (`tabler-icons.ttf`) | `v3.57.0` · [tabler/tabler-icons](https://github.com/tabler/tabler-icons) | `MIT` | 无 RFN 限制 | 收录超五千枚像素对齐 2px 线性矢量图标，电商、物流与产品功能标识极全。 |
 | **Weather Icons**（气象环境图标） | `WeatherIcons/` (`weathericons-regular-webfont.ttf`) | `v1.100` · [erikflowers/weather-icons](https://github.com/erikflowers/weather-icons) | `SIL OFL 1.1` | 无 | 收录 200+ 晴雨雷雪、风级风向、月相潮汐与温度气压纯矢量图标，适合冷链物流、户外装备与气象看板。 |
+<!-- AUTO-GENERATED:COMPLIANCE-TABLES:END -->
 
 ---
 
