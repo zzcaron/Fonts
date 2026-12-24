@@ -383,7 +383,7 @@ Fonts/
 1. **预览选字**：使用任意现代浏览器直接打开根目录下的 [`font-showcase.html`](font-showcase.html) 进行秒开离线试字与多字体同屏对比（已内联全部 **307** 款精选展字重的轻量子集与 404B 全 Unicode 缺字显形兜底字体，支持 8 大分类 × 5 大语种 × 14 项风格细分 × 开源协议四维筛选、深浅纸底切换、合规单导出与状态持久化）。
 2. **自定义文案按需试字**：运行 `python build_showcase.py --serve`（或在 `file://` 双击打开时点击提示条授权读取本地项目根目录），输入任意真实包装品名即可通过 `IntersectionObserver` 按需懒加载本地 `fonts/` 原字库并实时探测缺字。
 3. **维护与扩库工具**：
-   - `python build_showcase.py`：从纯净模板 [`templates/showcase.template.html`](templates/showcase.template.html) 构建单文件画册并扫描国标一级 3,755 常用简体覆盖率；
+   - `python build_showcase.py`：从纯净模板 [`templates/showcase.template.html`](templates/showcase.template.html) 构建单文件画册并扫描国标一级 3,755 常用简体覆盖率（支持单条目子集缓存与自动回收孤儿缓存；如需强制全量重压可附加 `--rebuild-cache`）；
    - `python build_showcase.py --sync-docs` / `--check-docs`：基于注释锚点一键同步或零差异审计 `README.md` 与 `COMPLIANCE_GUIDE.md`；
    - `python build_showcase.py --inspect <字体文件或目录>`：自动探测新字体版本、可变轴、COLR 彩字表与常用字覆盖率，生成标准 `fonts-catalog.json` 候选模板。
 4. **安装使用**：进入 `fonts/` 下对应分类与字体文件夹，双击 `.ttf` 或 `.otf` 文件安装到系统即可在平面设计软件中使用。

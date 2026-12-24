@@ -19,6 +19,7 @@ import base64
 from collections import Counter
 import difflib
 from functools import partial
+import hashlib
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import io
 import json
@@ -49,6 +50,9 @@ EXPORT_TABLES_PATH = CACHE_DIR / "exported_tables.md"
 
 # 子集化算法版本号：仅在修改子集策略时递增，避免调整 CLI/模板导致全库无意义重压
 SUBSET_ALGO_VERSION = 2
+# 缓存清单结构版本号：schemaVersion=2 统一管理 sources / metrics / subsets 三层数据
+CACHE_SCHEMA_VERSION = 2
+HASH_CHUNK_SIZE = 1024 * 1024
 
 FIXED_TRIAL_TEXT = "纯开源商用字体chunkaiyuanshangyongziti"
 FIXED_LATIN_TEXT = "chunkaiyuanshangyongziti"
@@ -291,45 +295,156 @@ def build_tofu_woff2_b64() -> str:
     return base64.b64encode(buf.getvalue()).decode("ascii")
 
 
-def load_coverage_cache() -> dict:
-    """读取原字库覆盖率与特性扫描增量缓存。"""
-    if COVERAGE_CACHE_PATH.exists():
-        try:
-            data = json.loads(COVERAGE_CACHE_PATH.read_text(encoding="utf-8"))
-            if isinstance(data, dict):
-                return data
-        except Exception:
-            pass
-    return {}
+def load_build_cache() -> Tuple[dict, dict, bool]:
+    """
+    读取统一构建缓存清单 cache/subsets/coverage_meta.json。
+    返回 (v2_cache, legacy_entries, is_legacy)：
+    - 若磁盘为 schemaVersion=2，直接返回结构化容器且 legacy_entries 为空；
+    - 若磁盘为旧版 v1 扁平字典，返回空 v2 容器并保留 legacy_entries 供一次性平滑热接管；
+    - 若不存在或 JSON 损坏，自动降级为空缓存自愈。
+    """
+    empty_v2 = {
+        "schemaVersion": CACHE_SCHEMA_VERSION,
+        "sources": {},
+        "metrics": {},
+        "subsets": {},
+    }
+    if not COVERAGE_CACHE_PATH.exists():
+        return empty_v2, {}, False
+    try:
+        data = json.loads(COVERAGE_CACHE_PATH.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            return empty_v2, {}, False
+    except Exception:
+        return empty_v2, {}, False
+
+    if data.get("schemaVersion") == CACHE_SCHEMA_VERSION:
+        sources = data.get("sources") if isinstance(data.get("sources"), dict) else {}
+        metrics = data.get("metrics") if isinstance(data.get("metrics"), dict) else {}
+        subsets = data.get("subsets") if isinstance(data.get("subsets"), dict) else {}
+        return (
+            {
+                "schemaVersion": CACHE_SCHEMA_VERSION,
+                "sources": sources,
+                "metrics": metrics,
+                "subsets": subsets,
+            },
+            {},
+            False,
+        )
+
+    # 旧版 v1 扁平字典格式：{font_id: {"sig": ..., "metrics": ...}}
+    has_legacy = any(isinstance(v, dict) and "sig" in v and "metrics" in v for v in data.values())
+    return empty_v2, (data if has_legacy else {}), has_legacy
 
 
-def save_coverage_cache(cache: dict) -> None:
-    """写回原字库覆盖率增量缓存至 cache/subsets/coverage_meta.json。"""
+def save_build_cache(cache: dict) -> None:
+    """通过临时文件原子替换写回统一缓存清单，避免中断导致半截 JSON 损坏。"""
     CACHE_SUBSET_DIR.mkdir(parents=True, exist_ok=True)
-    COVERAGE_CACHE_PATH.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp_path = COVERAGE_CACHE_PATH.with_name(COVERAGE_CACHE_PATH.name + ".tmp")
+    payload = {
+        "schemaVersion": CACHE_SCHEMA_VERSION,
+        "sources": cache["sources"],
+        "metrics": cache["metrics"],
+        "subsets": cache["subsets"],
+    }
+    tmp_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp_path.replace(COVERAGE_CACHE_PATH)
 
 
-def scan_font_metrics(src_paths: list[Path], target_text: str, cache: dict, cache_key: str) -> dict:
+def compute_file_blake2b(path: Path) -> str:
+    """按 1MB 分块计算源文件 128-bit blake2b 内容摘要。"""
+    h = hashlib.blake2b(digest_size=16)
+    with path.open("rb") as fp:
+        while True:
+            chunk = fp.read(HASH_CHUNK_SIZE)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def resolve_source_digest(
+    src_path: Path,
+    rel_path: str,
+    sources_cache: dict,
+    memo: dict,
+    rebuild_cache: bool = False,
+) -> Tuple[str, float]:
+    """
+    双级源文件指纹解析器（stat 快筛 + blake2b 内容哈希兜底）。
+    返回 (blake2b_hex, st_mtime)。
+    """
+    if rel_path in memo:
+        return memo[rel_path]
+
+    st = src_path.stat()
+    size = st.st_size
+    mtime_ns = st.st_mtime_ns
+    rec = sources_cache.get(rel_path)
+
+    if (
+        (not rebuild_cache)
+        and isinstance(rec, dict)
+        and rec.get("size") == size
+        and rec.get("mtimeNs") == mtime_ns
+        and isinstance(rec.get("blake2b"), str)
+    ):
+        digest = rec["blake2b"]
+    else:
+        digest = compute_file_blake2b(src_path)
+        sources_cache[rel_path] = {
+            "size": size,
+            "mtimeNs": mtime_ns,
+            "blake2b": digest,
+        }
+
+    result = (digest, st.st_mtime)
+    memo[rel_path] = result
+    return result
+
+
+def scan_font_metrics(
+    src_entries: list[Tuple[Path, str, str, float]],
+    target_text: str,
+    metrics_cache: dict,
+    legacy_entries: dict,
+    cache_key: str,
+    rebuild_cache: bool = False,
+) -> Tuple[dict, bool]:
     """
     扫描完整原字库集合的 cmap 覆盖率（GB2312 一级 3,755 常用简体字）与样张缺字列表。
-    通过文件大小 + mtime + 样张文本哈希指纹实现秒级增量缓存。
+    使用源文件 blake2b 摘要序列构建防伪签名，并支持首次从旧版 v1 清单无损迁移。
+    返回 (metrics, cache_hit)。
     """
     sig_parts = [f"v{SUBSET_ALGO_VERSION}", target_text]
-    for p in src_paths:
-        st = p.stat()
-        sig_parts.append(f"{p.name}:{st.st_size}:{int(st.st_mtime)}")
+    for _p, rel_path, digest, _mtime in src_entries:
+        sig_parts.append(f"{rel_path}:{digest}")
     signature = "|".join(sig_parts)
 
-    cached = cache.get(cache_key)
-    if cached and cached.get("sig") == signature:
-        return cached["metrics"]
+    if not rebuild_cache:
+        cached = metrics_cache.get(cache_key)
+        if isinstance(cached, dict) and cached.get("sig") == signature and isinstance(cached.get("metrics"), dict):
+            return cached["metrics"], True
+
+        # 旧版 v1 一次性平滑迁移：旧签名由 name:size:int(mtime) 组成，若完全匹配则直接复用 metrics
+        legacy = legacy_entries.get(cache_key)
+        if isinstance(legacy, dict) and isinstance(legacy.get("metrics"), dict):
+            legacy_parts = [f"v{SUBSET_ALGO_VERSION}", target_text]
+            for p, _rel, _digest, mtime in src_entries:
+                legacy_parts.append(f"{p.name}:{p.stat().st_size}:{int(mtime)}")
+            legacy_sig = "|".join(legacy_parts)
+            if legacy.get("sig") == legacy_sig:
+                metrics = legacy["metrics"]
+                metrics_cache[cache_key] = {"sig": signature, "metrics": metrics}
+                return metrics, True
 
     union_cps = set()
     has_fvar = False
     is_color = False
     glyph_total = 0
 
-    for p in src_paths:
+    for p, _rel, _digest, _mtime in src_entries:
         tt = TTFont(str(p), lazy=True)
         cmap = tt.getBestCmap() or {}
         union_cps.update(cmap.keys())
@@ -360,8 +475,8 @@ def scan_font_metrics(src_paths: list[Path], target_text: str, cache: dict, cach
         "isColor": is_color,
         "glyphTotal": glyph_total,
     }
-    cache[cache_key] = {"sig": signature, "metrics": metrics}
-    return metrics
+    metrics_cache[cache_key] = {"sig": signature, "metrics": metrics}
+    return metrics, False
 
 
 def subset_to_woff2(
@@ -370,8 +485,8 @@ def subset_to_woff2(
     target_weight: Optional[int] = None,
     cache_name: Optional[str] = None,
     require_color: bool = False,
-) -> Tuple[bytes, int, bool]:
-    """将源字体文件按给定文本精确子集化并压缩为 WOFF2 字节流。"""
+) -> Tuple[bytes, int, bool, bool]:
+    """将源字体文件按给定文本精确子集化并压缩为 WOFF2 字节流，同时返回产物特征避免二次 TTFont 反解析。"""
     font = load_font(str(src_path), Options())
     is_color = "COLR" in font and "CPAL" in font
 
@@ -415,7 +530,7 @@ def subset_to_woff2(
     if require_color and is_color and ("COLR" not in font or "CPAL" not in font):
         raise RuntimeError(f"COLRv1 彩色字体 {src_path.name} 子集化后丢失 COLR/CPAL 表！")
     is_color = "COLR" in font and "CPAL" in font
-
+    has_fvar_sub = "fvar" in font
     real_glyphs = max(0, len(font.getGlyphOrder()) - 1)
 
     buf = io.BytesIO()
@@ -428,11 +543,11 @@ def subset_to_woff2(
         CACHE_SUBSET_DIR.mkdir(parents=True, exist_ok=True)
         (CACHE_SUBSET_DIR / cache_name).write_bytes(woff2_bytes)
 
-    return woff2_bytes, real_glyphs, is_color
+    return woff2_bytes, real_glyphs, is_color, has_fvar_sub
 
 
-def build_font_faces_and_payload(fonts: list[dict]) -> Tuple[str, list[dict], dict]:
-    """生成全部 @font-face（含 Tofu 兜底字体）、增强后的运行时 FONTS 数组及构建统计。"""
+def build_font_faces_and_payload(fonts: list[dict], rebuild_cache: bool = False) -> Tuple[str, list[dict], dict]:
+    """生成全部 @font-face（含 Tofu 兜底字体）、增强后的运行时 FONTS 数组及缓存命中统计。"""
     tofu_b64 = build_tofu_woff2_b64()
     face_blocks = [
         "@font-face {\n"
@@ -444,8 +559,18 @@ def build_font_faces_and_payload(fonts: list[dict]) -> Tuple[str, list[dict], di
         "}"
     ]
 
-    cov_cache = load_coverage_cache()
-    catalog_mtime = CATALOG_PATH.stat().st_mtime
+    build_cache, legacy_entries, is_legacy = load_build_cache()
+    sources_cache = build_cache["sources"]
+    metrics_cache = build_cache["metrics"]
+    subsets_cache = build_cache["subsets"]
+    digest_memo = {}
+
+    # 仅在旧版 v1 首次平滑热接管时参考 catalog_mtime，v2 常态运行彻底解除耦合
+    catalog_mtime = CATALOG_PATH.stat().st_mtime if is_legacy else 0.0
+
+    active_sources = set()
+    active_metrics = set()
+    active_woff2_files = set()
 
     total_raw_bytes = 0
     total_woff2_bytes = 0
@@ -453,6 +578,12 @@ def build_font_faces_and_payload(fonts: list[dict]) -> Tuple[str, list[dict], di
     color_verified = []
     runtime_fonts = []
     partial_sample_count = 0
+
+    subset_cache_hits = 0
+    subset_cache_adopted = 0
+    subset_rebuilt = 0
+    metrics_cache_hits = 0
+    metrics_rescanned = 0
 
     for meta in fonts:
         item = dict(meta)
@@ -462,10 +593,31 @@ def build_font_faces_and_payload(fonts: list[dict]) -> Tuple[str, list[dict], di
         text = get_target_text(item)
         target_wght = parse_target_weight(item)
         css_family = item["cssFamily"]
-        src_files = [ROOT_DIR / item["localPath"], *(ROOT_DIR / p for p in item.get("extraPaths", []))]
+        rel_paths = [item["localPath"], *item.get("extraPaths", [])]
+        src_entries = []
+        for rel in rel_paths:
+            src_path = ROOT_DIR / rel
+            digest, mtime = resolve_source_digest(
+                src_path, rel, sources_cache, digest_memo, rebuild_cache=rebuild_cache
+            )
+            active_sources.add(rel)
+            src_entries.append((src_path, rel, digest, mtime))
 
         # 扫描完整原字库的常用简体覆盖率与真实缺字清单
-        metrics = scan_font_metrics(src_files, text, cov_cache, item["id"])
+        active_metrics.add(item["id"])
+        metrics, metrics_hit = scan_font_metrics(
+            src_entries,
+            text,
+            metrics_cache,
+            legacy_entries,
+            item["id"],
+            rebuild_cache=rebuild_cache,
+        )
+        if metrics_hit:
+            metrics_cache_hits += 1
+        else:
+            metrics_rescanned += 1
+
         item["scHit"] = metrics["scHit"]
         item["scCov"] = metrics["scCov"]
         item["missingSample"] = metrics["missingSample"]
@@ -474,32 +626,101 @@ def build_font_faces_and_payload(fonts: list[dict]) -> Tuple[str, list[dict], di
         if metrics["missingSample"] and item.get("scriptLang") in ("zh", "ja"):
             partial_sample_count += 1
 
+        require_color = "color-font" in (item.get("tags") or [])
         entry_subset_bytes = 0
-        for idx, src_path in enumerate(src_files):
+        for idx, (src_path, rel_src, src_digest, src_mtime) in enumerate(src_entries):
             total_raw_bytes += src_path.stat().st_size
-            suffix = f"_{idx + 1}" if len(src_files) > 1 else ""
+            suffix = f"_{idx + 1}" if len(src_entries) > 1 else ""
             cache_file = f"{item['id']}{suffix}.woff2"
             cache_path = CACHE_SUBSET_DIR / cache_file
+            active_woff2_files.add(cache_file)
 
-            if cache_path.exists() and cache_path.stat().st_mtime >= max(src_path.stat().st_mtime, catalog_mtime):
-                woff2_bytes = cache_path.read_bytes()
-                tt_tmp = TTFont(io.BytesIO(woff2_bytes), lazy=True)
-                real_glyphs = max(0, len(tt_tmp.getGlyphOrder()) - 1)
-                is_color = "COLR" in tt_tmp and "CPAL" in tt_tmp
-                has_fvar_sub = "fvar" in tt_tmp
-                tt_tmp.close()
-            else:
-                require_color = "color-font" in (item.get("tags") or [])
-                woff2_bytes, real_glyphs, is_color = subset_to_woff2(
+            # 单子集完备输入签名：算法版本 + 源路径/blake2b + 目标字重 + 彩字约束 + 样张文本
+            subset_sig = (
+                f"v{SUBSET_ALGO_VERSION}|{rel_src}:{src_digest}"
+                f"|w={target_wght}|c={int(require_color)}|{text}"
+            )
+            sub_rec = subsets_cache.get(cache_file)
+            woff2_bytes = None
+            real_glyphs = 0
+            is_color = False
+            has_fvar_sub = False
+
+            # 1) 快速命中：签名一致 + 文件存在 + 字节长度一致 + 彩字约束满足（0 次 TTFont 反解析）
+            if (
+                (not rebuild_cache)
+                and isinstance(sub_rec, dict)
+                and sub_rec.get("sig") == subset_sig
+                and cache_path.is_file()
+            ):
+                disk_size = cache_path.stat().st_size
+                if (
+                    disk_size == sub_rec.get("woff2Size")
+                    and (not require_color or bool(sub_rec.get("isColor")))
+                ):
+                    woff2_bytes = cache_path.read_bytes()
+                    real_glyphs = int(sub_rec.get("realGlyphs", 0))
+                    is_color = bool(sub_rec.get("isColor", False))
+                    has_fvar_sub = bool(sub_rec.get("hasFvarSub", False))
+                    subset_cache_hits += 1
+
+            # 2) 首次 v1 升级平滑热接管：旧版时间戳仍新鲜时一次性提取特征回填 v2 清单，免去 3 分钟重压
+            if (
+                woff2_bytes is None
+                and (not rebuild_cache)
+                and is_legacy
+                and sub_rec is None
+                and cache_path.is_file()
+                and cache_path.stat().st_size > 0
+                and cache_path.stat().st_mtime >= max(src_mtime, catalog_mtime)
+            ):
+                legacy_item = legacy_entries.get(item["id"])
+                legacy_sig_ok = (
+                    isinstance(legacy_item, dict)
+                    and isinstance(legacy_item.get("sig"), str)
+                    and legacy_item["sig"].startswith(f"v{SUBSET_ALGO_VERSION}|{text}|")
+                )
+                if legacy_sig_ok:
+                    try:
+                        cand_bytes = cache_path.read_bytes()
+                        tt_tmp = TTFont(io.BytesIO(cand_bytes), lazy=True)
+                        cand_glyphs = max(0, len(tt_tmp.getGlyphOrder()) - 1)
+                        cand_color = "COLR" in tt_tmp and "CPAL" in tt_tmp
+                        cand_fvar = "fvar" in tt_tmp
+                        tt_tmp.close()
+                        if not (require_color and not cand_color):
+                            woff2_bytes = cand_bytes
+                            real_glyphs = cand_glyphs
+                            is_color = cand_color
+                            has_fvar_sub = cand_fvar
+                            subsets_cache[cache_file] = {
+                                "sig": subset_sig,
+                                "woff2Size": len(woff2_bytes),
+                                "realGlyphs": real_glyphs,
+                                "isColor": is_color,
+                                "hasFvarSub": has_fvar_sub,
+                            }
+                            subset_cache_adopted += 1
+                    except Exception:
+                        woff2_bytes = None
+
+            # 3) 精准单文件重压（新字体、输入变更、算法升级、损坏自愈或 --rebuild-cache）
+            if woff2_bytes is None:
+                woff2_bytes, real_glyphs, is_color, has_fvar_sub = subset_to_woff2(
                     src_path,
                     text,
                     target_weight=target_wght,
                     cache_name=cache_file,
                     require_color=require_color,
                 )
-                tt_tmp = TTFont(io.BytesIO(woff2_bytes), lazy=True)
-                has_fvar_sub = "fvar" in tt_tmp
-                tt_tmp.close()
+                subsets_cache[cache_file] = {
+                    "sig": subset_sig,
+                    "woff2Size": len(woff2_bytes),
+                    "realGlyphs": real_glyphs,
+                    "isColor": is_color,
+                    "hasFvarSub": has_fvar_sub,
+                }
+                subset_rebuilt += 1
 
             if real_glyphs == 0:
                 empty_warnings.append(f"{item['id']} ({src_path.name})")
@@ -530,7 +751,25 @@ def build_font_faces_and_payload(fonts: list[dict]) -> Tuple[str, list[dict], di
         item["runtimeSubsetKb"] = round(entry_subset_bytes / 1024, 1)
         runtime_fonts.append(item)
 
-    save_coverage_cache(cov_cache)
+    # 孤儿回收（GC）：清理已从 catalog 移除或改名的过期清单条目与磁盘 .woff2 文件
+    for k in list(sources_cache.keys()):
+        if k not in active_sources:
+            del sources_cache[k]
+    for k in list(metrics_cache.keys()):
+        if k not in active_metrics:
+            del metrics_cache[k]
+    for k in list(subsets_cache.keys()):
+        if k not in active_woff2_files:
+            del subsets_cache[k]
+
+    orphan_woff2_removed = 0
+    if CACHE_SUBSET_DIR.is_dir():
+        for wfile in CACHE_SUBSET_DIR.glob("*.woff2"):
+            if wfile.name not in active_woff2_files:
+                wfile.unlink(missing_ok=True)
+                orphan_woff2_removed += 1
+
+    save_build_cache(build_cache)
 
     stats = {
         "font_count": len(fonts),
@@ -539,6 +778,12 @@ def build_font_faces_and_payload(fonts: list[dict]) -> Tuple[str, list[dict], di
         "woff2_kb": round(total_woff2_bytes / 1024, 2),
         "tofu_bytes": len(base64.b64decode(tofu_b64)),
         "partial_cjk_sample_count": partial_sample_count,
+        "subset_cache_hits": subset_cache_hits,
+        "subset_cache_adopted": subset_cache_adopted,
+        "subset_rebuilt": subset_rebuilt,
+        "metrics_cache_hits": metrics_cache_hits,
+        "metrics_rescanned": metrics_rescanned,
+        "orphan_woff2_removed": orphan_woff2_removed,
         "empty_warnings": empty_warnings,
         "color_fonts_verified": color_verified,
     }
@@ -1093,6 +1338,7 @@ def main() -> None:
     parser.add_argument("--inspect", metavar="PATH", help="探测新字体文件或家族目录，输出覆盖率报告与 catalog 候选模板")
     parser.add_argument("--serve", action="store_true", help="启动本地 HTTP 预览服务以解锁原字库按需自定义试字")
     parser.add_argument("--port", type=int, default=8765, help="指定 --serve 监听端口（默认 8765）")
+    parser.add_argument("--rebuild-cache", action="store_true", help="忽略本地子集与覆盖率缓存，强制全量重新生成")
     args = parser.parse_args()
 
     # --inspect 允许探测尚未录入 catalog 的外部或新入库文件
@@ -1117,7 +1363,9 @@ def main() -> None:
         sys.exit(check_docs(catalog))
 
     summary = compute_repo_summary(catalog)
-    font_faces_css, runtime_fonts, stats = build_font_faces_and_payload(catalog["fonts"])
+    font_faces_css, runtime_fonts, stats = build_font_faces_and_payload(
+        catalog["fonts"], rebuild_cache=args.rebuild_cache
+    )
     new_html = render_html_from_template(catalog, font_faces_css, runtime_fonts, summary)
     HTML_PATH.write_text(new_html, encoding="utf-8")
 
